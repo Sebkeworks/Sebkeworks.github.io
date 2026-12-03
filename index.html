@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabastian Nzioka — Electrical & Control Systems Engineer | IoT, Web & App Studio</title>
+  <meta name="description" content="B.Tech Electrical & Electronic Engineering graduate (Control Systems) building IoT telemetry systems, mobile apps, and fast commercial websites in Nairobi." />
+
+  <!-- Google Fonts: Newsreader, DM Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F5F0',
+            paperLight: '#FAF8F5',
+            stoneSurface: '#EFECE6',
+            ink: '#1A1A19',
+            inkMuted: '#575652',
+            cobalt: '#0047AB',
+            cobaltHover: '#003580',
+          },
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Editorial hairline borders & three-plane depth layering */
+    :root {
+      --bg-paper: #F7F5F0;
+      --bg-stone: #EFECE6;
+      --ink: #1A1A19;
+      --hairline: rgba(26, 26, 25, 0.15);
+      --cobalt: #0047AB;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hairline-b {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hairline-t {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .hairline-r {
+      border-right: 1px solid var(--hairline);
+    }
+
+    .hairline-all {
+      border: 1px solid var(--hairline);
+    }
+
+    /* Plane 1: Subtle typographic background watermark */
+    .watermark-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(7rem, 23vw, 22rem);
+      line-height: 0.85;
+      color: rgba(26, 26, 25, 0.032);
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: -0.03em;
+    }
+
+    /* Tactile, human-crafted studio buttons (letterpress offset & natural sentence case) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: #1A1A19;
+      color: #FAF8F5;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      border: 1px solid #1A1A19;
+      border-radius: 3px;
+      box-shadow: 2px 2px 0px rgba(26, 26, 25, 0.25);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #0047AB;
+      border-color: #0047AB;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px rgba(0, 71, 171, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0px 0px 0px rgba(26, 26, 25, 0.2);
+    }
+
+    .btn-cobalt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: #0047AB;
+      color: #FFFFFF;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      border: 1px solid #0047AB;
+      border-radius: 3px;
+      box-shadow: 2px 2px 0px rgba(26, 26, 25, 0.24);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn-cobalt:hover {
+      background-color: #003580;
+      border-color: #003580;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px rgba(26, 26, 25, 0.3);
+    }
+
+    .btn-cobalt:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0px 0px 0px rgba(26, 26, 25, 0.2);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: #FAF8F5;
+      color: #1A1A19;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      border: 1px solid rgba(26, 26, 25, 0.28);
+      border-radius: 3px;
+      box-shadow: 2px 2px 0px rgba(26, 26, 25, 0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #EFECE6;
+      border-color: #1A1A19;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px rgba(26, 26, 25, 0.14);
+    }
+
+    .btn-secondary:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0px 0px 0px rgba(26, 26, 25, 0.1);
+    }
+
+    /* Plane 3: Elevated studio cards with crisp architectural offset */
+    .studio-card {
+      background-color: #FAF8F5;
+      border: 1px solid rgba(26, 26, 25, 0.18);
+      box-shadow: 3px 3px 0px rgba(26, 26, 25, 0.07);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .studio-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px rgba(26, 26, 25, 0.12);
+      border-color: rgba(26, 26, 25, 0.34);
+    }
+
+    .studio-card-featured {
+      background-color: #FAF8F5;
+      border: 1.5px solid #0047AB;
+      box-shadow: 4px 4px 0px rgba(0, 71, 171, 0.15);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .studio-card-featured:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px rgba(0, 71, 171, 0.22);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F5F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(26, 26, 25, 0.22);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(26, 26, 25, 0.4);
+    }
+
+    /* Drawer backdrop transition */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="selection:bg-cobalt selection:text-white">
+
+  <!-- =========================================================
+       1. MINIMAL STICKY NAVIGATION
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md hairline-b">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand / Studio Monogram -->
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-[3px] bg-ink text-paper font-serif italic text-base font-medium flex items-center justify-center group-hover:bg-cobalt transition-colors">
+          SN
+        </span>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
+          <span class="font-sans text-sm sm:text-base font-semibold tracking-tight text-ink">
+            Sabastian Nzioka
+          </span>
+          <span class="hidden md:inline font-mono text-xs text-inkMuted">
+            — B.Tech Engineering & Studio / NBO
+          </span>
+        </div>
+      </a>
+
+      <!-- Center Anchor Links -->
+      <nav class="hidden md:flex items-center gap-8 font-sans text-sm font-medium text-inkMuted">
+        <a href="#work" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">1.</span>Work</a>
+        <a href="#engineering" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">2.</span>Engineering</a>
+        <a href="#services" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">3.</span>Studio Tiers</a>
+        <a href="#faq" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">4.</span>FAQ</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="scrollToBrief()"
+          class="btn-primary px-4 sm:px-5 py-2 sm:py-2.5 text-sm cursor-pointer"
+        >
+          Start a project
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobileMenuBtn"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2.5 rounded-[3px] hairline-all text-ink hover:bg-stoneSurface transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-paperLight hairline-t px-5 py-4 space-y-2">
+      <a href="#work" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">1. Selected Systems & Projects</a>
+      <a href="#engineering" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">2. Engineering & IoT Background</a>
+      <a href="#services" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">3. Web & App Studio Tiers</a>
+      <a href="#faq" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">4. Common Questions</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. EDITORIAL HERO SECTION + VALUE PILLARS
+    ========================================================== -->
+    <section class="relative overflow-hidden hairline-b pt-12 sm:pt-20 pb-16 sm:pb-24">
+      <!-- Plane 1: Oversized Typographic Watermark -->
+      <div aria-hidden="true" class="watermark-text absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap z-0">
+        SYSTEMS
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Metadata Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-12 font-mono text-xs text-inkMuted tracking-wide">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-cobalt inline-block"></span>
+            <span>B.Tech Electrical & Electronic Engineering (Control Systems)</span>
+          </div>
+          <div>Nairobi, Kenya — Engineering, IoT & Web Studio</div>
+        </div>
+
+        <!-- Editorial Headline -->
+        <div class="max-w-4xl">
+          <h1 class="font-serif text-5xl sm:text-7xl lg:text-[5.25rem] leading-[1.02] tracking-tight text-ink mb-6 sm:mb-8">
+            Control systems engineering, <span class="italic text-cobalt">connected IoT</span>, and modern web & app products.
+          </h1>
+          <p class="text-base sm:text-xl text-inkMuted max-w-2xl leading-relaxed mb-8 sm:mb-10">
+            I’m Munyao Sabastian Nzioka—an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in Control Systems. From industrial instrumentation and ESP32 closed-loop telemetry to custom websites, mobile apps, and storefronts, I bridge physical hardware and clean digital software.
+          </p>
+
+          <!-- Primary & Secondary Hero CTAs -->
+          <div class="flex flex-wrap items-center gap-4 mb-16 sm:mb-20">
+            <a
+              href="#work"
+              class="btn-cobalt px-6 py-3.5"
+            >
+              <span>Explore engineering & web work</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href="#services"
+              class="btn-secondary px-6 py-3.5"
+            >
+              Website & app studio tiers
+            </a>
+          </div>
+        </div>
+
+        <!-- 3-Column Discipline Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 hairline-all rounded-[4px] bg-paperLight/80 backdrop-blur-sm overflow-hidden">
+          <div class="p-6 sm:p-8 border-b md:border-b-0 md:border-r border-ink/15">
+            <div class="font-mono text-xs text-cobalt tracking-wide mb-3">1 / Control & Instrumentation</div>
+            <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Industrial reliability</h2>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              Grounded in digital control theory, stability analysis, and hands-on industrial maintenance at NCPB—calibrating silo probes, load cells, and motor control centres.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 border-b md:border-b-0 md:border-r border-ink/15">
+            <div class="font-mono text-xs text-cobalt tracking-wide mb-3">2 / Embedded Systems & IoT</div>
+            <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Hardware to cloud</h2>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              Firmware development on ESP32 microcontrollers, sensor interfacing, PWM actuation, and real-time mobile telemetry via Blynk, ThingSpeak, and custom dashboards.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div class="font-mono text-xs text-cobalt tracking-wide mb-3">3 / Websites & App Development</div>
+            <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Fast digital products</h2>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              Designing and engineering responsive websites, e-commerce storefronts, and mobile-first applications with the same precision and clarity required in engineering.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SELECTED WORK & ENGINEERING PROTOTYPES SHOWCASE
+    ========================================================== -->
+    <section id="work" class="py-16 sm:py-24 hairline-b bg-paper">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Section Header + Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div>
+            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">1 — Engineering & Digital Archive</div>
+            <h2 class="font-serif text-4xl sm:text-6xl text-ink leading-none">
+              Selected Systems & Builds
+            </h2>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div class="inline-flex flex-wrap gap-1.5 bg-stoneSurface p-1.5 rounded-[4px] hairline-all self-start lg:self-auto" role="tablist">
+            <button
+              onclick="filterProjects('all')"
+              data-filter="all"
+              class="filter-btn bg-ink text-paper font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
+            >
+              All systems (4)
+            </button>
+            <button
+              onclick="filterProjects('iot')"
+              data-filter="iot"
+              class="filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
+            >
+              IoT & Control
+            </button>
+            <button
+              onclick="filterProjects('commerce')"
+              data-filter="commerce"
+              class="filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
+            >
+              Commerce
+            </button>
+            <button
+              onclick="filterProjects('marketplace')"
+              data-filter="marketplace"
+              class="filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
+            >
+              Apps & Platforms
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Project 1: Closed-Loop IoT Thermal Controller (Final Year Project) -->
+          <article
+            data-category="iot"
+            onclick="openCaseStudy('thermocontrol')"
+            class="project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
+                  <span>INDEX // 1</span>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">CLOSED-LOOP IOT CONTROL</span>
+                </div>
+                <!-- PWM & Sensor Telemetry Graphic -->
+                <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] text-inkMuted">ESP32-WROOM // DHT22 &rarr; PWM FAN</span>
+                    <span class="font-mono text-[10px] text-cobalt font-medium">CLOSED-LOOP</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center font-mono text-[10px] pt-1">
+                    <div class="bg-stoneSurface rounded-[2px] py-1.5 text-ink">26.4&deg;C INPUT</div>
+                    <div class="bg-cobalt/10 text-cobalt rounded-[2px] py-1.5 font-medium">68% PWM DUTY</div>
+                    <div class="bg-stoneSurface rounded-[2px] py-1.5 text-ink">BLYNK SYNC</div>
+                  </div>
+                </div>
+                <div class="font-mono text-[11px] text-inkMuted flex justify-between">
+                  <span>B.TECH FINAL YEAR PROJECT // TUK</span>
+                  <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-8">
+                <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Embedded Firmware & Cloud Telemetry</div>
+                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
+                  IoT Temperature-Controlled Fan & Data Logger
+                </h3>
+                <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                  Closed-loop thermal regulation system built on ESP32-WROOM, DHT22 sensing, and an L298N H-Bridge driver—modulating 12V DC fan speed via PWM with live ThingSpeak logging and Blynk mobile app control.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-8 py-4 bg-stoneSurface/60 hairline-t flex items-center justify-between text-xs">
+              <span class="font-mono text-inkMuted">ESP32 / PWM / ThingSpeak & Blynk</span>
+              <span class="font-sans font-medium text-cobalt group-hover:underline underline-offset-4">Read technical brief &rarr;</span>
+            </div>
+          </article>
+
+          <!-- Project 2: Silo Watch -->
+          <article
+            data-category="iot"
+            onclick="openCaseStudy('silowatch')"
+            class="project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
+                  <span>INDEX // 2</span>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">GRAIN TELEMETRY & SENSING</span>
+                </div>
+                <!-- Minimalist Telemetry Graphic -->
+                <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] text-inkMuted">SILO-4 // LEVEL, MOISTURE & TEMP</span>
+                    <span class="font-mono text-[10px] text-cobalt font-medium">NOMINAL</span>
+                  </div>
+                  <svg class="w-full h-10" viewBox="0 0 200 36" fill="none">
+                    <path d="M2 28 L35 24 L68 26 L102 14 L138 17 L170 8 L198 10" stroke="#0047AB" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M2 32 L198 32" stroke="rgba(26,26,25,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
+                  </svg>
+                </div>
+                <div class="font-mono text-[11px] text-inkMuted flex justify-between">
+                  <span>INSPIRED BY NCPB SILO INSTRUMENTATION</span>
+                  <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-8">
+                <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Industrial Monitoring & Alerting App</div>
+                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
+                  Silo Watch
+                </h3>
+                <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                  Informed by hands-on silo-level probe calibration and grain storage maintenance at NCPB—translating bulk silo temperature, moisture, and level readings into calm, high-contrast operator alerts.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-8 py-4 bg-stoneSurface/60 hairline-t flex items-center justify-between text-xs">
+              <span class="font-mono text-inkMuted">IoT Streams / Operator Dashboard</span>
+              <span class="font-sans font-medium text-cobalt group-hover:underline underline-offset-4">Read technical brief &rarr;</span>
+            </div>
+          </article>
+
+          <!-- Project 3: Soko -->
+          <article
+            data-category="commerce"
+            onclick="openCaseStudy('soko')"
+            class="project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
+                  <span>INDEX // 3</span>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">COMMERCE INFRASTRUCTURE</span>
+                </div>
+                <!-- Minimalist UI wireframe illustration -->
+                <div class="my-auto grid grid-cols-3 gap-2.5 pt-3">
+                  <div class="col-span-2 bg-paperLight hairline-all rounded-[2px] p-3">
+                    <div class="w-12 h-1.5 bg-cobalt rounded mb-2"></div>
+                    <div class="w-full h-2 bg-ink/15 rounded mb-1.5"></div>
+                    <div class="w-2/3 h-2 bg-ink/10 rounded"></div>
+                  </div>
+                  <div class="bg-paperLight hairline-all rounded-[2px] p-3 flex flex-col justify-between">
+                    <div class="w-full h-6 bg-stoneSurface rounded-[2px]"></div>
+                    <div class="w-full h-2 bg-cobalt/80 rounded"></div>
+                  </div>
+                </div>
+                <div class="font-mono text-[11px] text-inkMuted flex justify-between">
+                  <span>STK-SKU ENGINE</span>
+                  <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-8">
+                <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Multi-Vendor & Retail Web Architecture</div>
+                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
+                  Soko
+                </h3>
+                <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                  Modern commerce and storefront infrastructure engineered for East African merchants—combining instant catalog filtering, M-Pesa & card settlement, and low-bandwidth mobile speed.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-8 py-4 bg-stoneSurface/60 hairline-t flex items-center justify-between text-xs">
+              <span class="font-mono text-inkMuted">Next.js / Headless Checkout</span>
+              <span class="font-sans font-medium text-cobalt group-hover:underline underline-offset-4">Read brief &rarr;</span>
+            </div>
+          </article>
+
+          <!-- Project 4: Fundi -->
+          <article
+            data-category="marketplace"
+            onclick="openCaseStudy('fundi')"
+            class="project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
+                  <span>INDEX // 4</span>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">MOBILE & WEB APP</span>
+                </div>
+                <!-- Minimalist Dispatch Card Graphic -->
+                <div class="my-auto space-y-2 pt-2">
+                  <div class="bg-paperLight hairline-all rounded-[2px] px-3 py-2 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                      <span class="font-mono text-[10px] text-ink">VERIFIED ELECTRICAL & CONTROLS</span>
+                    </div>
+                    <span class="font-mono text-[10px] text-inkMuted">14 MIN ETA</span>
+                  </div>
+                  <div class="bg-paperLight hairline-all rounded-[2px] px-3 py-2 flex items-center justify-between opacity-75">
+                    <span class="font-mono text-[10px] text-ink">ESCROW MILESTONE</span>
+                    <span class="font-mono text-[10px] text-cobalt">LOCKED</span>
+                  </div>
+                </div>
+                <div class="font-mono text-[11px] text-inkMuted flex justify-between">
+                  <span>DISPATCH & TRUST LAYER</span>
+                  <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-8">
+                <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">On-Demand Skilled Trades App</div>
+                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
+                  Fundi
+                </h3>
+                <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                  A vetted skilled-trades dispatch and booking app connecting property managers and homeowners with verified electrical, plumbing, and fabrication technicians, transparent quotes, and milestone escrow.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-8 py-4 bg-stoneSurface/60 hairline-t flex items-center justify-between text-xs">
+              <span class="font-mono text-inkMuted">Mobile App / Trust & Escrow</span>
+              <span class="font-sans font-medium text-cobalt group-hover:underline underline-offset-4">Read brief &rarr;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. ENGINEERING FOUNDATION, CREDENTIALS & TECHNICAL MATRIX
+    ========================================================== -->
+    <section id="engineering" class="py-16 sm:py-24 hairline-b bg-paperLight">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-12 sm:mb-16">
+          <div class="font-mono text-xs tracking-wide text-cobalt mb-3">2 — Engineering Foundation & Experience</div>
+          <h2 class="font-serif text-4xl sm:text-6xl text-ink leading-none mb-4">
+            Grounded in hardware, control loops, and field reliability.
+          </h2>
+          <p class="text-base sm:text-lg text-inkMuted leading-relaxed">
+            My approach to building websites, apps, and connected products comes from formal training in control engineering and safety-critical industrial maintenance—where systems must be predictable, well-documented, and resilient under real load.
+          </p>
+        </div>
+
+        <!-- Experience & Education Timeline Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          <!-- Industrial Attachment: NCPB -->
+          <div class="studio-card rounded-[4px] p-7 sm:p-9">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-xs text-cobalt font-medium">Industrial Attachment // Aug – Oct 2026</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-[2px] bg-stoneSurface hairline-all text-ink">Field Instrumentation</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-1">
+              National Cereals and Produce Board (NCPB)
+            </h3>
+            <p class="font-sans text-xs font-medium text-inkMuted mb-5">
+              Electrical & Electronic Systems Maintenance
+            </p>
+            <ul class="space-y-3 text-sm text-inkMuted leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                <span>Maintained compressors, conveyor and elevator motor control centres (MCCs), control panels, weighbridge load cells, and silo-level instrumentation.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                <span>Calibrated weighbridge load cells and silo-level probes alongside laser-based volume measurement systems.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                <span>Diagnosed contactor, relay, and limit-switch faults using insulation and continuity testing; laid and terminated control cables under strict PPE & safety protocols.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Education: Technical University of Kenya -->
+          <div class="studio-card rounded-[4px] p-7 sm:p-9">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-xs text-cobalt font-medium">Academic Degree // 2022 – 2026</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-[2px] bg-stoneSurface hairline-all text-ink">Control Systems</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-1">
+              Bachelor of Technology in Electrical & Electronic Engineering
+            </h3>
+            <p class="font-sans text-xs font-medium text-inkMuted mb-5">
+              Technical University of Kenya (TUK)
+            </p>
+            <ul class="space-y-3 text-sm text-inkMuted leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                <span><strong>Core Specialization:</strong> Digital Control Engineering (Z-transforms, discretization, stability analysis, controller design), Instrumentation, and Reliability Engineering.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                <span><strong>Capstone Project:</strong> Designed and built an ESP32-WROOM closed-loop temperature control fan system with AMS1117-3.3 regulation, PWM actuation, and ThingSpeak/Blynk telemetry.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                <span><strong>Venture & Entrepreneurship:</strong> Co-authored the <em>SmartTemp IoT Solutions</em> business plan covering market analysis, operations, and financial modelling.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4-Domain Technical Capability Matrix -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 hairline-all rounded-[4px] bg-paper overflow-hidden">
+          <div class="p-6 border-b sm:border-r border-ink/15">
+            <div class="font-mono text-xs text-cobalt mb-2">Domain 1</div>
+            <h4 class="font-serif text-xl text-ink mb-2">Control & Analysis</h4>
+            <p class="text-xs text-inkMuted leading-relaxed">
+              Digital control engineering, system stability analysis, controller design, reliability modelling, and failure analysis.
+            </p>
+          </div>
+          <div class="p-6 border-b lg:border-r border-ink/15">
+            <div class="font-mono text-xs text-cobalt mb-2">Domain 2</div>
+            <h4 class="font-serif text-xl text-ink mb-2">Embedded & IoT</h4>
+            <p class="text-xs text-inkMuted leading-relaxed">
+              ESP32-WROOM firmware, DHT22 sensor interfacing, L298N motor drivers, PWM control, Wi-Fi logging, ThingSpeak & Blynk apps.
+            </p>
+          </div>
+          <div class="p-6 border-b sm:border-b-0 sm:border-r border-ink/15">
+            <div class="font-mono text-xs text-cobalt mb-2">Domain 3</div>
+            <h4 class="font-serif text-xl text-ink mb-2">Instrumentation</h4>
+            <p class="text-xs text-inkMuted leading-relaxed">
+              Motor control centres, load cell & silo probe calibration, continuity/insulation/earthing tests, AutoCAD & circuit simulation.
+            </p>
+          </div>
+          <div class="p-6">
+            <div class="font-mono text-xs text-cobalt mb-2">Domain 4</div>
+            <h4 class="font-serif text-xl text-ink mb-2">Web & App Studio</h4>
+            <p class="text-xs text-inkMuted leading-relaxed">
+              Full-stack websites, mobile-first web apps, headless e-commerce storefronts, M-Pesa/Stripe checkout, and technical SEO.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. ENGAGEMENT TIERS ("CHOOSE YOUR LEVEL OF INVOLVEMENT")
+    ========================================================== -->
+    <section id="services" class="py-16 sm:py-24 hairline-b bg-stoneSurface/45 relative overflow-hidden">
+      <!-- Subtle Plane 1 Watermark -->
+      <div aria-hidden="true" class="watermark-text absolute bottom-2 right-0 opacity-60">
+        STUDIO
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-12 sm:mb-16">
+          <div class="font-mono text-xs tracking-wide text-cobalt mb-3">3 — Websites, Apps & IoT Studio Services</div>
+          <h2 class="font-serif text-4xl sm:text-6xl text-ink leading-none mb-4">
+            Choose your level of involvement.
+          </h2>
+          <p class="text-base sm:text-lg text-inkMuted leading-relaxed">
+            Whether you need a focused live website sprint, a complete custom web or mobile app build, an online store, or a custom IoT monitoring prototype, we can work in the cadence that fits your team.
+          </p>
+        </div>
+
+        <!-- Three Structured Engagement Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+          <!-- TIER 1: Build It With Me -->
+          <div class="studio-card rounded-[4px] p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="font-mono text-xs tracking-wide text-inkMuted">Tier 1 // Co-Build Sprint</span>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-[2px] bg-stoneSurface hairline-all text-ink">Live Session</span>
+              </div>
+
+              <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3">
+                Build It With Me
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                Collaborate directly in a focused live working session. You guide the vision and priorities while watching your pages, copy, and layout take shape in real time.
+              </p>
+
+              <div class="py-4 mb-6 hairline-t hairline-b flex items-baseline justify-between">
+                <div>
+                  <span class="font-mono text-xs text-inkMuted block">Typical Turnaround</span>
+                  <span class="font-serif text-2xl text-ink">Same-Day / 48 Hrs</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-xs text-inkMuted block">Best For</span>
+                  <span class="font-sans text-xs text-ink font-medium">Founders & Launches</span>
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-ink mb-8">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Live screen-share design & engineering session</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>High-converting landing page or compact multi-section site</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Real-time copy refinement & responsive mobile tuning</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Domain connection, SSL & immediate launch walkthrough</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              onclick="selectTier('Build It With Me')"
+              class="btn-secondary w-full py-3 px-5 cursor-pointer"
+            >
+              Choose Build It With Me &rarr;
+            </button>
+          </div>
+
+          <!-- TIER 2: Build It For Me (Featured / Cobalt Blue Signal) -->
+          <div class="studio-card-featured rounded-[4px] p-7 sm:p-9 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="font-mono text-xs tracking-wide text-cobalt font-medium">Tier 2 // Custom Web, App & IoT</span>
+                <span class="font-sans text-xs font-medium px-2.5 py-1 rounded-[2px] bg-cobalt text-white">Most Popular</span>
+              </div>
+
+              <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3">
+                Build It For Me
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                Complete end-to-end engineering and design. Ideal for custom company websites, mobile-first web apps, or connected IoT dashboards and telemetry prototypes.
+              </p>
+
+              <div class="py-4 mb-6 hairline-t hairline-b flex items-baseline justify-between">
+                <div>
+                  <span class="font-mono text-xs text-inkMuted block">Typical Turnaround</span>
+                  <span class="font-serif text-2xl text-ink">1 – 2 Weeks</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-xs text-inkMuted block">Best For</span>
+                  <span class="font-sans text-xs text-cobalt font-medium">Brands, Apps & IoT Systems</span>
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-ink mb-8">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Bespoke multi-page website, web app, or mobile interface</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Optional ESP32 sensor telemetry, Blynk/ThingSpeak, or API integration</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Technical SEO, Answer Engine (AEO) schema & Google Business setup</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Appointment booking, quote forms & CRM/email routing</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Staging preview & two structured revision rounds before publish</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              onclick="selectTier('Build It For Me')"
+              class="btn-cobalt w-full py-3 px-5 cursor-pointer"
+            >
+              Choose Build It For Me &rarr;
+            </button>
+          </div>
+
+          <!-- TIER 3: Build My Online Store -->
+          <div class="studio-card rounded-[4px] p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="font-mono text-xs tracking-wide text-inkMuted">Tier 3 // E-Commerce</span>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-[2px] bg-stoneSurface hairline-all text-ink">Full Storefront</span>
+              </div>
+
+              <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3">
+                Build My Online Store
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                A complete, high-converting digital storefront engineered for physical or digital catalogs—complete with variant rules, fast search, local/global payments, and tax/shipping setup.
+              </p>
+
+              <div class="py-4 mb-6 hairline-t hairline-b flex items-baseline justify-between">
+                <div>
+                  <span class="font-mono text-xs text-inkMuted block">Typical Turnaround</span>
+                  <span class="font-serif text-2xl text-ink">2 – 3 Weeks</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-xs text-inkMuted block">Best For</span>
+                  <span class="font-sans text-xs text-ink font-medium">Retail & Digital Goods</span>
+                </div>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-ink mb-8">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Custom storefront & product catalog setup (up to 500 SKUs)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Size/color variations, instant search & collection filtering</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>M-Pesa, Stripe, PayPal & card checkout integration</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-cobalt font-bold mt-0.5">+</span>
+                  <span>Automated shipping zones, tax rules & order notifications</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              onclick="selectTier('Build My Online Store')"
+              class="btn-secondary w-full py-3 px-5 cursor-pointer"
+            >
+              Choose Online Store &rarr;
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. STANDARD INCLUSIONS & 4-STEP WORKFLOW
+    ========================================================== -->
+    <section id="process" class="py-16 sm:py-24 hairline-b bg-paper">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+
+          <!-- Left Column: Included in Every Build -->
+          <div class="lg:col-span-5">
+            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">4 — Studio & Engineering Baseline</div>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight mb-5">
+              Included in every build.
+            </h2>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-8">
+              Regardless of which engagement tier you choose, every website ships with clean engineering fundamentals and full client ownership.
+            </p>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-4">
+                <span class="font-mono text-xs text-cobalt pt-0.5">1</span>
+                <div>
+                  <h3 class="font-semibold text-sm text-ink">Mobile-First Responsive Engineering</h3>
+                  <p class="text-xs text-inkMuted mt-1 leading-relaxed">Fluid layouts tested across phones, tablets, and wide desktop displays with zero horizontal overflow.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-4">
+                <span class="font-mono text-xs text-cobalt pt-0.5">2</span>
+                <div>
+                  <h3 class="font-semibold text-sm text-ink">SSL, Edge Security & Fast Hosting</h3>
+                  <p class="text-xs text-inkMuted mt-1 leading-relaxed">HTTPS encryption, DDoS mitigation, global CDN caching, and 99.9% uptime deployment.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-4">
+                <span class="font-mono text-xs text-cobalt pt-0.5">3</span>
+                <div>
+                  <h3 class="font-semibold text-sm text-ink">Semantic SEO & AEO Readiness</h3>
+                  <p class="text-xs text-inkMuted mt-1 leading-relaxed">Structured metadata, clean heading hierarchy, fast Core Web Vitals, and AI search discoverability.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-4">
+                <span class="font-mono text-xs text-cobalt pt-0.5">4</span>
+                <div>
+                  <h3 class="font-semibold text-sm text-ink">Analytics & 100% Ownership Handoff</h3>
+                  <p class="text-xs text-inkMuted mt-1 leading-relaxed">Privacy-friendly traffic insights, social/maps integration, and full source & domain control upon launch.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 4-Step Process -->
+          <div class="lg:col-span-7">
+            <div class="font-mono text-xs tracking-wide text-inkMuted mb-3">Execution Cadence</div>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight mb-8">
+              How we go from brief to live domain.
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Step 1 -->
+              <div class="studio-card rounded-[4px] p-6 sm:p-7">
+                <div class="flex items-center justify-between mb-6">
+                  <span class="font-mono text-2xl font-medium text-cobalt">1</span>
+                  <span class="font-mono text-[11px] tracking-wide text-inkMuted">Day 1</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Discovery Call & Scope</h3>
+                <p class="text-sm text-inkMuted leading-relaxed">
+                  We align on your audience, visual direction, required pages, and features—locking in a clear timeline and deliverable checklist.
+                </p>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="studio-card rounded-[4px] p-6 sm:p-7">
+                <div class="flex items-center justify-between mb-6">
+                  <span class="font-mono text-2xl font-medium text-cobalt">2</span>
+                  <span class="font-mono text-[11px] tracking-wide text-inkMuted">Days 2 – 4</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Architecture & Direction</h3>
+                <p class="text-sm text-inkMuted leading-relaxed">
+                  I structure your site map, typography scale, wireframe hierarchy, and core copy so the narrative converts before heavy styling begins.
+                </p>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="studio-card rounded-[4px] p-6 sm:p-7">
+                <div class="flex items-center justify-between mb-6">
+                  <span class="font-mono text-2xl font-medium text-cobalt">3</span>
+                  <span class="font-mono text-[11px] tracking-wide text-inkMuted">Live / Staging</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Live Build & Draft Review</h3>
+                <p class="text-sm text-inkMuted leading-relaxed">
+                  Either we co-build together live on screen, or you receive a private staging URL to test interactions and request fine-tuned adjustments.
+                </p>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="studio-card rounded-[4px] p-6 sm:p-7">
+                <div class="flex items-center justify-between mb-6">
+                  <span class="font-mono text-2xl font-medium text-cobalt">4</span>
+                  <span class="font-mono text-[11px] tracking-wide text-inkMuted">Launch</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Approval & Publish</h3>
+                <p class="text-sm text-inkMuted leading-relaxed">
+                  Once you sign off, I configure your custom domain, DNS redirects, SSL certificates, and analytics—handing you the keys with a walkthrough.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. INTERACTIVE PROJECT BRIEF BUILDER + EDITORIAL FAQ
+    ========================================================== -->
+    <section id="brief" class="py-16 sm:py-24 hairline-b bg-stoneSurface/40">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+          <!-- Left Column (7 cols): Interactive Project Brief & Scope Builder -->
+          <div class="lg:col-span-7">
+            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">5 — Initiate a Build or Engineering Inquiry</div>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-none mb-4">
+              Configure your project brief.
+            </h2>
+            <p class="text-sm sm:text-base text-inkMuted mb-8">
+              Whether you’re launching a website, developing a mobile/web app, prototyping an IoT system, or hiring for a graduate engineering role—send your details directly to Sabastian.
+            </p>
+
+            <form id="projectBriefForm" class="studio-card rounded-[4px] p-6 sm:p-9 space-y-7">
+              <!-- Step A: Tier Toggle -->
+              <div>
+                <label class="block font-sans text-sm font-medium text-ink mb-3">
+                  1. Select engagement model
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="tierSelectorGroup">
+                  <button
+                    type="button"
+                    data-tier="Build It With Me"
+                    onclick="setFormTier('Build It With Me')"
+                    class="tier-option text-left p-3.5 rounded-[3px] hairline-all bg-paper hover:border-ink transition-all cursor-pointer"
+                  >
+                    <div class="font-mono text-[11px] text-inkMuted">Tier 1</div>
+                    <div class="font-semibold text-sm text-ink mt-0.5">Build It With Me</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-tier="Build It For Me"
+                    onclick="setFormTier('Build It For Me')"
+                    class="tier-option text-left p-3.5 rounded-[3px] border-2 border-cobalt bg-cobalt/5 transition-all cursor-pointer"
+                  >
+                    <div class="font-mono text-[11px] text-cobalt">Tier 2 • Recommended</div>
+                    <div class="font-semibold text-sm text-ink mt-0.5">Build It For Me</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-tier="Build My Online Store"
+                    onclick="setFormTier('Build My Online Store')"
+                    class="tier-option text-left p-3.5 rounded-[3px] hairline-all bg-paper hover:border-ink transition-all cursor-pointer"
+                  >
+                    <div class="font-mono text-[11px] text-inkMuted">Tier 3</div>
+                    <div class="font-semibold text-sm text-ink mt-0.5">Build My Online Store</div>
+                  </button>
+                </div>
+                <input type="hidden" id="selectedTierInput" name="tier" value="Build It For Me" />
+              </div>
+
+              <!-- Step B: Optional Add-Ons -->
+              <div>
+                <label class="block font-sans text-sm font-medium text-ink mb-3">
+                  2. Focus areas & studio modules
+                </label>
+                <div class="flex flex-wrap gap-2.5" id="addonsGroup">
+                  <button
+                    type="button"
+                    onclick="toggleAddon(this, 'IoT / ESP32 & Telemetry')"
+                    class="addon-pill font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] hairline-all bg-paper text-ink hover:border-ink transition-colors cursor-pointer"
+                  >
+                    + IoT / ESP32 & Telemetry
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleAddon(this, 'Mobile / Web App Development')"
+                    class="addon-pill font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] hairline-all bg-paper text-ink hover:border-ink transition-colors cursor-pointer"
+                  >
+                    + Mobile / Web App Development
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleAddon(this, 'SEO & AEO Search Setup')"
+                    class="addon-pill font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] hairline-all bg-paper text-ink hover:border-ink transition-colors cursor-pointer"
+                  >
+                    + SEO & AEO Search Setup
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleAddon(this, 'M-Pesa / Stripe Payments')"
+                    class="addon-pill font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] hairline-all bg-paper text-ink hover:border-ink transition-colors cursor-pointer"
+                  >
+                    + M-Pesa / Stripe Payments
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step C: Contact & Project Details -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="clientName" class="block font-sans text-xs font-medium text-inkMuted mb-1.5">
+                    Your name *
+                  </label>
+                  <input
+                    id="clientName"
+                    type="text"
+                    required
+                    placeholder="e.g. Amara Ochieng"
+                    class="w-full px-3.5 py-2.5 rounded-[3px] bg-paper hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+                  />
+                </div>
+                <div>
+                  <label for="clientEmail" class="block font-sans text-xs font-medium text-inkMuted mb-1.5">
+                    Email address *
+                  </label>
+                  <input
+                    id="clientEmail"
+                    type="email"
+                    required
+                    placeholder="amara@company.com"
+                    class="w-full px-3.5 py-2.5 rounded-[3px] bg-paper hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="projectType" class="block font-sans text-xs font-medium text-inkMuted mb-1.5">
+                    Business / project focus
+                  </label>
+                  <input
+                    id="projectType"
+                    type="text"
+                    placeholder="e.g. Architecture firm, SaaS, Retail brand"
+                    class="w-full px-3.5 py-2.5 rounded-[3px] bg-paper hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+                  />
+                </div>
+                <div>
+                  <label for="targetTimeline" class="block font-sans text-xs font-medium text-inkMuted mb-1.5">
+                    Target launch window
+                  </label>
+                  <select
+                    id="targetTimeline"
+                    class="w-full px-3.5 py-2.5 rounded-[3px] bg-paper hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+                  >
+                    <option value="Within 1 week (Rapid Sprint)">Within 1 week (Rapid Sprint)</option>
+                    <option value="2 – 4 weeks" selected>2 – 4 weeks</option>
+                    <option value="1 – 2 months">1 – 2 months</option>
+                    <option value="Flexible / Exploring">Flexible / Exploring</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="projectNotes" class="block font-sans text-xs font-medium text-inkMuted mb-1.5">
+                  Project context & goals *
+                </label>
+                <textarea
+                  id="projectNotes"
+                  rows="3"
+                  required
+                  placeholder="Share a quick summary of what you're building, any existing URL if redesigning, and what success looks like..."
+                  class="w-full px-3.5 py-2.5 rounded-[3px] bg-paper hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+                ></textarea>
+              </div>
+
+              <!-- Live Summary Strip -->
+              <div class="p-4 rounded-[3px] bg-stoneSurface hairline-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="font-sans text-xs text-inkMuted">
+                  Selected scope: <span id="briefSummaryLabel" class="text-ink font-semibold">Build It For Me</span>
+                </div>
+                <button
+                  type="submit"
+                  class="btn-cobalt px-6 py-3 cursor-pointer shrink-0"
+                >
+                  Send project brief &rarr;
+                </button>
+              </div>
+
+              <!-- Inline Confirmation Message Box (Replaces alert()) -->
+              <div id="briefConfirmation" class="hidden p-5 rounded-[3px] bg-cobalt/10 border border-cobalt text-ink space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs tracking-wide text-cobalt font-semibold">Brief Logged // Studio Receipt</span>
+                  <button type="button" onclick="resetBriefForm()" class="font-sans text-xs underline text-inkMuted hover:text-ink cursor-pointer">Send another</button>
+                </div>
+                <p id="confirmationText" class="text-sm leading-relaxed"></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column (5 cols): Editorial FAQ Accordion -->
+          <div id="faq" class="lg:col-span-5">
+            <div class="font-mono text-xs tracking-wide text-inkMuted mb-3">6 — Reference & Answers</div>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-none mb-8">
+              Frequently asked questions.
+            </h2>
+
+            <div class="divide-y divide-ink/15 hairline-t hairline-b" id="faqAccordion">
+              <!-- FAQ 1 -->
+              <div class="py-5">
+                <button
+                  type="button"
+                  onclick="toggleFaq(0)"
+                  class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                >
+                  <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
+                    Do you take on both engineering roles and freelance studio projects?
+                  </span>
+                  <span class="faq-icon font-mono text-lg text-cobalt transition-transform">+</span>
+                </button>
+                <div class="faq-content hidden pt-3 text-sm text-inkMuted leading-relaxed">
+                  Yes. As a B.Tech Electrical & Electronic Engineering graduate (Control Systems), I am actively open to graduate engineering programmes in control, instrumentation, and automation—while also building websites, apps, and IoT prototypes for clients and founders.
+                </div>
+              </div>
+
+              <!-- FAQ 2 -->
+              <div class="py-5">
+                <button
+                  type="button"
+                  onclick="toggleFaq(1)"
+                  class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                >
+                  <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
+                    What hardware, IoT, and software stacks do you work with?
+                  </span>
+                  <span class="faq-icon font-mono text-lg text-cobalt transition-transform">+</span>
+                </button>
+                <div class="faq-content hidden pt-3 text-sm text-inkMuted leading-relaxed">
+                  On the hardware/IoT side: ESP32-WROOM microcontrollers, industrial sensors & load cells, PWM motor control, ThingSpeak, Blynk, AutoCAD, and circuit simulation. On the web & app side: modern HTML/Tailwind/React, mobile-first web apps, and e-commerce checkouts with M-Pesa and Stripe.
+                </div>
+              </div>
+
+              <!-- FAQ 3 -->
+              <div class="py-5">
+                <button
+                  type="button"
+                  onclick="toggleFaq(2)"
+                  class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                >
+                  <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
+                    How fast can a website or prototype go live?
+                  </span>
+                  <span class="faq-icon font-mono text-lg text-cobalt transition-transform">+</span>
+                </button>
+                <div class="faq-content hidden pt-3 text-sm text-inkMuted leading-relaxed">
+                  With <strong>Build It With Me</strong>, focused single-page or compact sites can be designed, refined, and launched within 24–48 hours. Full custom <strong>Build It For Me</strong> websites and app prototypes typically take 1–2 weeks, and complete e-commerce stores launch in 2–3 weeks.
+                </div>
+              </div>
+
+              <!-- FAQ 4 -->
+              <div class="py-5">
+                <button
+                  type="button"
+                  onclick="toggleFaq(3)"
+                  class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                >
+                  <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
+                    How do post-launch updates and ownership work?
+                  </span>
+                  <span class="faq-icon font-mono text-lg text-cobalt transition-transform">+</span>
+                </button>
+                <div class="faq-content hidden pt-3 text-sm text-inkMuted leading-relaxed">
+                  You own 100% of your source code, firmware, domain, and documentation from day one. After launch, you receive a clear handover guide so your team can operate independently—or you can retain me for ongoing feature sprints.
+                </div>
+              </div>
+
+              <!-- FAQ 5 -->
+              <div class="py-5">
+                <button
+                  type="button"
+                  onclick="toggleFaq(4)"
+                  class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                >
+                  <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
+                    Do you support both local Kenyan and international payments?
+                  </span>
+                  <span class="faq-icon font-mono text-lg text-cobalt transition-transform">+</span>
+                </button>
+                <div class="faq-content hidden pt-3 text-sm text-inkMuted leading-relaxed">
+                  Yes. For online stores and booking systems, I configure regional mobile money (M-Pesa STK Push / Paystack / Flutterwave) alongside global card processors like Stripe and PayPal.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       7. EDITORIAL FOOTER & COLOPHON
+  ========================================================== -->
+  <footer class="bg-paper py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pb-10 hairline-b">
+        <div>
+          <div class="font-mono text-xs tracking-wide text-cobalt mb-2">Munyao Sabastian Nzioka — B.Tech Engineering & Studio</div>
+          <p class="font-serif text-3xl sm:text-4xl text-ink max-w-md leading-tight">
+            Control systems, connected IoT, and digital products engineered in Nairobi.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 font-sans text-sm font-medium text-ink">
+          <a href="#work" class="hover:text-cobalt transition-colors">Work</a>
+          <a href="#engineering" class="hover:text-cobalt transition-colors">Engineering</a>
+          <a href="#services" class="hover:text-cobalt transition-colors">Studio Tiers</a>
+          <a href="#brief" class="hover:text-cobalt transition-colors">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-inkMuted">
+        <div>&copy; <span id="currentYear"></span> Munyao Sabastian Nzioka. All rights reserved.</div>
+        <div class="flex flex-wrap items-center gap-4">
+          <span>Nairobi, Kenya</span>
+          <span>&bull;</span>
+          <a href="tel:+254712743498" class="text-ink hover:text-cobalt underline underline-offset-4">
+            0712 743 498
+          </a>
+          <span>&bull;</span>
+          <button
+            type="button"
+            onclick="copyStudioEmail()"
+            class="text-ink hover:text-cobalt underline underline-offset-4 cursor-pointer"
+          >
+            engnzioka@gmail.com
+          </button>
+          <span id="copyToast" class="hidden text-cobalt font-medium">[Copied]</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CASE STUDY EDITORIAL DRAWER / MODAL
+  ========================================================== -->
+  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <!-- Backdrop -->
+    <div onclick="closeCaseStudy()" class="drawer-backdrop fixed inset-0 bg-ink/45 backdrop-blur-xs"></div>
+
+    <!-- Drawer Panel -->
+    <div class="drawer-panel fixed inset-y-0 right-0 w-full max-w-2xl bg-paper shadow-2xl hairline-l overflow-y-auto flex flex-col justify-between">
+      <div class="p-6 sm:p-10">
+        <!-- Drawer Top Bar -->
+        <div class="flex items-center justify-between pb-6 hairline-b mb-8">
+          <span id="modalIndex" class="font-mono text-xs tracking-wide text-cobalt">CASE STUDY // 1</span>
+          <button
+            onclick="closeCaseStudy()"
+            class="btn-secondary px-3 py-1.5 text-xs cursor-pointer"
+          >
+            Close [ESC]
+          </button>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <div class="font-mono text-xs tracking-wide text-inkMuted mb-2" id="modalCategory">Commerce Infrastructure</div>
+        <h2 id="modalTitle" class="font-serif text-4xl sm:text-6xl text-ink leading-none mb-4">Soko</h2>
+        <p id="modalSummary" class="text-base sm:text-lg text-inkMuted leading-relaxed mb-8"></p>
+
+        <!-- Key Metrics Strip -->
+        <div id="modalMetrics" class="grid grid-cols-3 gap-4 p-4 rounded-[4px] bg-stoneSurface hairline-all mb-8"></div>
+
+        <!-- Structured Editorial Breakdown -->
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-mono text-xs tracking-wide text-ink mb-2">1 / The Problem</h3>
+            <p id="modalProblem" class="text-sm text-inkMuted leading-relaxed"></p>
+          </div>
+          <div class="hairline-t pt-6">
+            <h3 class="font-mono text-xs tracking-wide text-ink mb-2">2 / Architecture & Design Approach</h3>
+            <p id="modalArchitecture" class="text-sm text-inkMuted leading-relaxed"></p>
+          </div>
+          <div class="hairline-t pt-6">
+            <h3 class="font-mono text-xs tracking-wide text-ink mb-3">3 / Live Deliverables</h3>
+            <ul id="modalDeliverables" class="space-y-2 text-sm text-ink"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer CTA -->
+      <div class="p-6 sm:px-10 py-5 bg-stoneSurface hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <span class="font-sans text-xs text-inkMuted">Want a similar architecture for your business?</span>
+        <button
+          id="modalCtaBtn"
+          class="btn-cobalt px-5 py-2.5 text-sm cursor-pointer"
+        >
+          Request similar build &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERACTIVITY, CASE STUDIES, BRIEF & FAQ
+  ========================================================== -->
+  <script>
+    // Set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Mobile Menu Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // Smooth Scroll to Project Brief
+    function scrollToBrief() {
+      const briefEl = document.getElementById('brief');
+      if (briefEl) {
+        briefEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================
+    // CASE STUDY DATA & MODAL LOGIC
+    // =========================================================
+    const caseStudies = {
+      thermocontrol: {
+        index: 'CASE STUDY // 1',
+        category: 'Closed-Loop Control & Embedded IoT',
+        title: 'IoT Temperature-Controlled Fan & Data Logger',
+        summary: 'Final-year B.Tech Control Systems capstone project at the Technical University of Kenya: an automated closed-loop thermal regulation system with real-time cloud logging and mobile control.',
+        metrics: [
+          { label: 'Controller', value: 'ESP32-WROOM' },
+          { label: 'Actuation', value: 'PWM 12V DC' },
+          { label: 'Telemetry', value: 'Blynk + Cloud' }
+        ],
+        problem: 'Static cooling systems waste energy running at fixed speeds regardless of ambient thermal load, while lacking remote visibility or historical temperature trend logging.',
+        architecture: 'Engineered a closed-loop feedback controller pairing a DHT22 digital temperature sensor with an ESP32-WROOM microcontroller, AMS1117-3.3 voltage regulation, and an L298N H-Bridge driver to dynamically modulate 12V DC fan speed via PWM while streaming telemetry to ThingSpeak and the Blynk mobile app.',
+        deliverables: [
+          'Closed-loop embedded C/C++ firmware for ESP32-WROOM',
+          'Regulated power supply design (AMS1117-3.3) & L298N PWM motor stage',
+          'Live ThingSpeak cloud data logging & Blynk mobile control interface',
+          'Full engineering design, testing, and stability technical report'
+        ],
+        recommendedTier: 'Build It For Me'
+      },
+      soko: {
+        index: 'CASE STUDY // 3',
+        category: 'Commerce & Storefront Infrastructure',
+        title: 'Soko',
+        summary: 'A fast, mobile-first commerce platform engineered to give independent East African merchants enterprise-grade catalog management and frictionless checkout.',
+        metrics: [
+          { label: 'Checkout Flow', value: '2-Step' },
+          { label: 'Page Load', value: '< 0.9s' },
+          { label: 'Payments', value: 'M-Pesa + Card' }
+        ],
+        problem: 'Growing retail brands often face bloated e-commerce templates that load slowly on mobile networks and lack native support for regional mobile-money settlement alongside international cards.',
+        architecture: 'Designed an editorial, low-weight storefront architecture featuring instant faceted search, clear product variant rules, and a unified checkout layer supporting STK Push mobile payments and global cards.',
+        deliverables: [
+          'Custom responsive storefront & product detail system',
+          'Multi-variant SKU inventory & collection filtering engine',
+          'Integrated M-Pesa, Paystack, and Stripe payment webhooks',
+          'Automated order receipts & merchant fulfillment dashboard'
+        ],
+        recommendedTier: 'Build My Online Store'
+      },
+      silowatch: {
+        index: 'CASE STUDY // 2',
+        category: 'Precision Telemetry & Agri-Monitoring',
+        title: 'Silo Watch',
+        summary: 'A real-time grain storage telemetry interface inspired by industrial silo instrumentation and probe calibration at the National Cereals and Produce Board (NCPB).',
+        metrics: [
+          { label: 'Telemetry Interval', value: '60 Sec' },
+          { label: 'Alert Latency', value: 'Instant SMS' },
+          { label: 'Interface Mode', value: 'High-Contrast' }
+        ],
+        problem: 'Post-harvest grain spoilage happens quietly inside bulk silos when localized moisture pockets go undetected—and legacy industrial dashboards bury critical anomalies under visual clutter.',
+        architecture: 'Applied a calm, high-legibility editorial grid with strict semantic signal colors: neutral stone surfaces for normal readings and high-contrast alerts only when thermal, level, or moisture thresholds drift.',
+        deliverables: [
+          'Real-time silo health overview & historical trend charts',
+          'Threshold-based SMS and email escalation rules',
+          'Offline-resilient field operator mobile web view',
+          'Automated compliance & storage condition exports'
+        ],
+        recommendedTier: 'Build It For Me'
+      },
+      fundi: {
+        index: 'CASE STUDY // 4',
+        category: 'On-Demand Skilled Trades App',
+        title: 'Fundi',
+        summary: 'A structured dispatch and trust platform connecting homeowners and facility managers with vetted electrical, instrumentation, plumbing, and fabrication specialists.',
+        metrics: [
+          { label: 'Booking Time', value: '< 3 Min' },
+          { label: 'Verification', value: 'ID + Trade' },
+          { label: 'Settlement', value: 'Milestone' }
+        ],
+        problem: 'Hiring skilled technicians often breaks down around unverified credentials, opaque pricing estimates, and inconsistent scheduling.',
+        architecture: 'Built a guided intake flow that scopes the repair category upfront, matches nearby vetted technicians, and holds milestone payments until job completion sign-off.',
+        deliverables: [
+          'Guided issue-scoping & instant quote request flow',
+          'Verified technician profile cards with trade credentials',
+          'Live dispatch status tracking & milestone escrow handoff',
+          'Responsive web app optimized for both clients and technicians'
+        ],
+        recommendedTier: 'Build It For Me'
+      }
+    };
+
+    function openCaseStudy(key) {
+      const data = caseStudies[key];
+      if (!data) return;
+
+      document.getElementById('modalIndex').textContent = data.index;
+      document.getElementById('modalCategory').textContent = data.category;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalSummary').textContent = data.summary;
+      document.getElementById('modalProblem').textContent = data.problem;
+      document.getElementById('modalArchitecture').textContent = data.architecture;
+
+      // Render Metrics
+      const metricsContainer = document.getElementById('modalMetrics');
+      metricsContainer.innerHTML = data.metrics.map(m => `
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-inkMuted">${m.label}</div>
+          <div class="font-serif text-xl sm:text-2xl text-ink mt-0.5">${m.value}</div>
+        </div>
+      `).join('');
+
+      // Render Deliverables
+      const delivContainer = document.getElementById('modalDeliverables');
+      delivContainer.innerHTML = data.deliverables.map(item => `
+        <li class="flex items-start gap-3">
+          <span class="font-mono text-cobalt font-bold">+</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      // Wire CTA button to pre-fill Project Brief
+      const modalCtaBtn = document.getElementById('modalCtaBtn');
+      modalCtaBtn.onclick = () => {
+        closeCaseStudy();
+        selectTier(data.recommendedTier, `Interested in a system inspired by ${data.title}.`);
+      };
+
+      const modal = document.getElementById('caseStudyModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      const modal = document.getElementById('caseStudyModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCaseStudy();
+      }
+    });
+
+    // =========================================================
+    // PROJECT ARCHIVE FILTERING
+    // =========================================================
+    function filterProjects(category) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('text-inkMuted');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('text-inkMuted');
+        }
+      });
+
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // =========================================================
+    // INTERACTIVE PROJECT BRIEF BUILDER
+    // =========================================================
+    let selectedAddons = new Set();
+
+    function setFormTier(tierName) {
+      document.getElementById('selectedTierInput').value = tierName;
+      const options = document.querySelectorAll('.tier-option');
+
+      options.forEach(opt => {
+        if (opt.dataset.tier === tierName) {
+          opt.classList.remove('hairline-all', 'bg-paper');
+          opt.classList.add('border-2', 'border-cobalt', 'bg-cobalt/5');
+        } else {
+          opt.classList.remove('border-2', 'border-cobalt', 'bg-cobalt/5');
+          opt.classList.add('hairline-all', 'bg-paper');
+        }
+      });
+
+      updateBriefSummary();
+    }
+
+    function selectTier(tierName, prefillNote = '') {
+      setFormTier(tierName);
+      if (prefillNote) {
+        const notesField = document.getElementById('projectNotes');
+        if (!notesField.value.trim()) {
+          notesField.value = prefillNote;
+        }
+      }
+      scrollToBrief();
+    }
+
+    function toggleAddon(buttonEl, addonName) {
+      if (selectedAddons.has(addonName)) {
+        selectedAddons.delete(addonName);
+        buttonEl.classList.remove('bg-cobalt', 'text-white', 'border-cobalt');
+        buttonEl.classList.add('bg-paper', 'text-ink', 'hairline-all');
+        buttonEl.textContent = `+ ${addonName}`;
+      } else {
+        selectedAddons.add(addonName);
+        buttonEl.classList.remove('bg-paper', 'text-ink', 'hairline-all');
+        buttonEl.classList.add('bg-cobalt', 'text-white', 'border', 'border-cobalt');
+        buttonEl.textContent = `✓ ${addonName}`;
+      }
+      updateBriefSummary();
+    }
+
+    function updateBriefSummary() {
+      const tier = document.getElementById('selectedTierInput').value;
+      const addonCount = selectedAddons.size;
+      const label = addonCount > 0
+        ? `${tier} + ${addonCount} module${addonCount > 1 ? 's' : ''}`
+        : tier;
+      document.getElementById('briefSummaryLabel').textContent = label;
+    }
+
+    // Handle Form Submission with Inline Studio Receipt
+    document.getElementById('projectBriefForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const tier = document.getElementById('selectedTierInput').value;
+      const timeline = document.getElementById('targetTimeline').value;
+      const addonsList = selectedAddons.size > 0
+        ? ` with add-ons (${Array.from(selectedAddons).join(', ')})`
+        : '';
+
+      const confirmationBox = document.getElementById('briefConfirmation');
+      const confirmationText = document.getElementById('confirmationText');
+
+      confirmationText.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>. Your <strong>${escapeHtml(tier)}</strong> brief${escapeHtml(addonsList)} targeting a <strong>${escapeHtml(timeline)}</strong> window has been prepared. Sabastian will follow up at <strong>${escapeHtml(email)}</strong> (or via <strong>engnzioka@gmail.com</strong>) within 24 hours.`;
+
+      confirmationBox.classList.remove('hidden');
+      confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    function resetBriefForm() {
+      document.getElementById('projectBriefForm').reset();
+      selectedAddons.clear();
+      document.querySelectorAll('.addon-pill').forEach(pill => {
+        const rawText = pill.textContent.replace(/^[+✓]\s*/, '');
+        pill.classList.remove('bg-cobalt', 'text-white', 'border', 'border-cobalt');
+        pill.classList.add('bg-paper', 'text-ink', 'hairline-all');
+        pill.textContent = `+ ${rawText}`;
+      });
+      setFormTier('Build It For Me');
+      document.getElementById('briefConfirmation').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // =========================================================
+    // FAQ ACCORDION TOGGLE
+    // =========================================================
+    function toggleFaq(index) {
+      const items = document.querySelectorAll('#faqAccordion > div');
+      items.forEach((item, idx) => {
+        const content = item.querySelector('.faq-content');
+        const icon = item.querySelector('.faq-icon');
+        if (idx === index) {
+          const isOpen = !content.classList.contains('hidden');
+          content.classList.toggle('hidden');
+          icon.textContent = isOpen ? '+' : '−';
+        } else {
+          content.classList.add('hidden');
+          icon.textContent = '+';
+        }
+      });
+    }
+
+    // =========================================================
+    // CLIPBOARD COPY HELPER (IFRAME SAFE)
+    // =========================================================
+    function copyStudioEmail() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'engnzioka@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('copyToast');
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
