@@ -242,11 +242,12 @@
       </a>
 
       <!-- Center Anchor Links -->
-      <nav class="hidden md:flex items-center gap-8 font-sans text-sm font-medium text-inkMuted">
+      <nav class="hidden md:flex items-center gap-7 font-sans text-sm font-medium text-inkMuted">
         <a href="#work" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">1.</span>Work</a>
         <a href="#engineering" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">2.</span>Engineering</a>
-        <a href="#services" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">3.</span>Studio Tiers</a>
-        <a href="#faq" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">4.</span>FAQ</a>
+        <a href="#journal" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">3.</span>Journal</a>
+        <a href="#services" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">4.</span>Studio</a>
+        <a href="#faq" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">5.</span>FAQ</a>
       </nav>
 
       <!-- Right Actions -->
@@ -274,8 +275,9 @@
     <div id="mobileMenu" class="hidden md:hidden bg-paperLight hairline-t px-5 py-4 space-y-2">
       <a href="#work" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">1. Selected Systems & Projects</a>
       <a href="#engineering" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">2. Engineering & IoT Background</a>
-      <a href="#services" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">3. Web & App Studio Tiers</a>
-      <a href="#faq" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">4. Common Questions</a>
+      <a href="#journal" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">3. Field Notes & Engineering Journal</a>
+      <a href="#services" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">4. Web & App Studio Tiers</a>
+      <a href="#faq" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">5. Common Questions</a>
     </div>
   </header>
 
@@ -318,10 +320,10 @@
               <span>&rarr;</span>
             </a>
             <a
-              href="#services"
+              href="#journal"
               class="btn-secondary px-6 py-3.5"
             >
-              Website & app studio tiers
+              Read field notes & journal
             </a>
           </div>
         </div>
@@ -705,7 +707,173 @@
     </section>
 
     <!-- =========================================================
-         5. ENGAGEMENT TIERS ("CHOOSE YOUR LEVEL OF INVOLVEMENT")
+         5. FIELD NOTES & PERSONAL ENGINEERING JOURNAL (BLOG)
+    ========================================================== -->
+    <section id="journal" class="py-16 sm:py-24 hairline-b bg-paper relative overflow-hidden">
+      <!-- Subtle Plane 1 Watermark -->
+      <div aria-hidden="true" class="watermark-text absolute -top-2 right-0 opacity-60">
+        NOTES
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Header & Topic Filters -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div>
+            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">3 — Field Notes & Personal Journal</div>
+            <h2 class="font-serif text-4xl sm:text-6xl text-ink leading-none mb-3">
+              Writing on control, IoT & the web.
+            </h2>
+            <p class="text-sm sm:text-base text-inkMuted max-w-2xl">
+              Practical notes from the workshop, industrial plant floor, and software studio—documenting what happens when physical sensors meet modern interfaces.
+            </p>
+          </div>
+
+          <!-- Journal Category Filter -->
+          <div class="inline-flex flex-wrap gap-1.5 bg-stoneSurface p-1.5 rounded-[4px] hairline-all self-start lg:self-auto" role="tablist">
+            <button
+              onclick="filterJournal('all')"
+              data-journal-filter="all"
+              class="journal-filter-btn bg-ink text-paper font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
+            >
+              All entries (4)
+            </button>
+            <button
+              onclick="filterJournal('hardware')"
+              data-journal-filter="hardware"
+              class="journal-filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
+            >
+              Control & Field
+            </button>
+            <button
+              onclick="filterJournal('iot')"
+              data-journal-filter="iot"
+              class="journal-filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
+            >
+              IoT & Firmware
+            </button>
+            <button
+              onclick="filterJournal('web')"
+              data-journal-filter="web"
+              class="journal-filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
+            >
+              Web & Product
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Lead Essay + Editorial Article List -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Lead Essay Card (Left 6 Cols) -->
+          <article
+            data-journal-cat="hardware"
+            onclick="openArticle('ncpb-lessons')"
+            class="journal-card lg:col-span-6 studio-card rounded-[4px] p-7 sm:p-10 flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-[2px] bg-cobalt text-white">Featured Field Note</span>
+                <span class="font-mono text-xs text-inkMuted">Nov 2026 &bull; 5 min read</span>
+              </div>
+
+              <h3 class="font-serif text-3xl sm:text-4xl text-ink leading-tight mb-4 group-hover:text-cobalt transition-colors">
+                What Calibrating Grain Silo Probes at NCPB Taught Me About Software Reliability
+              </h3>
+
+              <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-6">
+                When you’re standing beside a live conveyor motor control centre or verifying load-cell drift on a weighbridge, edge cases aren’t abstract—they’re physical. Here is how industrial fault-finding and earthing discipline shaped the way I architect web apps and IoT dashboards.
+              </p>
+
+              <!-- Key Takeaways Strip -->
+              <div class="p-4 rounded-[3px] bg-stoneSurface/75 hairline-all mb-8 space-y-2">
+                <div class="font-mono text-[11px] text-inkMuted uppercase tracking-wider">Inside this note</div>
+                <p class="text-xs text-ink leading-relaxed">
+                  &bull; Why sensor noise and contact bounce mirror flaky network states<br>
+                  &bull; Designing operator interfaces that stay calm until a threshold actually drifts
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-4 hairline-t flex items-center justify-between">
+              <span class="font-mono text-xs text-inkMuted">Control & Field Instrumentation</span>
+              <span class="font-sans text-sm font-medium text-cobalt group-hover:underline underline-offset-4">
+                Read full essay &rarr;
+              </span>
+            </div>
+          </article>
+
+          <!-- Right 6 Cols: Stacked Journal Entries -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Entry 2 -->
+            <article
+              data-journal-cat="iot"
+              onclick="openArticle('esp32-pwm')"
+              class="journal-card studio-card rounded-[4px] p-6 sm:p-7 cursor-pointer group"
+            >
+              <div class="flex items-center justify-between font-mono text-xs text-inkMuted mb-2.5">
+                <span class="text-cobalt font-medium">IoT & Firmware</span>
+                <span>Oct 2026 &bull; 4 min read</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2 group-hover:text-cobalt transition-colors">
+                Designing a Closed-Loop PWM Fan Controller on ESP32 Without Power Brownouts
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-4">
+                Lessons from wiring a DHT22 sensor, L298N H-Bridge driver, and AMS1117-3.3 regulator for smooth variable-speed cooling and stable Wi-Fi logging to Blynk and ThingSpeak.
+              </p>
+              <span class="font-sans text-xs font-medium text-cobalt group-hover:underline underline-offset-4">
+                Read note &rarr;
+              </span>
+            </article>
+
+            <!-- Entry 3 -->
+            <article
+              data-journal-cat="web"
+              onclick="openArticle('fast-kenyan-web')"
+              class="journal-card studio-card rounded-[4px] p-6 sm:p-7 cursor-pointer group"
+            >
+              <div class="flex items-center justify-between font-mono text-xs text-inkMuted mb-2.5">
+                <span class="text-cobalt font-medium">Web & Product</span>
+                <span>Sep 2026 &bull; 3 min read</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2 group-hover:text-cobalt transition-colors">
+                Why Local Businesses Need Sub-Second Websites & Frictionless M-Pesa Flows
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-4">
+                Heavy templates lose mobile visitors before the hero image finishes loading. How lightweight architecture and direct STK Push integration turn browsers into buyers.
+              </p>
+              <span class="font-sans text-xs font-medium text-cobalt group-hover:underline underline-offset-4">
+                Read note &rarr;
+              </span>
+            </article>
+
+            <!-- Entry 4 -->
+            <article
+              data-journal-cat="hardware"
+              onclick="openArticle('control-theory-ui')"
+              class="journal-card studio-card rounded-[4px] p-6 sm:p-7 cursor-pointer group"
+            >
+              <div class="flex items-center justify-between font-mono text-xs text-inkMuted mb-2.5">
+                <span class="text-cobalt font-medium">Control & Field</span>
+                <span>Aug 2026 &bull; 4 min read</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2 group-hover:text-cobalt transition-colors">
+                Feedback Loops Everywhere: Applying Digital Control Thinking to Product Design
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-4">
+                From Z-transform stability margins in the classroom to tightening user feedback loops when launching an MVP in 48 hours.
+              </p>
+              <span class="font-sans text-xs font-medium text-cobalt group-hover:underline underline-offset-4">
+                Read note &rarr;
+              </span>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ENGAGEMENT TIERS ("CHOOSE YOUR LEVEL OF INVOLVEMENT")
     ========================================================== -->
     <section id="services" class="py-16 sm:py-24 hairline-b bg-stoneSurface/45 relative overflow-hidden">
       <!-- Subtle Plane 1 Watermark -->
@@ -715,7 +883,7 @@
 
       <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-3xl mb-12 sm:mb-16">
-          <div class="font-mono text-xs tracking-wide text-cobalt mb-3">3 — Websites, Apps & IoT Studio Services</div>
+          <div class="font-mono text-xs tracking-wide text-cobalt mb-3">4 — Websites, Apps & IoT Studio Services</div>
           <h2 class="font-serif text-4xl sm:text-6xl text-ink leading-none mb-4">
             Choose your level of involvement.
           </h2>
@@ -898,7 +1066,7 @@
     </section>
 
     <!-- =========================================================
-         6. STANDARD INCLUSIONS & 4-STEP WORKFLOW
+         7. STANDARD INCLUSIONS & 4-STEP WORKFLOW
     ========================================================== -->
     <section id="process" class="py-16 sm:py-24 hairline-b bg-paper">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -906,7 +1074,7 @@
 
           <!-- Left Column: Included in Every Build -->
           <div class="lg:col-span-5">
-            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">4 — Studio & Engineering Baseline</div>
+            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">5 — Studio & Engineering Baseline</div>
             <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight mb-5">
               Included in every build.
             </h2>
@@ -1012,7 +1180,7 @@
     </section>
 
     <!-- =========================================================
-         6. INTERACTIVE PROJECT BRIEF BUILDER + EDITORIAL FAQ
+         8. INTERACTIVE PROJECT BRIEF BUILDER + EDITORIAL FAQ
     ========================================================== -->
     <section id="brief" class="py-16 sm:py-24 hairline-b bg-stoneSurface/40">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -1020,15 +1188,15 @@
 
           <!-- Left Column (7 cols): Interactive Project Brief & Scope Builder -->
           <div class="lg:col-span-7">
-            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">5 — Initiate a Build or Engineering Inquiry</div>
-            <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-none mb-4">
-              Configure your project brief.
-            </h2>
-            <p class="text-sm sm:text-base text-inkMuted mb-8">
-              Whether you’re launching a website, developing a mobile/web app, prototyping an IoT system, or hiring for a graduate engineering role—send your details directly to Sabastian.
-            </p>
+            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">6 — Initiate a Build or Engineering Inquiry</div>
+            <form id="projectBriefForm" action="https://api.web3forms.com/submit" method="POST" class="studio-card rounded-[4px] p-6 sm:p-9 space-y-7">
+              <!-- Web3Forms Configuration -->
+              <input type="hidden" name="access_key" value="1de1e503-640f-4914-a051-5d9f544caa37" />
+              <input type="hidden" name="subject" id="emailSubjectInput" value="New Studio & Engineering Inquiry — Build It For Me" />
+              <input type="hidden" name="from_name" value="Sabastian Nzioka Portfolio" />
+              <input type="hidden" name="selected_modules" id="selectedModulesInput" value="None" />
+              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
-            <form id="projectBriefForm" class="studio-card rounded-[4px] p-6 sm:p-9 space-y-7">
               <!-- Step A: Tier Toggle -->
               <div>
                 <label class="block font-sans text-sm font-medium text-ink mb-3">
@@ -1065,7 +1233,7 @@
                     <div class="font-semibold text-sm text-ink mt-0.5">Build My Online Store</div>
                   </button>
                 </div>
-                <input type="hidden" id="selectedTierInput" name="tier" value="Build It For Me" />
+                <input type="hidden" id="selectedTierInput" name="engagement_tier" value="Build It For Me" />
               </div>
 
               <!-- Step B: Optional Add-Ons -->
@@ -1113,6 +1281,7 @@
                   </label>
                   <input
                     id="clientName"
+                    name="name"
                     type="text"
                     required
                     placeholder="e.g. Amara Ochieng"
@@ -1125,6 +1294,7 @@
                   </label>
                   <input
                     id="clientEmail"
+                    name="email"
                     type="email"
                     required
                     placeholder="amara@company.com"
@@ -1140,6 +1310,7 @@
                   </label>
                   <input
                     id="projectType"
+                    name="project_focus"
                     type="text"
                     placeholder="e.g. Architecture firm, SaaS, Retail brand"
                     class="w-full px-3.5 py-2.5 rounded-[3px] bg-paper hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
@@ -1151,6 +1322,7 @@
                   </label>
                   <select
                     id="targetTimeline"
+                    name="target_timeline"
                     class="w-full px-3.5 py-2.5 rounded-[3px] bg-paper hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
                   >
                     <option value="Within 1 week (Rapid Sprint)">Within 1 week (Rapid Sprint)</option>
@@ -1167,6 +1339,7 @@
                 </label>
                 <textarea
                   id="projectNotes"
+                  name="message"
                   rows="3"
                   required
                   placeholder="Share a quick summary of what you're building, any existing URL if redesigning, and what success looks like..."
@@ -1181,6 +1354,7 @@
                 </div>
                 <button
                   type="submit"
+                  id="submitBriefBtn"
                   class="btn-cobalt px-6 py-3 cursor-pointer shrink-0"
                 >
                   Send project brief &rarr;
@@ -1190,7 +1364,7 @@
               <!-- Inline Confirmation Message Box (Replaces alert()) -->
               <div id="briefConfirmation" class="hidden p-5 rounded-[3px] bg-cobalt/10 border border-cobalt text-ink space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs tracking-wide text-cobalt font-semibold">Brief Logged // Studio Receipt</span>
+                  <span id="confirmationTitle" class="font-mono text-xs tracking-wide text-cobalt font-semibold">Brief Sent // Delivered to Sabastian</span>
                   <button type="button" onclick="resetBriefForm()" class="font-sans text-xs underline text-inkMuted hover:text-ink cursor-pointer">Send another</button>
                 </div>
                 <p id="confirmationText" class="text-sm leading-relaxed"></p>
@@ -1200,7 +1374,7 @@
 
           <!-- Right Column (5 cols): Editorial FAQ Accordion -->
           <div id="faq" class="lg:col-span-5">
-            <div class="font-mono text-xs tracking-wide text-inkMuted mb-3">6 — Reference & Answers</div>
+            <div class="font-mono text-xs tracking-wide text-inkMuted mb-3">7 — Reference & Answers</div>
             <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-none mb-8">
               Frequently asked questions.
             </h2>
@@ -1299,7 +1473,7 @@
   </main>
 
   <!-- =========================================================
-       7. EDITORIAL FOOTER & COLOPHON
+       9. EDITORIAL FOOTER & COLOPHON
   ========================================================== -->
   <footer class="bg-paper py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -1314,6 +1488,7 @@
         <div class="flex flex-wrap gap-6 font-sans text-sm font-medium text-ink">
           <a href="#work" class="hover:text-cobalt transition-colors">Work</a>
           <a href="#engineering" class="hover:text-cobalt transition-colors">Engineering</a>
+          <a href="#journal" class="hover:text-cobalt transition-colors">Journal</a>
           <a href="#services" class="hover:text-cobalt transition-colors">Studio Tiers</a>
           <a href="#brief" class="hover:text-cobalt transition-colors">Get in touch</a>
         </div>
@@ -1401,7 +1576,51 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: INTERACTIVITY, CASE STUDIES, BRIEF & FAQ
+       JOURNAL ARTICLE READER DRAWER / MODAL
+  ========================================================== -->
+  <div id="articleModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <!-- Backdrop -->
+    <div onclick="closeArticle()" class="drawer-backdrop fixed inset-0 bg-ink/45 backdrop-blur-xs"></div>
+
+    <!-- Reader Panel -->
+    <div class="drawer-panel fixed inset-y-0 right-0 w-full max-w-2xl bg-paper shadow-2xl hairline-l overflow-y-auto flex flex-col justify-between">
+      <div class="p-6 sm:p-10">
+        <!-- Reader Top Bar -->
+        <div class="flex items-center justify-between pb-6 hairline-b mb-8">
+          <span id="articleMeta" class="font-mono text-xs tracking-wide text-cobalt">FIELD NOTE // NOV 2026</span>
+          <button
+            onclick="closeArticle()"
+            class="btn-secondary px-3 py-1.5 text-xs cursor-pointer"
+          >
+            Close [ESC]
+          </button>
+        </div>
+
+        <!-- Article Header -->
+        <div id="articleTag" class="font-mono text-xs text-inkMuted mb-2">Control & Field Instrumentation</div>
+        <h2 id="articleTitle" class="font-serif text-3xl sm:text-5xl text-ink leading-tight mb-6">
+          Article Title
+        </h2>
+
+        <!-- Long-Form Editorial Body -->
+        <div id="articleBody" class="space-y-5 text-base text-ink/90 leading-relaxed"></div>
+      </div>
+
+      <!-- Reader Footer -->
+      <div class="p-6 sm:px-10 py-5 bg-stoneSurface hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <span class="font-sans text-xs text-inkMuted">Have thoughts or want to discuss this topic?</span>
+        <button
+          onclick="closeArticle(); scrollToBrief();"
+          class="btn-primary px-5 py-2.5 text-sm cursor-pointer"
+        >
+          Start a conversation &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERACTIVITY, CASE STUDIES, JOURNAL & FAQ
   ========================================================== -->
   <script>
     // Set current year in footer
@@ -1560,10 +1779,102 @@
       document.body.style.overflow = '';
     }
 
-    // Close modal on Escape key
+    // =========================================================
+    // PERSONAL JOURNAL / BLOG DATA & READER DRAWER
+    // =========================================================
+    const journalArticles = {
+      'ncpb-lessons': {
+        meta: 'FIELD NOTE // NOV 2026 • 5 MIN READ',
+        tag: 'Control & Field Instrumentation',
+        title: 'What Calibrating Grain Silo Probes at NCPB Taught Me About Software Reliability',
+        paragraphs: [
+          'During my industrial attachment at the National Cereals and Produce Board (NCPB), much of our day revolved around verifying physical measurements that operators rely on blindly: weighbridge load cells, conveyor limit switches, compressor interlocks, and silo-level probes.',
+          'When a physical sensor drifts or a contactor chatters, you quickly learn that an alarm fatigue problem is just as dangerous as a broken sensor. If a control panel flashes warnings for harmless fluctuations, operators stop trusting the screen.',
+          'That same principle carries directly into how I build software and IoT dashboards today. Whether I am designing a telemetry interface like Silo Watch or an e-commerce checkout flow, the interface should remain calm, predictable, and quiet during normal operation—surfacing high-contrast alerts only when a threshold genuinely requires human intervention.',
+          'Just as proper earthing and clean cable termination prevent phantom faults on a plant floor, clean state management and graceful error handling keep web and mobile applications dependable under poor network conditions.'
+        ]
+      },
+      'esp32-pwm': {
+        meta: 'ENGINEERING NOTE // OCT 2026 • 4 MIN READ',
+        tag: 'IoT & Embedded Firmware',
+        title: 'Designing a Closed-Loop PWM Fan Controller on ESP32 Without Power Brownouts',
+        paragraphs: [
+          'One of the earliest lessons in moving an IoT prototype from a breadboard to a reliable closed-loop system is power isolation. When an ESP32-WROOM transmits over Wi-Fi while an L298N H-Bridge switches a 12V DC fan via PWM, shared supply transients can easily trigger unexpected microcontroller resets.',
+          'For my final-year capstone project at the Technical University of Kenya, regulating the logic rail cleanly through an AMS1117-3.3 stage with proper decoupling capacitors made the difference between intermittent disconnects and continuous, stable telemetry.',
+          'On the control side, mapping real-time DHT22 temperature readings to proportional PWM duty cycles eliminated the constant on/off relay chatter of basic bang-bang thermostats—reducing power draw while streaming live state updates to both ThingSpeak and the Blynk mobile app.'
+        ]
+      },
+      'fast-kenyan-web': {
+        meta: 'STUDIO ESSAY // SEP 2026 • 3 MIN READ',
+        tag: 'Web & Product Engineering',
+        title: 'Why Local Businesses Need Sub-Second Websites & Frictionless M-Pesa Flows',
+        paragraphs: [
+          'Most visitors browsing a Kenyan retail store, clinic, or engineering firm are doing so on a smartphone over mobile data. Yet many business websites are built on heavy templates bloated with megabytes of unused scripts and unoptimized images.',
+          'When a page takes six seconds to become interactive, potential customers bounce before they ever read your headline. Engineering a site with clean semantic markup, crisp typography, and zero unnecessary dependencies makes it feel instantaneous even on 3G or congested 4G connections.',
+          'The second half of conversion is checkout. Pairing a fast catalog with familiar local settlement—like M-Pesa STK Push alongside card payments—removes the final point of hesitation between discovery and payment.'
+        ]
+      },
+      'control-theory-ui': {
+        meta: 'ENGINEERING ESSAY // AUG 2026 • 4 MIN READ',
+        tag: 'Control & Field Instrumentation',
+        title: 'Feedback Loops Everywhere: Applying Digital Control Thinking to Product Design',
+        paragraphs: [
+          'In Digital Control Engineering, we analyze how a system responds to an input, measure the error between desired output and actual behavior, and tune our controller gain so the system settles quickly without wild overshoot.',
+          'Launching a website or mobile app works the exact same way. Spending months building features in isolation is like running an open-loop system—you have no real-world measurement of how users actually interact with what you built.',
+          'That is why I offer live co-building sprints alongside full custom builds: getting a working, well-structured version in front of real users within days creates an immediate feedback loop so every subsequent iteration is guided by real evidence rather than guesswork.'
+        ]
+      }
+    };
+
+    function openArticle(key) {
+      const article = journalArticles[key];
+      if (!article) return;
+
+      document.getElementById('articleMeta').textContent = article.meta;
+      document.getElementById('articleTag').textContent = article.tag;
+      document.getElementById('articleTitle').textContent = article.title;
+
+      const bodyEl = document.getElementById('articleBody');
+      bodyEl.innerHTML = article.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+
+      const modal = document.getElementById('articleModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArticle() {
+      const modal = document.getElementById('articleModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function filterJournal(category) {
+      const buttons = document.querySelectorAll('.journal-filter-btn');
+      buttons.forEach(btn => {
+        if (btn.dataset.journalFilter === category) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('text-inkMuted');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('text-inkMuted');
+        }
+      });
+
+      const cards = document.querySelectorAll('.journal-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.journalCat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Close modals on Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeCaseStudy();
+        closeArticle();
       }
     });
 
@@ -1647,12 +1958,17 @@
         ? `${tier} + ${addonCount} module${addonCount > 1 ? 's' : ''}`
         : tier;
       document.getElementById('briefSummaryLabel').textContent = label;
+      document.getElementById('selectedModulesInput').value = addonCount > 0
+        ? Array.from(selectedAddons).join(', ')
+        : 'None';
     }
 
-    // Handle Form Submission with Inline Studio Receipt
-    document.getElementById('projectBriefForm').addEventListener('submit', function(e) {
+    // Handle Form Submission via Web3Forms API
+    document.getElementById('projectBriefForm').addEventListener('submit', async function(e) {
       e.preventDefault();
 
+      const form = e.target;
+      const submitBtn = document.getElementById('submitBriefBtn');
       const name = document.getElementById('clientName').value.trim();
       const email = document.getElementById('clientEmail').value.trim();
       const tier = document.getElementById('selectedTierInput').value;
@@ -1661,13 +1977,47 @@
         ? ` with add-ons (${Array.from(selectedAddons).join(', ')})`
         : '';
 
+      document.getElementById('emailSubjectInput').value = `New Inquiry from ${name} — ${tier}`;
+
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Sending brief...';
+
       const confirmationBox = document.getElementById('briefConfirmation');
+      const confirmationTitle = document.getElementById('confirmationTitle');
       const confirmationText = document.getElementById('confirmationText');
 
-      confirmationText.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>. Your <strong>${escapeHtml(tier)}</strong> brief${escapeHtml(addonsList)} targeting a <strong>${escapeHtml(timeline)}</strong> window has been prepared. Sabastian will follow up at <strong>${escapeHtml(email)}</strong> (or via <strong>engnzioka@gmail.com</strong>) within 24 hours.`;
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
 
-      confirmationBox.classList.remove('hidden');
-      confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (result.success) {
+          confirmationBox.classList.remove('bg-red-50', 'border-red-600');
+          confirmationBox.classList.add('bg-cobalt/10', 'border-cobalt');
+          confirmationTitle.classList.remove('text-red-700');
+          confirmationTitle.classList.add('text-cobalt');
+          confirmationTitle.textContent = 'Brief Sent // Delivered to Sabastian';
+          confirmationText.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>. Your <strong>${escapeHtml(tier)}</strong> brief${escapeHtml(addonsList)} targeting a <strong>${escapeHtml(timeline)}</strong> window has been sent directly to <strong>engnzioka@gmail.com</strong>. Sabastian will reply to <strong>${escapeHtml(email)}</strong> within 24 hours.`;
+        } else {
+          throw new Error(result.message || 'Submission failed');
+        }
+      } catch (err) {
+        confirmationBox.classList.remove('bg-cobalt/10', 'border-cobalt');
+        confirmationBox.classList.add('bg-red-50', 'border-red-600');
+        confirmationTitle.classList.remove('text-cobalt');
+        confirmationTitle.classList.add('text-red-700');
+        confirmationTitle.textContent = 'Delivery Issue // Direct Email Fallback';
+        confirmationText.innerHTML = `We couldn’t reach the mail server right now. Please email your brief directly to <a href="mailto:engnzioka@gmail.com" class="underline font-semibold">engnzioka@gmail.com</a> or call <strong>0712 743 498</strong>.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+        confirmationBox.classList.remove('hidden');
+        confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
 
     function resetBriefForm() {
