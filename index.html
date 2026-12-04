@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sabastian Nzioka — Electrical & Control Systems Engineer | IoT, Web & App Studio</title>
-  <meta name="description" content="Electrical & Electronic Engineering graduate (Control Systems) building IoT telemetry systems, mobile apps, and fast commercial websites in Nairobi." />
+  <title>Sabastian Nzioka — Control Systems Engineer | IoT, Web &amp; App Studio</title>
+  <meta name="description" content="Munyao Sabastian Nzioka — Electrical & Electronic Engineering graduate (Control Systems) building closed-loop IoT telemetry systems, mobile apps, and fast commercial websites in Nairobi." />
 
   <!-- Google Fonts: Newsreader, DM Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,6 +25,8 @@
             inkMuted: '#575652',
             cobalt: '#0047AB',
             cobaltHover: '#003580',
+            signalGreen: '#15803D',
+            signalAmber: '#B45309',
           },
           fontFamily: {
             serif: ['"Newsreader"', 'Georgia', 'serif'],
@@ -41,7 +43,7 @@
       --bg-paper: #F7F5F0;
       --bg-stone: #EFECE6;
       --ink: #1A1A19;
-      --hairline: rgba(26, 26, 25, 0.15);
+      --hairline: rgba(26, 26, 25, 0.16);
       --cobalt: #0047AB;
     }
 
@@ -53,22 +55,21 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Subtle architectural drafting grid texture on hero */
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(26, 26, 25, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 26, 25, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
     .hairline-b { border-bottom: 1px solid var(--hairline); }
     .hairline-t { border-top: 1px solid var(--hairline); }
     .hairline-r { border-right: 1px solid var(--hairline); }
     .hairline-l { border-left: 1px solid var(--hairline); }
     .hairline-all { border: 1px solid var(--hairline); }
 
-    .watermark-text {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(7rem, 23vw, 22rem);
-      line-height: 0.85;
-      color: rgba(26, 26, 25, 0.032);
-      user-select: none;
-      pointer-events: none;
-      letter-spacing: -0.03em;
-    }
-
+    /* Tactile Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -82,15 +83,15 @@
       letter-spacing: -0.01em;
       border: 1px solid #1A1A19;
       border-radius: 3px;
-      box-shadow: 2px 2px 0px rgba(26, 26, 25, 0.25);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      box-shadow: 2px 2px 0px rgba(26, 26, 25, 0.28);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease;
     }
 
     .btn-primary:hover {
       background-color: #0047AB;
       border-color: #0047AB;
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px rgba(0, 71, 171, 0.3);
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4px 4px 0px rgba(0, 71, 171, 0.32);
     }
 
     .btn-primary:active {
@@ -111,15 +112,15 @@
       letter-spacing: -0.01em;
       border: 1px solid #0047AB;
       border-radius: 3px;
-      box-shadow: 2px 2px 0px rgba(26, 26, 25, 0.24);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      box-shadow: 2px 2px 0px rgba(26, 26, 25, 0.25);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease;
     }
 
     .btn-cobalt:hover {
       background-color: #003580;
       border-color: #003580;
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px rgba(26, 26, 25, 0.3);
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4px 4px 0px rgba(26, 26, 25, 0.32);
     }
 
     .btn-cobalt:active {
@@ -141,14 +142,14 @@
       border: 1px solid rgba(26, 26, 25, 0.28);
       border-radius: 3px;
       box-shadow: 2px 2px 0px rgba(26, 26, 25, 0.08);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
     }
 
     .btn-secondary:hover {
       background-color: #EFECE6;
       border-color: #1A1A19;
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px rgba(26, 26, 25, 0.14);
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 3.5px 3.5px 0px rgba(26, 26, 25, 0.15);
     }
 
     .btn-secondary:active {
@@ -156,29 +157,62 @@
       box-shadow: 0px 0px 0px rgba(26, 26, 25, 0.1);
     }
 
+    /* Editorial Cards with Tactile Offset Shadow */
     .studio-card {
       background-color: #FAF8F5;
       border: 1px solid rgba(26, 26, 25, 0.18);
       box-shadow: 3px 3px 0px rgba(26, 26, 25, 0.07);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
     }
 
     .studio-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0px rgba(26, 26, 25, 0.12);
-      border-color: rgba(26, 26, 25, 0.34);
+      transform: translate(-2.5px, -2.5px);
+      box-shadow: 6px 6px 0px rgba(26, 26, 25, 0.13);
+      border-color: rgba(26, 26, 25, 0.36);
     }
 
     .studio-card-featured {
       background-color: #FAF8F5;
       border: 1.5px solid #0047AB;
-      box-shadow: 4px 4px 0px rgba(0, 71, 171, 0.15);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 4px 4px 0px rgba(0, 71, 171, 0.16);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
     }
 
     .studio-card-featured:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px rgba(0, 71, 171, 0.22);
+      transform: translate(-2.5px, -2.5px);
+      box-shadow: 7px 7px 0px rgba(0, 71, 171, 0.24);
+    }
+
+    /* Live Status Beacon Pulse */
+    @keyframes beaconPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.65); opacity: 0.35; }
+    }
+
+    .beacon-ring {
+      animation: beaconPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Subtle Signal Flow Dash Animation for Architecture Schematic */
+    @keyframes signalFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .signal-trace {
+      stroke-dasharray: 4 4;
+      animation: signalFlow 1.8s linear infinite;
+    }
+
+    /* Scroll-Triggered Choreography */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     ::-webkit-scrollbar { width: 8px; }
@@ -193,13 +227,18 @@
 <body class="selection:bg-cobalt selection:text-white">
 
   <!-- =========================================================
-       1. MINIMAL STICKY NAVIGATION
+       1. MINIMAL STICKY NAVIGATION + SCROLL PROGRESS BAR
   ========================================================== -->
-  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md hairline-b">
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md hairline-b">
+    <!-- Live Scroll Progress Indicator -->
+    <div class="w-full h-[2.5px] bg-stoneSurface overflow-hidden">
+      <div id="scrollProgressBar" class="h-full bg-cobalt w-0 transition-[width] duration-75 ease-out"></div>
+    </div>
+
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Brand / Studio Monogram -->
       <a href="#" class="flex items-center gap-3 group">
-        <span class="w-8 h-8 rounded-[3px] bg-ink text-paper font-serif italic text-base font-medium flex items-center justify-center group-hover:bg-cobalt transition-colors">
+        <span class="w-8 h-8 rounded-[3px] bg-ink text-paper font-serif italic text-base font-medium flex items-center justify-center group-hover:bg-cobalt transition-colors shadow-[2px_2px_0px_rgba(0,71,171,0.3)]">
           SN
         </span>
         <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
@@ -207,18 +246,18 @@
             Sabastian Nzioka
           </span>
           <span class="hidden md:inline font-mono text-xs text-inkMuted">
-            — Engineering & Studio / NBO
+            — Control Systems &amp; Studio / NBO
           </span>
         </div>
       </a>
 
       <!-- Center Anchor Links -->
       <nav class="hidden md:flex items-center gap-7 font-sans text-sm font-medium text-inkMuted">
-        <a href="#work" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">1.</span>Work</a>
-        <a href="#engineering" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">2.</span>Engineering</a>
-        <a href="./blog.html" class="hover:text-cobalt transition-colors py-2 inline-flex items-center gap-1"><span class="font-mono text-xs text-inkMuted/70 mr-0.5">3.</span>Blog &amp; Lab <span class="font-mono text-[10px] text-cobalt">&nearr;</span></a>
-        <a href="#services" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">4.</span>Studio</a>
-        <a href="#faq" class="hover:text-ink transition-colors py-2"><span class="font-mono text-xs text-inkMuted/70 mr-1">5.</span>FAQ</a>
+        <a href="#work" class="hover:text-ink transition-colors py-2">Work</a>
+        <a href="#engineering" class="hover:text-ink transition-colors py-2">Engineering</a>
+        <a href="./blog.html" class="hover:text-cobalt transition-colors py-2 inline-flex items-center gap-1">Blog &amp; Lab <span class="font-mono text-[10px] text-cobalt">&nearr;</span></a>
+        <a href="#services" class="hover:text-ink transition-colors py-2">Studio</a>
+        <a href="#faq" class="hover:text-ink transition-colors py-2">FAQ</a>
       </nav>
 
       <!-- Right Actions -->
@@ -230,6 +269,7 @@
           Blog &amp; Lab &nearr;
         </a>
         <button
+          type="button"
           onclick="scrollToBrief()"
           class="btn-primary px-4 sm:px-5 py-2 sm:py-2.5 text-sm cursor-pointer"
         >
@@ -238,6 +278,7 @@
         <!-- Mobile Menu Toggle -->
         <button
           id="mobileMenuBtn"
+          type="button"
           aria-label="Toggle Menu"
           class="md:hidden p-2.5 rounded-[3px] hairline-all text-ink hover:bg-stoneSurface transition-colors"
         >
@@ -250,99 +291,235 @@
 
     <!-- Mobile Dropdown Navigation -->
     <div id="mobileMenu" class="hidden md:hidden bg-paperLight hairline-t px-5 py-4 space-y-2">
-      <a href="#work" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">1. Selected Systems &amp; Projects</a>
-      <a href="#engineering" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">2. Engineering &amp; IoT Background</a>
-      <a href="./blog.html" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-cobalt">3. Engineering Blog &amp; IoT Lab &nearr;</a>
-      <a href="#services" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">4. Web &amp; App Studio Tiers</a>
-      <a href="#faq" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">5. Common Questions</a>
+      <a href="#work" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">Selected Systems &amp; Projects</a>
+      <a href="#engineering" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">Engineering &amp; IoT Background</a>
+      <a href="./blog.html" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-cobalt">Engineering Blog &amp; IoT Lab &nearr;</a>
+      <a href="#services" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">Web &amp; App Studio Tiers</a>
+      <a href="#faq" onclick="closeMobileMenu()" class="block py-2 font-sans text-sm font-medium text-ink">Common Questions</a>
     </div>
   </header>
 
   <main>
     <!-- =========================================================
-         2. EDITORIAL HERO SECTION + VALUE PILLARS
+         2. EDITORIAL HERO + LIVE ESP32 CLOSED-LOOP TELEMETRY SANDBOX
     ========================================================== -->
-    <section class="relative overflow-hidden hairline-b pt-12 sm:pt-20 pb-16 sm:pb-24">
-      <div aria-hidden="true" class="watermark-text absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap z-0">
-        SYSTEMS
-      </div>
-
-      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <!-- Metadata Bar -->
+    <section class="drafting-grid hairline-b pt-10 sm:pt-16 pb-16 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Live Status Metadata Bar -->
         <div class="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-12 font-mono text-xs text-inkMuted tracking-wide">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-cobalt inline-block"></span>
-            <span>Electrical &amp; Electronic Engineering (Control Systems)</span>
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[3px] bg-paperLight hairline-all">
+            <span class="relative flex h-2 w-2">
+              <span class="beacon-ring absolute inline-flex h-full w-full rounded-full bg-signalGreen opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-signalGreen"></span>
+            </span>
+            <span class="text-ink font-medium">Available for Engineering &amp; Studio Builds — Nairobi</span>
           </div>
-          <div>Nairobi, Kenya — Engineering, IoT &amp; Web Studio</div>
-        </div>
-
-        <!-- Editorial Headline -->
-        <div class="max-w-4xl">
-          <h1 class="font-serif text-5xl sm:text-7xl lg:text-[5.25rem] leading-[1.02] tracking-tight text-ink mb-6 sm:mb-8">
-            Control systems engineering, <span class="italic text-cobalt">connected IoT</span>, and modern web &amp; app products.
-          </h1>
-          <p class="text-base sm:text-xl text-inkMuted max-w-2xl leading-relaxed mb-8 sm:mb-10">
-            I’m Munyao Sabastian Nzioka—an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in Control Systems. From industrial instrumentation and ESP32 closed-loop telemetry to custom websites, mobile apps, and storefronts, I bridge physical hardware and clean digital software.
-          </p>
-
-          <!-- Primary & Secondary Hero CTAs -->
-          <div class="flex flex-wrap items-center gap-4 mb-16 sm:mb-20">
-            <a
-              href="#work"
-              class="btn-cobalt px-6 py-3.5"
-            >
-              <span>Explore engineering &amp; web work</span>
-              <span>&rarr;</span>
-            </a>
-            <a
-              href="./blog.html"
-              class="btn-secondary px-6 py-3.5"
-            >
-              Open Engineering Blog &amp; IoT Lab &nearr;
-            </a>
+          <div class="flex items-center gap-3">
+            <span>B.Tech Electrical &amp; Electronic Eng. (Control Systems)</span>
           </div>
         </div>
 
-        <!-- 3-Column Discipline Pillars -->
-        <div class="grid grid-cols-1 md:grid-cols-3 hairline-all rounded-[4px] bg-paperLight/80 backdrop-blur-sm overflow-hidden">
-          <div class="p-6 sm:p-8 border-b md:border-b-0 md:border-r border-ink/15">
-            <div class="font-mono text-xs text-cobalt tracking-wide mb-3">1 / Control &amp; Instrumentation</div>
-            <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Industrial reliability</h2>
-            <p class="text-sm text-inkMuted leading-relaxed">
-              Grounded in digital control theory, stability analysis, and hands-on industrial maintenance at NCPB—calibrating silo probes, load cells, and motor control centres.
+        <!-- Split Editorial Hero: Left Pitch + Right Interactive Hardware Console -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16 sm:mb-20">
+          <!-- Left Column (7 cols) -->
+          <div class="lg:col-span-7">
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.35rem] leading-[1.03] tracking-tight text-ink mb-6">
+              I build <span class="italic text-cobalt">control systems</span> that hold steady—and web &amp; mobile products that move fast.
+            </h1>
+            <p class="text-base sm:text-lg text-inkMuted max-w-2xl leading-relaxed mb-8">
+              I’m <strong>Munyao Sabastian Nzioka</strong>, an Electrical &amp; Electronic Engineering graduate (Control Systems) from the Technical University of Kenya. From industrial instrumentation and ESP32 closed-loop telemetry to custom websites, mobile apps, and storefronts, I bridge physical hardware with crisp digital software.
             </p>
+
+            <!-- Primary & Secondary Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="#work"
+                class="btn-cobalt px-6 py-3.5"
+              >
+                <span>Explore engineering &amp; web work</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                href="./blog.html"
+                class="btn-secondary px-6 py-3.5"
+              >
+                Open Engineering Blog &amp; IoT Lab &nearr;
+              </a>
+            </div>
           </div>
 
-          <div class="p-6 sm:p-8 border-b md:border-b-0 md:border-r border-ink/15">
-            <div class="font-mono text-xs text-cobalt tracking-wide mb-3">2 / Embedded Systems &amp; IoT</div>
-            <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Hardware to cloud</h2>
-            <p class="text-sm text-inkMuted leading-relaxed">
-              Firmware development on ESP32 microcontrollers, sensor interfacing, PWM actuation, and real-time mobile telemetry via Blynk, ThingSpeak, and custom dashboards.
-            </p>
+          <!-- Right Column (5 cols): Closed-Loop Control & Software Architecture Schematic -->
+          <div class="lg:col-span-5">
+            <div class="studio-card rounded-[4px] overflow-hidden bg-paperLight">
+              <!-- Schematic Top Header -->
+              <div class="px-4 py-3 bg-stoneSurface hairline-b flex items-center justify-between font-mono text-[11px]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                  <span class="font-semibold text-ink">SYSTEM ARCHITECTURE</span>
+                </div>
+                <span class="text-inkMuted">HARDWARE &rarr; CLOUD &rarr; UI</span>
+              </div>
+
+              <!-- Crisp SVG Closed-Loop Control & Product Schematic -->
+              <div class="p-5 sm:p-6 space-y-5">
+                <div class="p-3.5 rounded-[3px] bg-paper hairline-all">
+                  <svg class="w-full h-auto" viewBox="0 0 380 226" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Closed-loop control and software architecture schematic">
+                    <!-- Subtle Schematic Frame Grid -->
+                    <rect x="0.5" y="0.5" width="379" height="225" rx="2" stroke="rgba(26,26,25,0.08)" />
+
+                    <!-- Reference Input r(t) -->
+                    <text x="12" y="34" fill="#575652" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="500">REF r(t)</text>
+                    <line x1="12" y1="42" x2="50" y2="42" stroke="#1A1A19" stroke-width="1.25" />
+                    <polygon points="50,39 56,42 50,45" fill="#1A1A19" />
+
+                    <!-- Summing Junction -->
+                    <circle cx="66" cy="42" r="9" fill="#FAF8F5" stroke="#1A1A19" stroke-width="1.25" />
+                    <text x="63" y="45" fill="#1A1A19" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">&Sigma;</text>
+                    <text x="53" y="31" fill="#0047AB" font-family="IBM Plex Mono, monospace" font-size="8">+</text>
+                    <text x="72" y="58" fill="#B45309" font-family="IBM Plex Mono, monospace" font-size="9">&minus;</text>
+
+                    <!-- Forward Path: Junction -> ESP32 Controller -->
+                    <line x1="75" y1="42" x2="98" y2="42" stroke="#0047AB" stroke-width="1.4" class="signal-trace" />
+                    <polygon points="98,39 104,42 98,45" fill="#0047AB" />
+
+                    <!-- Block 1: ESP32-WROOM / Control Logic -->
+                    <rect x="106" y="18" width="122" height="48" rx="3" fill="#FAF8F5" stroke="#0047AB" stroke-width="1.5" />
+                    <text x="115" y="33" fill="#0047AB" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600">CONTROLLER</text>
+                    <text x="115" y="47" fill="#1A1A19" font-family="DM Sans, sans-serif" font-size="11" font-weight="600">ESP32 &amp; Control Logic</text>
+                    <text x="115" y="58" fill="#575652" font-family="IBM Plex Mono, monospace" font-size="7.5">PID / PWM / Z-DOMAIN</text>
+
+                    <!-- Forward Path: ESP32 -> Actuation & Physical Plant -->
+                    <line x1="228" y1="42" x2="250" y2="42" stroke="#0047AB" stroke-width="1.4" class="signal-trace" />
+                    <polygon points="250,39 256,42 250,45" fill="#0047AB" />
+
+                    <!-- Block 2: Physical Plant & Actuation -->
+                    <rect x="258" y="18" width="110" height="48" rx="3" fill="#FAF8F5" stroke="#1A1A19" stroke-width="1.25" />
+                    <text x="266" y="33" fill="#575652" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="500">PHYSICAL PLANT</text>
+                    <text x="266" y="47" fill="#1A1A19" font-family="DM Sans, sans-serif" font-size="11" font-weight="600">Actuators &amp; Load</text>
+                    <text x="266" y="58" fill="#575652" font-family="IBM Plex Mono, monospace" font-size="7.5">L298N / MCC / MOTORS</text>
+
+                    <!-- Feedback Path Down to Sensors -->
+                    <line x1="313" y1="66" x2="313" y2="112" stroke="#1A1A19" stroke-width="1.25" />
+                    <line x1="313" y1="112" x2="256" y2="112" stroke="#1A1A19" stroke-width="1.25" />
+                    <polygon points="256,109 250,112 256,115" fill="#1A1A19" />
+
+                    <!-- Block 3: Sensing & Instrumentation -->
+                    <rect x="122" y="92" width="126" height="40" rx="3" fill="#EFECE6" stroke="#1A1A19" stroke-width="1.2" />
+                    <text x="131" y="107" fill="#575652" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="500">FEEDBACK SENSING</text>
+                    <text x="131" y="121" fill="#1A1A19" font-family="DM Sans, sans-serif" font-size="10.5" font-weight="600">DHT22, Probes &amp; Load Cells</text>
+
+                    <!-- Feedback Return to Summing Junction -->
+                    <line x1="122" y1="112" x2="66" y2="112" stroke="#1A1A19" stroke-width="1.25" />
+                    <line x1="66" y1="112" x2="66" y2="53" stroke="#1A1A19" stroke-width="1.25" />
+                    <polygon points="63,55 66,49 69,55" fill="#1A1A19" />
+
+                    <!-- Telemetry Bridge Down to Cloud & Digital Products -->
+                    <line x1="167" y1="66" x2="167" y2="92" stroke="#0047AB" stroke-width="1.2" stroke-dasharray="2 2" />
+                    <line x1="185" y1="132" x2="185" y2="156" stroke="#0047AB" stroke-width="1.4" class="signal-trace" />
+                    <polygon points="182,156 185,162 188,156" fill="#0047AB" />
+                    <text x="193" y="148" fill="#0047AB" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="500">MQTT / HTTPS / API STREAM</text>
+
+                    <!-- Block 4: Cloud Telemetry & Web/Mobile Layer -->
+                    <rect x="24" y="164" width="332" height="48" rx="3" fill="#FAF8F5" stroke="#0047AB" stroke-width="1.5" />
+                    <text x="36" y="180" fill="#0047AB" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600">CLOUD TELEMETRY &amp; DIGITAL PRODUCT LAYER</text>
+                    <text x="36" y="195" fill="#1A1A19" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600">Web Dashboards, Mobile Apps &amp; Commerce</text>
+                    <text x="36" y="206" fill="#575652" font-family="IBM Plex Mono, monospace" font-size="7.5">BLYNK &bull; THINGSPEAK &bull; REACT / NEXT.JS &bull; M-PESA &amp; STRIPE</text>
+                  </svg>
+                </div>
+
+                <!-- System Step-Response & Stability Curve Schematic -->
+                <div class="p-3.5 rounded-[3px] bg-paper hairline-all">
+                  <div class="flex items-center justify-between font-mono text-[10px] text-inkMuted mb-2">
+                    <span>STEP RESPONSE // CRITICALLY DAMPED</span>
+                    <span class="text-cobalt font-medium">ZERO OVERSHOOT</span>
+                  </div>
+                  <svg class="w-full h-16 overflow-visible" viewBox="0 0 340 60" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Critically damped system step response curve">
+                    <!-- Reference Grid Lines -->
+                    <line x1="24" y1="12" x2="332" y2="12" stroke="#B45309" stroke-width="1" stroke-dasharray="4 3" />
+                    <line x1="24" y1="32" x2="332" y2="32" stroke="rgba(26,26,25,0.08)" stroke-dasharray="2 3" />
+                    <line x1="24" y1="50" x2="332" y2="50" stroke="rgba(26,26,25,0.22)" stroke-width="1" />
+                    <line x1="24" y1="6" x2="24" y2="50" stroke="rgba(26,26,25,0.22)" stroke-width="1" />
+
+                    <!-- Labels -->
+                    <text x="2" y="15" fill="#B45309" font-family="IBM Plex Mono, monospace" font-size="7.5">1.0</text>
+                    <text x="2" y="52" fill="#575652" font-family="IBM Plex Mono, monospace" font-size="7.5">0.0</text>
+                    <text x="266" y="9" fill="#B45309" font-family="IBM Plex Mono, monospace" font-size="7.5">SETPOINT r(t)</text>
+
+                    <!-- Underdamped Ghost Curve for Engineering Contrast -->
+                    <path d="M24 50 C 56 50, 72 4, 96 5 C 118 6, 130 18, 152 12 C 174 8, 195 13, 332 12" stroke="rgba(26,26,25,0.18)" stroke-width="1.2" stroke-dasharray="2 2" />
+
+                    <!-- Critically Damped Cobalt Response Curve -->
+                    <path d="M24 50 C 58 50, 82 14, 148 12.5 C 205 11.8, 270 12, 332 12" stroke="#0047AB" stroke-width="2.2" stroke-linecap="round" />
+
+                    <!-- Settling Point Marker -->
+                    <circle cx="148" cy="12.5" r="3" fill="#0047AB" />
+                    <text x="155" y="24" fill="#0047AB" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="500">SETTLED (t_s)</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Schematic Footer Action -->
+              <div class="px-5 py-3 bg-stoneSurface/75 hairline-t flex items-center justify-between font-mono text-[11px]">
+                <span class="text-inkMuted">CONTROL THEORY &rarr; PRODUCTION CODE</span>
+                <button type="button" onclick="openCaseStudy('thermocontrol')" class="text-cobalt font-medium hover:underline underline-offset-4 cursor-pointer">
+                  Inspect SmartTemp &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Discipline Mode Switcher + 3-Column Pillars -->
+        <div class="reveal-on-scroll">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <span class="font-mono text-xs text-inkMuted tracking-wide">CORE PRACTICE // CLICK A DISCIPLINE TO HIGHLIGHT</span>
+            <div class="inline-flex gap-1.5 bg-stoneSurface p-1 rounded-[3px] hairline-all">
+              <button type="button" onclick="highlightPillar('all')" data-pillar-btn="all" class="pillar-tab-btn bg-ink text-paper font-mono text-[11px] px-2.5 py-1 rounded-[2px] cursor-pointer">All</button>
+              <button type="button" onclick="highlightPillar('control')" data-pillar-btn="control" class="pillar-tab-btn text-inkMuted hover:text-ink font-mono text-[11px] px-2.5 py-1 rounded-[2px] cursor-pointer">Control</button>
+              <button type="button" onclick="highlightPillar('iot')" data-pillar-btn="iot" class="pillar-tab-btn text-inkMuted hover:text-ink font-mono text-[11px] px-2.5 py-1 rounded-[2px] cursor-pointer">IoT</button>
+              <button type="button" onclick="highlightPillar('web')" data-pillar-btn="web" class="pillar-tab-btn text-inkMuted hover:text-ink font-mono text-[11px] px-2.5 py-1 rounded-[2px] cursor-pointer">Web &amp; Apps</button>
+            </div>
           </div>
 
-          <div class="p-6 sm:p-8">
-            <div class="font-mono text-xs text-cobalt tracking-wide mb-3">3 / Websites &amp; App Development</div>
-            <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Fast digital products</h2>
-            <p class="text-sm text-inkMuted leading-relaxed">
-              Designing and engineering responsive websites, e-commerce storefronts, and mobile-first applications with the same precision and clarity required in engineering.
-            </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 hairline-all rounded-[4px] bg-paperLight overflow-hidden shadow-[3px_3px_0px_rgba(26,26,25,0.06)]">
+            <div data-pillar="control" class="discipline-pillar p-6 sm:p-8 border-b md:border-b-0 md:border-r border-ink/15 transition-colors duration-200">
+              <div class="font-mono text-xs text-cobalt tracking-wide mb-3">Control &amp; Instrumentation</div>
+              <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Industrial reliability</h2>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                Grounded in digital control theory, stability analysis, and hands-on industrial maintenance at NCPB—calibrating silo probes, load cells, and motor control centres.
+              </p>
+            </div>
+
+            <div data-pillar="iot" class="discipline-pillar p-6 sm:p-8 border-b md:border-b-0 md:border-r border-ink/15 transition-colors duration-200">
+              <div class="font-mono text-xs text-cobalt tracking-wide mb-3">Embedded Systems &amp; IoT</div>
+              <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Hardware to cloud</h2>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                Firmware development on ESP32 microcontrollers, sensor interfacing, PWM actuation, and real-time mobile telemetry via Blynk, ThingSpeak, and custom dashboards.
+              </p>
+            </div>
+
+            <div data-pillar="web" class="discipline-pillar p-6 sm:p-8 transition-colors duration-200">
+              <div class="font-mono text-xs text-cobalt tracking-wide mb-3">Websites &amp; App Development</div>
+              <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Fast digital products</h2>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                Designing and engineering responsive websites, e-commerce storefronts, and mobile-first applications with the same precision and clarity required in engineering.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         3. SELECTED WORK & ENGINEERING PROTOTYPES SHOWCASE
+         SELECTED WORK & ENGINEERING PROTOTYPES SHOWCASE
     ========================================================== -->
     <section id="work" class="py-16 sm:py-24 hairline-b bg-paper">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <!-- Section Header + Filter Tabs -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <div class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div>
             <div class="flex flex-wrap items-center gap-3 mb-3">
-              <span class="font-mono text-xs tracking-wide text-cobalt">1 — Engineering &amp; Digital Archive</span>
+              <span class="font-mono text-xs tracking-wide text-cobalt">Selected Archive</span>
               <span id="liveFeedBadge" class="font-mono text-[11px] px-2 py-0.5 rounded-[2px] bg-stoneSurface hairline-all text-inkMuted">
                 Synced with blog feed
               </span>
@@ -355,6 +532,7 @@
           <!-- Interactive Filter Tabs -->
           <div class="inline-flex flex-wrap gap-1.5 bg-stoneSurface p-1.5 rounded-[4px] hairline-all self-start lg:self-auto" role="tablist">
             <button
+              type="button"
               onclick="filterProjects('all')"
               data-filter="all"
               class="filter-btn bg-ink text-paper font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
@@ -362,6 +540,7 @@
               All systems (<span id="allProjectsCount">4</span>)
             </button>
             <button
+              type="button"
               onclick="filterProjects('iot')"
               data-filter="iot"
               class="filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
@@ -369,6 +548,7 @@
               IoT &amp; Control
             </button>
             <button
+              type="button"
               onclick="filterProjects('commerce')"
               data-filter="commerce"
               class="filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
@@ -376,6 +556,7 @@
               Commerce
             </button>
             <button
+              type="button"
               onclick="filterProjects('marketplace')"
               data-filter="marketplace"
               class="filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
@@ -391,15 +572,15 @@
           <article
             data-category="iot"
             onclick="openCaseStudy('thermocontrol')"
-            class="project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
+            class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
               <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
                 <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>INDEX // 1</span>
-                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">CLOSED-LOOP IOT CONTROL</span>
+                  <span>CONTROL &amp; IOT</span>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">CLOSED-LOOP CONTROL</span>
                 </div>
-                <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5">
+                <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5 group-hover:border-cobalt/50 transition-colors">
                   <div class="flex items-center justify-between mb-2">
                     <span class="font-mono text-[10px] text-inkMuted">ESP32-WROOM // DHT22 &rarr; PWM FAN</span>
                     <span class="font-mono text-[10px] text-cobalt font-medium">CLOSED-LOOP</span>
@@ -412,7 +593,7 @@
                 </div>
                 <div class="font-mono text-[11px] text-inkMuted flex justify-between">
                   <span>FINAL YEAR CAPSTONE PROJECT // TUK</span>
-                  <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
+                  <span class="group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">Inspect system &rarr;</span>
                 </div>
               </div>
 
@@ -437,15 +618,15 @@
           <article
             data-category="iot"
             onclick="openCaseStudy('silowatch')"
-            class="project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
+            class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
               <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
                 <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>INDEX // 2</span>
-                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">GRAIN TELEMETRY &amp; SENSING</span>
+                  <span>INDUSTRIAL TELEMETRY</span>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">GRAIN SENSING</span>
                 </div>
-                <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5">
+                <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5 group-hover:border-cobalt/50 transition-colors">
                   <div class="flex items-center justify-between mb-2">
                     <span class="font-mono text-[10px] text-inkMuted">SILO-4 // LEVEL, MOISTURE &amp; TEMP</span>
                     <span class="font-mono text-[10px] text-cobalt font-medium">NOMINAL</span>
@@ -457,7 +638,7 @@
                 </div>
                 <div class="font-mono text-[11px] text-inkMuted flex justify-between">
                   <span>INSPIRED BY NCPB SILO INSTRUMENTATION</span>
-                  <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
+                  <span class="group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">Inspect system &rarr;</span>
                 </div>
               </div>
 
@@ -482,16 +663,16 @@
           <article
             data-category="commerce"
             onclick="openCaseStudy('soko')"
-            class="project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
+            class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
               <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
                 <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>INDEX // 3</span>
-                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">COMMERCE INFRASTRUCTURE</span>
+                  <span>COMMERCE</span>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">STOREFRONT INFRASTRUCTURE</span>
                 </div>
                 <div class="my-auto grid grid-cols-3 gap-2.5 pt-3">
-                  <div class="col-span-2 bg-paperLight hairline-all rounded-[2px] p-3">
+                  <div class="col-span-2 bg-paperLight hairline-all rounded-[2px] p-3 group-hover:border-cobalt/50 transition-colors">
                     <div class="w-12 h-1.5 bg-cobalt rounded mb-2"></div>
                     <div class="w-full h-2 bg-ink/15 rounded mb-1.5"></div>
                     <div class="w-2/3 h-2 bg-ink/10 rounded"></div>
@@ -503,7 +684,7 @@
                 </div>
                 <div class="font-mono text-[11px] text-inkMuted flex justify-between">
                   <span>STK-SKU ENGINE</span>
-                  <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
+                  <span class="group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">Inspect system &rarr;</span>
                 </div>
               </div>
 
@@ -528,16 +709,16 @@
           <article
             data-category="marketplace"
             onclick="openCaseStudy('fundi')"
-            class="project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
+            class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
               <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
                 <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>INDEX // 4</span>
-                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">MOBILE &amp; WEB APP</span>
+                  <span>MARKETPLACE APP</span>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">MOBILE &amp; WEB</span>
                 </div>
                 <div class="my-auto space-y-2 pt-2">
-                  <div class="bg-paperLight hairline-all rounded-[2px] px-3 py-2 flex items-center justify-between">
+                  <div class="bg-paperLight hairline-all rounded-[2px] px-3 py-2 flex items-center justify-between group-hover:border-cobalt/50 transition-colors">
                     <div class="flex items-center gap-2">
                       <span class="w-2 h-2 rounded-full bg-cobalt"></span>
                       <span class="font-mono text-[10px] text-ink">VERIFIED ELECTRICAL &amp; CONTROLS</span>
@@ -551,7 +732,7 @@
                 </div>
                 <div class="font-mono text-[11px] text-inkMuted flex justify-between">
                   <span>DISPATCH &amp; TRUST LAYER</span>
-                  <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
+                  <span class="group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">Inspect system &rarr;</span>
                 </div>
               </div>
 
@@ -572,16 +753,29 @@
             </div>
           </article>
         </div>
+
+        <!-- Dedicated Callout Linking to Separate Engineering Blog & IoT Lab -->
+        <div class="reveal-on-scroll mt-12 p-6 sm:p-8 rounded-[4px] bg-stoneSurface/80 hairline-all flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <div class="font-mono text-xs text-cobalt mb-1">Full Build Logs, Circuit Diagrams &amp; Field Notes</div>
+            <p class="font-serif text-2xl sm:text-3xl text-ink">
+              Read my firmware walkthroughs, NCPB field notes, and ongoing IoT experiments on the blog.
+            </p>
+          </div>
+          <a href="./blog.html" class="btn-primary px-6 py-3 shrink-0">
+            Open Engineering Blog &amp; IoT Lab &nearr;
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- =========================================================
-         4. ENGINEERING FOUNDATION, CREDENTIALS & TECHNICAL MATRIX
+         ENGINEERING FOUNDATION, CREDENTIALS & TECHNICAL MATRIX
     ========================================================== -->
     <section id="engineering" class="py-16 sm:py-24 hairline-b bg-paperLight">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="max-w-3xl mb-12 sm:mb-16">
-          <div class="font-mono text-xs tracking-wide text-cobalt mb-3">2 — Engineering Foundation &amp; Experience</div>
+        <div class="reveal-on-scroll max-w-3xl mb-12 sm:mb-16">
+          <div class="font-mono text-xs tracking-wide text-cobalt mb-3">Engineering Foundation</div>
           <h2 class="font-serif text-4xl sm:text-6xl text-ink leading-none mb-4">
             Grounded in hardware, control loops, and field reliability.
           </h2>
@@ -592,7 +786,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           <!-- Industrial Attachment: NCPB -->
-          <div class="studio-card rounded-[4px] p-7 sm:p-9">
+          <div class="reveal-on-scroll studio-card rounded-[4px] p-7 sm:p-9">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="font-mono text-xs text-cobalt font-medium">Industrial Attachment // Aug – Oct 2026</span>
               <span class="font-mono text-xs px-2.5 py-0.5 rounded-[2px] bg-stoneSurface hairline-all text-ink">Field Instrumentation</span>
@@ -620,7 +814,7 @@
           </div>
 
           <!-- Education: Technical University of Kenya -->
-          <div class="studio-card rounded-[4px] p-7 sm:p-9">
+          <div class="reveal-on-scroll studio-card rounded-[4px] p-7 sm:p-9">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span class="font-mono text-xs text-cobalt font-medium">Academic Degree // 2022 – 2026</span>
               <span class="font-mono text-xs px-2.5 py-0.5 rounded-[2px] bg-stoneSurface hairline-all text-ink">Control Systems</span>
@@ -649,30 +843,30 @@
         </div>
 
         <!-- 4-Domain Technical Capability Matrix -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 hairline-all rounded-[4px] bg-paper overflow-hidden">
-          <div class="p-6 border-b sm:border-r border-ink/15">
-            <div class="font-mono text-xs text-cobalt mb-2">Domain 1</div>
+        <div class="reveal-on-scroll grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 hairline-all rounded-[4px] bg-paper overflow-hidden">
+          <div class="p-6 border-b sm:border-r border-ink/15 hover:bg-paperLight transition-colors">
+            <div class="font-mono text-xs text-cobalt mb-2">Systems</div>
             <h4 class="font-serif text-xl text-ink mb-2">Control &amp; Analysis</h4>
             <p class="text-xs text-inkMuted leading-relaxed">
               Digital control engineering, system stability analysis, controller design, reliability modelling, and failure analysis.
             </p>
           </div>
-          <div class="p-6 border-b lg:border-r border-ink/15">
-            <div class="font-mono text-xs text-cobalt mb-2">Domain 2</div>
+          <div class="p-6 border-b lg:border-r border-ink/15 hover:bg-paperLight transition-colors">
+            <div class="font-mono text-xs text-cobalt mb-2">Hardware</div>
             <h4 class="font-serif text-xl text-ink mb-2">Embedded &amp; IoT</h4>
             <p class="text-xs text-inkMuted leading-relaxed">
               ESP32-WROOM firmware, DHT22 sensor interfacing, L298N motor drivers, PWM control, Wi-Fi logging, ThingSpeak &amp; Blynk apps.
             </p>
           </div>
-          <div class="p-6 border-b sm:border-b-0 sm:border-r border-ink/15">
-            <div class="font-mono text-xs text-cobalt mb-2">Domain 3</div>
+          <div class="p-6 border-b sm:border-b-0 sm:border-r border-ink/15 hover:bg-paperLight transition-colors">
+            <div class="font-mono text-xs text-cobalt mb-2">Field</div>
             <h4 class="font-serif text-xl text-ink mb-2">Instrumentation</h4>
             <p class="text-xs text-inkMuted leading-relaxed">
               Motor control centres, load cell &amp; silo probe calibration, continuity/insulation/earthing tests, AutoCAD &amp; circuit simulation.
             </p>
           </div>
-          <div class="p-6">
-            <div class="font-mono text-xs text-cobalt mb-2">Domain 4</div>
+          <div class="p-6 hover:bg-paperLight transition-colors">
+            <div class="font-mono text-xs text-cobalt mb-2">Software</div>
             <h4 class="font-serif text-xl text-ink mb-2">Web &amp; App Studio</h4>
             <p class="text-xs text-inkMuted leading-relaxed">
               Full-stack websites, mobile-first web apps, headless e-commerce storefronts, M-Pesa/Stripe checkout, and technical SEO.
@@ -683,177 +877,12 @@
     </section>
 
     <!-- =========================================================
-         5. FIELD NOTES & PERSONAL ENGINEERING JOURNAL (BLOG)
+         ENGAGEMENT TIERS ("CHOOSE YOUR LEVEL OF INVOLVEMENT")
     ========================================================== -->
-    <section id="journal" class="py-16 sm:py-24 hairline-b bg-paper relative overflow-hidden">
-      <div aria-hidden="true" class="watermark-text absolute -top-2 right-0 opacity-60">
-        NOTES
-      </div>
-
-      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <div>
-            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">3 — Field Notes &amp; Personal Journal</div>
-            <h2 class="font-serif text-4xl sm:text-6xl text-ink leading-none mb-3">
-              Writing on control, IoT &amp; the web.
-            </h2>
-            <p class="text-sm sm:text-base text-inkMuted max-w-2xl">
-              Practical notes from the workshop, industrial plant floor, and software studio—documenting what happens when physical sensors meet modern interfaces.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 self-start lg:self-auto">
-            <a href="./blog.html" class="btn-secondary px-4 py-2 text-xs font-mono">
-              Open Full Blog &amp; Workbench &rarr;
-            </a>
-            <div class="inline-flex flex-wrap gap-1.5 bg-stoneSurface p-1.5 rounded-[4px] hairline-all" role="tablist">
-              <button
-                onclick="filterJournal('all')"
-                data-journal-filter="all"
-                class="journal-filter-btn bg-ink text-paper font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
-              >
-                All entries (4)
-              </button>
-              <button
-                onclick="filterJournal('hardware')"
-                data-journal-filter="hardware"
-                class="journal-filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
-              >
-                Control &amp; Field
-              </button>
-              <button
-                onclick="filterJournal('iot')"
-                data-journal-filter="iot"
-                class="journal-filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
-              >
-                IoT &amp; Firmware
-              </button>
-              <button
-                onclick="filterJournal('web')"
-                data-journal-filter="web"
-                class="journal-filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
-              >
-                Web &amp; Product
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Lead Essay Card (Left 6 Cols) -->
-          <article
-            data-journal-cat="hardware"
-            onclick="openArticle('ncpb-lessons')"
-            class="journal-card lg:col-span-6 studio-card rounded-[4px] p-7 sm:p-10 flex flex-col justify-between cursor-pointer group"
-          >
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-                <span class="font-mono text-xs px-2.5 py-0.5 rounded-[2px] bg-cobalt text-white">Featured Field Note</span>
-                <span class="font-mono text-xs text-inkMuted">Nov 2026 &bull; 5 min read</span>
-              </div>
-
-              <h3 class="font-serif text-3xl sm:text-4xl text-ink leading-tight mb-4 group-hover:text-cobalt transition-colors">
-                What Calibrating Grain Silo Probes at NCPB Taught Me About Software Reliability
-              </h3>
-
-              <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-6">
-                When you’re standing beside a live conveyor motor control centre or verifying load-cell drift on a weighbridge, edge cases aren’t abstract—they’re physical. Here is how industrial fault-finding and earthing discipline shaped the way I architect web apps and IoT dashboards.
-              </p>
-
-              <div class="p-4 rounded-[3px] bg-stoneSurface/75 hairline-all mb-8 space-y-2">
-                <div class="font-mono text-[11px] text-inkMuted uppercase tracking-wider">Inside this note</div>
-                <p class="text-xs text-ink leading-relaxed">
-                  &bull; Why sensor noise and contact bounce mirror flaky network states<br>
-                  &bull; Designing operator interfaces that stay calm until a threshold actually drifts
-                </p>
-              </div>
-            </div>
-
-            <div class="pt-4 hairline-t flex items-center justify-between">
-              <span class="font-mono text-xs text-inkMuted">Control &amp; Field Instrumentation</span>
-              <span class="font-sans text-sm font-medium text-cobalt group-hover:underline underline-offset-4">
-                Read full essay &rarr;
-              </span>
-            </div>
-          </article>
-
-          <!-- Right 6 Cols: Stacked Journal Entries -->
-          <div class="lg:col-span-6 space-y-6">
-            <article
-              data-journal-cat="iot"
-              onclick="openArticle('esp32-pwm')"
-              class="journal-card studio-card rounded-[4px] p-6 sm:p-7 cursor-pointer group"
-            >
-              <div class="flex items-center justify-between font-mono text-xs text-inkMuted mb-2.5">
-                <span class="text-cobalt font-medium">IoT &amp; Firmware</span>
-                <span>Oct 2026 &bull; 4 min read</span>
-              </div>
-              <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2 group-hover:text-cobalt transition-colors">
-                Designing a Closed-Loop PWM Fan Controller on ESP32 Without Power Brownouts
-              </h3>
-              <p class="text-sm text-inkMuted leading-relaxed mb-4">
-                Lessons from wiring a DHT22 sensor, L298N H-Bridge driver, and AMS1117-3.3 regulator for smooth variable-speed cooling and stable Wi-Fi logging to Blynk and ThingSpeak.
-              </p>
-              <span class="font-sans text-xs font-medium text-cobalt group-hover:underline underline-offset-4">
-                Read note &rarr;
-              </span>
-            </article>
-
-            <article
-              data-journal-cat="web"
-              onclick="openArticle('fast-kenyan-web')"
-              class="journal-card studio-card rounded-[4px] p-6 sm:p-7 cursor-pointer group"
-            >
-              <div class="flex items-center justify-between font-mono text-xs text-inkMuted mb-2.5">
-                <span class="text-cobalt font-medium">Web &amp; Product</span>
-                <span>Sep 2026 &bull; 3 min read</span>
-              </div>
-              <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2 group-hover:text-cobalt transition-colors">
-                Why Local Businesses Need Sub-Second Websites &amp; Frictionless M-Pesa Flows
-              </h3>
-              <p class="text-sm text-inkMuted leading-relaxed mb-4">
-                Heavy templates lose mobile visitors before the hero image finishes loading. How lightweight architecture and direct STK Push integration turn browsers into buyers.
-              </p>
-              <span class="font-sans text-xs font-medium text-cobalt group-hover:underline underline-offset-4">
-                Read note &rarr;
-              </span>
-            </article>
-
-            <article
-              data-journal-cat="hardware"
-              onclick="openArticle('control-theory-ui')"
-              class="journal-card studio-card rounded-[4px] p-6 sm:p-7 cursor-pointer group"
-            >
-              <div class="flex items-center justify-between font-mono text-xs text-inkMuted mb-2.5">
-                <span class="text-cobalt font-medium">Control &amp; Field</span>
-                <span>Aug 2026 &bull; 4 min read</span>
-              </div>
-              <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2 group-hover:text-cobalt transition-colors">
-                Feedback Loops Everywhere: Applying Digital Control Thinking to Product Design
-              </h3>
-              <p class="text-sm text-inkMuted leading-relaxed mb-4">
-                From Z-transform stability margins in the classroom to tightening user feedback loops when launching an MVP in 48 hours.
-              </p>
-              <span class="font-sans text-xs font-medium text-cobalt group-hover:underline underline-offset-4">
-                Read note &rarr;
-              </span>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         6. ENGAGEMENT TIERS ("CHOOSE YOUR LEVEL OF INVOLVEMENT")
-    ========================================================== -->
-    <section id="services" class="py-16 sm:py-24 hairline-b bg-stoneSurface/45 relative overflow-hidden">
-      <div aria-hidden="true" class="watermark-text absolute bottom-2 right-0 opacity-60">
-        STUDIO
-      </div>
-
-      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="max-w-3xl mb-12 sm:mb-16">
-          <div class="font-mono text-xs tracking-wide text-cobalt mb-3">4 — Websites, Apps &amp; IoT Studio Services</div>
+    <section id="services" class="py-16 sm:py-24 hairline-b bg-stoneSurface/45">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-on-scroll max-w-3xl mb-12 sm:mb-16">
+          <div class="font-mono text-xs tracking-wide text-cobalt mb-3">Studio Services</div>
           <h2 class="font-serif text-4xl sm:text-6xl text-ink leading-none mb-4">
             Choose your level of involvement.
           </h2>
@@ -864,10 +893,10 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
           <!-- TIER 1: Build It With Me -->
-          <div class="studio-card rounded-[4px] p-7 sm:p-9 flex flex-col justify-between">
+          <div class="reveal-on-scroll studio-card rounded-[4px] p-7 sm:p-9 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-6">
-                <span class="font-mono text-xs tracking-wide text-inkMuted">Tier 1 // Co-Build Sprint</span>
+                <span class="font-mono text-xs tracking-wide text-inkMuted">Co-Build Sprint</span>
                 <span class="font-mono text-xs px-2.5 py-1 rounded-[2px] bg-stoneSurface hairline-all text-ink">Live Session</span>
               </div>
 
@@ -910,6 +939,7 @@
             </div>
 
             <button
+              type="button"
               onclick="selectTier('Build It With Me')"
               class="btn-secondary w-full py-3 px-5 cursor-pointer"
             >
@@ -918,10 +948,10 @@
           </div>
 
           <!-- TIER 2: Build It For Me -->
-          <div class="studio-card-featured rounded-[4px] p-7 sm:p-9 flex flex-col justify-between relative">
+          <div class="reveal-on-scroll studio-card-featured rounded-[4px] p-7 sm:p-9 flex flex-col justify-between relative">
             <div>
               <div class="flex items-center justify-between gap-2 mb-6">
-                <span class="font-mono text-xs tracking-wide text-cobalt font-medium">Tier 2 // Custom Web, App &amp; IoT</span>
+                <span class="font-mono text-xs tracking-wide text-cobalt font-medium">Custom Web, App &amp; IoT</span>
                 <span class="font-sans text-xs font-medium px-2.5 py-1 rounded-[2px] bg-cobalt text-white">Most Popular</span>
               </div>
 
@@ -968,6 +998,7 @@
             </div>
 
             <button
+              type="button"
               onclick="selectTier('Build It For Me')"
               class="btn-cobalt w-full py-3 px-5 cursor-pointer"
             >
@@ -976,11 +1007,11 @@
           </div>
 
           <!-- TIER 3: Build My Online Store -->
-          <div class="studio-card rounded-[4px] p-7 sm:p-9 flex flex-col justify-between">
+          <div class="reveal-on-scroll studio-card rounded-[4px] p-7 sm:p-9 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-6">
-                <span class="font-mono text-xs tracking-wide text-inkMuted">Tier 3 // E-Commerce</span>
-                <span class="font-mono text-xs px-2.5 py-1 rounded-[2px] bg-stoneSurface hairline-all text-ink">Full Storefront</span>
+                <span class="font-mono text-xs tracking-wide text-inkMuted">E-Commerce Storefront</span>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-[2px] bg-stoneSurface hairline-all text-ink">Full Catalog</span>
               </div>
 
               <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3">
@@ -1022,6 +1053,7 @@
             </div>
 
             <button
+              type="button"
               onclick="selectTier('Build My Online Store')"
               class="btn-secondary w-full py-3 px-5 cursor-pointer"
             >
@@ -1033,13 +1065,13 @@
     </section>
 
     <!-- =========================================================
-         7. STANDARD INCLUSIONS & 4-STEP WORKFLOW
+         STANDARD INCLUSIONS & WORKFLOW
     ========================================================== -->
     <section id="process" class="py-16 sm:py-24 hairline-b bg-paper">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <div class="lg:col-span-5">
-            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">5 — Studio &amp; Engineering Baseline</div>
+          <div class="reveal-on-scroll lg:col-span-5">
+            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">Included Baseline</div>
             <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight mb-5">
               Included in every build.
             </h2>
@@ -1048,32 +1080,32 @@
             </p>
 
             <div class="space-y-4">
-              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-4">
-                <span class="font-mono text-xs text-cobalt pt-0.5">1</span>
+              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-3.5">
+                <span class="w-2 h-2 rounded-full bg-cobalt mt-1.5 shrink-0"></span>
                 <div>
                   <h3 class="font-semibold text-sm text-ink">Mobile-First Responsive Engineering</h3>
                   <p class="text-xs text-inkMuted mt-1 leading-relaxed">Fluid layouts tested across phones, tablets, and wide desktop displays with zero horizontal overflow.</p>
                 </div>
               </div>
 
-              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-4">
-                <span class="font-mono text-xs text-cobalt pt-0.5">2</span>
+              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-3.5">
+                <span class="w-2 h-2 rounded-full bg-cobalt mt-1.5 shrink-0"></span>
                 <div>
                   <h3 class="font-semibold text-sm text-ink">SSL, Edge Security &amp; Fast Hosting</h3>
                   <p class="text-xs text-inkMuted mt-1 leading-relaxed">HTTPS encryption, DDoS mitigation, global CDN caching, and 99.9% uptime deployment.</p>
                 </div>
               </div>
 
-              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-4">
-                <span class="font-mono text-xs text-cobalt pt-0.5">3</span>
+              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-3.5">
+                <span class="w-2 h-2 rounded-full bg-cobalt mt-1.5 shrink-0"></span>
                 <div>
                   <h3 class="font-semibold text-sm text-ink">Semantic SEO &amp; AEO Readiness</h3>
                   <p class="text-xs text-inkMuted mt-1 leading-relaxed">Structured metadata, clean heading hierarchy, fast Core Web Vitals, and AI search discoverability.</p>
                 </div>
               </div>
 
-              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-4">
-                <span class="font-mono text-xs text-cobalt pt-0.5">4</span>
+              <div class="p-4 rounded-[4px] bg-paperLight hairline-all flex items-start gap-3.5">
+                <span class="w-2 h-2 rounded-full bg-cobalt mt-1.5 shrink-0"></span>
                 <div>
                   <h3 class="font-semibold text-sm text-ink">Analytics &amp; 100% Ownership Handoff</h3>
                   <p class="text-xs text-inkMuted mt-1 leading-relaxed">Privacy-friendly traffic insights, social/maps integration, and full source &amp; domain control upon launch.</p>
@@ -1082,7 +1114,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7">
+          <div class="reveal-on-scroll lg:col-span-7">
             <div class="font-mono text-xs tracking-wide text-inkMuted mb-3">Execution Cadence</div>
             <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight mb-8">
               How we go from brief to live domain.
@@ -1090,9 +1122,9 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div class="studio-card rounded-[4px] p-6 sm:p-7">
-                <div class="flex items-center justify-between mb-6">
-                  <span class="font-mono text-2xl font-medium text-cobalt">1</span>
-                  <span class="font-mono text-[11px] tracking-wide text-inkMuted">Day 1</span>
+                <div class="flex items-center justify-between mb-5">
+                  <span class="font-mono text-xs font-medium text-cobalt">Phase I</span>
+                  <span class="font-mono text-[11px] tracking-wide px-2 py-0.5 rounded-[2px] bg-stoneSurface text-inkMuted">Day 1</span>
                 </div>
                 <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Discovery Call &amp; Scope</h3>
                 <p class="text-sm text-inkMuted leading-relaxed">
@@ -1101,9 +1133,9 @@
               </div>
 
               <div class="studio-card rounded-[4px] p-6 sm:p-7">
-                <div class="flex items-center justify-between mb-6">
-                  <span class="font-mono text-2xl font-medium text-cobalt">2</span>
-                  <span class="font-mono text-[11px] tracking-wide text-inkMuted">Days 2 – 4</span>
+                <div class="flex items-center justify-between mb-5">
+                  <span class="font-mono text-xs font-medium text-cobalt">Phase II</span>
+                  <span class="font-mono text-[11px] tracking-wide px-2 py-0.5 rounded-[2px] bg-stoneSurface text-inkMuted">Days 2 – 4</span>
                 </div>
                 <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Architecture &amp; Direction</h3>
                 <p class="text-sm text-inkMuted leading-relaxed">
@@ -1112,9 +1144,9 @@
               </div>
 
               <div class="studio-card rounded-[4px] p-6 sm:p-7">
-                <div class="flex items-center justify-between mb-6">
-                  <span class="font-mono text-2xl font-medium text-cobalt">3</span>
-                  <span class="font-mono text-[11px] tracking-wide text-inkMuted">Live / Staging</span>
+                <div class="flex items-center justify-between mb-5">
+                  <span class="font-mono text-xs font-medium text-cobalt">Phase III</span>
+                  <span class="font-mono text-[11px] tracking-wide px-2 py-0.5 rounded-[2px] bg-stoneSurface text-inkMuted">Live / Staging</span>
                 </div>
                 <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Live Build &amp; Draft Review</h3>
                 <p class="text-sm text-inkMuted leading-relaxed">
@@ -1123,9 +1155,9 @@
               </div>
 
               <div class="studio-card rounded-[4px] p-6 sm:p-7">
-                <div class="flex items-center justify-between mb-6">
-                  <span class="font-mono text-2xl font-medium text-cobalt">4</span>
-                  <span class="font-mono text-[11px] tracking-wide text-inkMuted">Launch</span>
+                <div class="flex items-center justify-between mb-5">
+                  <span class="font-mono text-xs font-medium text-cobalt">Phase IV</span>
+                  <span class="font-mono text-[11px] tracking-wide px-2 py-0.5 rounded-[2px] bg-stoneSurface text-inkMuted">Launch</span>
                 </div>
                 <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-2">Approval &amp; Publish</h3>
                 <p class="text-sm text-inkMuted leading-relaxed">
@@ -1139,15 +1171,15 @@
     </section>
 
     <!-- =========================================================
-         8. INTERACTIVE PROJECT BRIEF BUILDER + EDITORIAL FAQ
+         INTERACTIVE PROJECT BRIEF BUILDER + EDITORIAL FAQ
     ========================================================== -->
     <section id="brief" class="py-16 sm:py-24 hairline-b bg-stoneSurface/40">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
           <!-- Left Column (7 cols): Interactive Project Brief -->
-          <div class="lg:col-span-7">
-            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">6 — Initiate a Build or Engineering Inquiry</div>
+          <div class="reveal-on-scroll lg:col-span-7">
+            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">Start a Project</div>
             <form id="projectBriefForm" action="https://api.web3forms.com/submit" method="POST" class="studio-card rounded-[4px] p-6 sm:p-9 space-y-7">
               <input type="hidden" name="access_key" value="1de1e503-640f-4914-a051-5d9f544caa37" />
               <input type="hidden" name="subject" id="emailSubjectInput" value="New Studio & Engineering Inquiry — Build It For Me" />
@@ -1157,7 +1189,7 @@
 
               <div>
                 <label class="block font-sans text-sm font-medium text-ink mb-3">
-                  1. Select engagement model
+                  Select engagement model
                 </label>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="tierSelectorGroup">
                   <button
@@ -1166,7 +1198,7 @@
                     onclick="setFormTier('Build It With Me')"
                     class="tier-option text-left p-3.5 rounded-[3px] hairline-all bg-paper hover:border-ink transition-all cursor-pointer"
                   >
-                    <div class="font-mono text-[11px] text-inkMuted">Tier 1</div>
+                    <div class="font-mono text-[11px] text-inkMuted">Sprint</div>
                     <div class="font-semibold text-sm text-ink mt-0.5">Build It With Me</div>
                   </button>
 
@@ -1176,7 +1208,7 @@
                     onclick="setFormTier('Build It For Me')"
                     class="tier-option text-left p-3.5 rounded-[3px] border-2 border-cobalt bg-cobalt/5 transition-all cursor-pointer"
                   >
-                    <div class="font-mono text-[11px] text-cobalt">Tier 2 • Recommended</div>
+                    <div class="font-mono text-[11px] text-cobalt">Recommended</div>
                     <div class="font-semibold text-sm text-ink mt-0.5">Build It For Me</div>
                   </button>
 
@@ -1186,7 +1218,45 @@
                     onclick="setFormTier('Build My Online Store')"
                     class="tier-option text-left p-3.5 rounded-[3px] hairline-all bg-paper hover:border-ink transition-all cursor-pointer"
                   >
-                    <div class="font-mono text-[11px] text-inkMuted">Tier 3</div>
+                    <div class="font-mono text-[11px] text-inkMuted">Storefront</div>
+                    <div class="font-semibold text-sm text-ink mt-0.5">Build My Online Store</div>
+                  </button>
+                </div>
+                <input type="hidden" id="selectedTierInput" name="engagement_tier" value="Build It For Me" />
+              </div>
+
+              <div>
+                <label class="block font-sans text-sm font-medium text-ink mb-3">
+                  Focus areas &amp; studio modules
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="tierSelectorGroup">
+                  <button
+                    type="button"
+                    data-tier="Build It With Me"
+                    onclick="setFormTier('Build It With Me')"
+                    class="tier-option text-left p-3.5 rounded-[3px] hairline-all bg-paper hover:border-ink transition-all cursor-pointer"
+                  >
+                    <div class="font-mono text-[11px] text-inkMuted">Tier 01</div>
+                    <div class="font-semibold text-sm text-ink mt-0.5">Build It With Me</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-tier="Build It For Me"
+                    onclick="setFormTier('Build It For Me')"
+                    class="tier-option text-left p-3.5 rounded-[3px] border-2 border-cobalt bg-cobalt/5 transition-all cursor-pointer"
+                  >
+                    <div class="font-mono text-[11px] text-cobalt">Tier 02 &bull; Recommended</div>
+                    <div class="font-semibold text-sm text-ink mt-0.5">Build It For Me</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-tier="Build My Online Store"
+                    onclick="setFormTier('Build My Online Store')"
+                    class="tier-option text-left p-3.5 rounded-[3px] hairline-all bg-paper hover:border-ink transition-all cursor-pointer"
+                  >
+                    <div class="font-mono text-[11px] text-inkMuted">Tier 03</div>
                     <div class="font-semibold text-sm text-ink mt-0.5">Build My Online Store</div>
                   </button>
                 </div>
@@ -1326,8 +1396,8 @@
           </div>
 
           <!-- Right Column (5 cols): Editorial FAQ Accordion -->
-          <div id="faq" class="lg:col-span-5">
-            <div class="font-mono text-xs tracking-wide text-inkMuted mb-3">7 — Reference &amp; Answers</div>
+          <div id="faq" class="reveal-on-scroll lg:col-span-5">
+            <div class="font-mono text-xs tracking-wide text-inkMuted mb-3">Common Questions</div>
             <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-none mb-8">
               Frequently asked questions.
             </h2>
@@ -1420,7 +1490,7 @@
   </main>
 
   <!-- =========================================================
-       9. EDITORIAL FOOTER & COLOPHON
+       8. EDITORIAL FOOTER & COLOPHON
   ========================================================== -->
   <footer class="bg-paper py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -1435,9 +1505,9 @@
         <div class="flex flex-wrap gap-6 font-sans text-sm font-medium text-ink">
           <a href="#work" class="hover:text-cobalt transition-colors">Work</a>
           <a href="#engineering" class="hover:text-cobalt transition-colors">Engineering</a>
-          <a href="./blog.html" class="text-cobalt hover:underline underline-offset-4 transition-colors">Blog &amp; Lab &nearr;</a>
           <a href="#services" class="hover:text-cobalt transition-colors">Studio Tiers</a>
           <a href="#brief" class="hover:text-cobalt transition-colors">Get in touch</a>
+          <a href="./blog.html" class="text-cobalt hover:underline underline-offset-4 transition-colors">Engineering Blog &amp; IoT Lab &nearr;</a>
         </div>
       </div>
 
@@ -1472,8 +1542,9 @@
     <div class="drawer-panel fixed inset-y-0 right-0 w-full max-w-2xl bg-paper shadow-2xl hairline-l overflow-y-auto flex flex-col justify-between">
       <div class="p-6 sm:p-10">
         <div class="flex items-center justify-between pb-6 hairline-b mb-8">
-          <span id="modalIndex" class="font-mono text-xs tracking-wide text-cobalt">CASE STUDY // 1</span>
+          <span id="modalIndex" class="font-mono text-xs tracking-wide text-cobalt">CASE STUDY</span>
           <button
+            type="button"
             onclick="closeCaseStudy()"
             class="btn-secondary px-3 py-1.5 text-xs cursor-pointer"
           >
@@ -1489,15 +1560,15 @@
 
         <div class="space-y-6">
           <div>
-            <h3 class="font-mono text-xs tracking-wide text-ink mb-2">1 / The Problem</h3>
+            <h3 class="font-mono text-xs tracking-wide text-ink mb-2">The Problem</h3>
             <p id="modalProblem" class="text-sm text-inkMuted leading-relaxed"></p>
           </div>
           <div class="hairline-t pt-6">
-            <h3 class="font-mono text-xs tracking-wide text-ink mb-2">2 / Architecture &amp; Design Approach</h3>
+            <h3 class="font-mono text-xs tracking-wide text-ink mb-2">Architecture &amp; Design Approach</h3>
             <p id="modalArchitecture" class="text-sm text-inkMuted leading-relaxed"></p>
           </div>
           <div class="hairline-t pt-6">
-            <h3 class="font-mono text-xs tracking-wide text-ink mb-3">3 / Live Deliverables</h3>
+            <h3 class="font-mono text-xs tracking-wide text-ink mb-3">Live Deliverables</h3>
             <ul id="modalDeliverables" class="space-y-2 text-sm text-ink"></ul>
           </div>
         </div>
@@ -1508,6 +1579,7 @@
           Read full technical log on blog &nearr;
         </a>
         <button
+          type="button"
           id="modalCtaBtn"
           class="btn-cobalt px-5 py-2.5 text-sm cursor-pointer"
         >
@@ -1518,51 +1590,67 @@
   </div>
 
   <!-- =========================================================
-       JOURNAL ARTICLE READER DRAWER / MODAL
-  ========================================================== -->
-  <div id="articleModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
-    <div onclick="closeArticle()" class="drawer-backdrop fixed inset-0 bg-ink/45 backdrop-blur-xs"></div>
-
-    <div class="drawer-panel fixed inset-y-0 right-0 w-full max-w-2xl bg-paper shadow-2xl hairline-l overflow-y-auto flex flex-col justify-between">
-      <div class="p-6 sm:p-10">
-        <div class="flex items-center justify-between pb-6 hairline-b mb-8">
-          <span id="articleMeta" class="font-mono text-xs tracking-wide text-cobalt">FIELD NOTE // NOV 2026</span>
-          <button
-            onclick="closeArticle()"
-            class="btn-secondary px-3 py-1.5 text-xs cursor-pointer"
-          >
-            Close [ESC]
-          </button>
-        </div>
-
-        <div id="articleTag" class="font-mono text-xs text-inkMuted mb-2">Control &amp; Field Instrumentation</div>
-        <h2 id="articleTitle" class="font-serif text-3xl sm:text-5xl text-ink leading-tight mb-6">
-          Article Title
-        </h2>
-
-        <div id="articleBody" class="space-y-5 text-base text-ink/90 leading-relaxed"></div>
-      </div>
-
-      <div class="p-6 sm:px-10 py-5 bg-stoneSurface hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <a href="./blog.html" class="font-mono text-xs text-cobalt hover:underline underline-offset-4">
-          Explore more field notes on blog &nearr;
-        </a>
-        <button
-          onclick="closeArticle(); scrollToBrief();"
-          class="btn-primary px-5 py-2.5 text-sm cursor-pointer"
-        >
-          Start a conversation &rarr;
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       JAVASCRIPT: INTERACTIVITY, CASE STUDIES, JOURNAL & LIVE FEED SYNC
+       JAVASCRIPT: CHOREOGRAPHY, CASE STUDIES & LIVE SYNC
   ========================================================== -->
   <script>
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
+    // =========================================================
+    // 1. LIVE SCROLL PROGRESS BAR & REVEAL CHOREOGRAPHY
+    // =========================================================
+    const scrollProgressBar = document.getElementById('scrollProgressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      if (scrollProgressBar) {
+        scrollProgressBar.style.width = `${pct}%`;
+      }
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    // =========================================================
+    // 2. DISCIPLINE PILLAR INTERACTIVE HIGHLIGHTER
+    // =========================================================
+    function highlightPillar(mode) {
+      document.querySelectorAll('.pillar-tab-btn').forEach((btn) => {
+        if (btn.dataset.pillarBtn === mode) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('text-inkMuted');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('text-inkMuted');
+        }
+      });
+
+      document.querySelectorAll('.discipline-pillar').forEach((pillar) => {
+        if (mode === 'all') {
+          pillar.classList.remove('opacity-45', 'bg-cobalt/5');
+        } else if (pillar.dataset.pillar === mode) {
+          pillar.classList.remove('opacity-45');
+          pillar.classList.add('bg-cobalt/5');
+        } else {
+          pillar.classList.remove('bg-cobalt/5');
+          pillar.classList.add('opacity-45');
+        }
+      });
+    }
+
+    // =========================================================
+    // 4. MOBILE MENU & SMOOTH SCROLL HELPERS
+    // =========================================================
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
 
@@ -1582,11 +1670,11 @@
     }
 
     // =========================================================
-    // CASE STUDY DATA & MODAL LOGIC
+    // 5. CASE STUDY DATA & MODAL LOGIC
     // =========================================================
     const caseStudies = {
       thermocontrol: {
-        index: 'CASE STUDY // 1',
+        index: 'CASE STUDY // CONTROL & IOT',
         category: 'Closed-Loop Control & Embedded IoT',
         title: 'SmartTemp — Closed-Loop IoT Fan & Data Logger',
         blogId: 'seed-smarttemp-fan',
@@ -1607,7 +1695,7 @@
         recommendedTier: 'Build It For Me'
       },
       soko: {
-        index: 'CASE STUDY // 3',
+        index: 'CASE STUDY // COMMERCE',
         category: 'Commerce & Storefront Infrastructure',
         title: 'SokoLite',
         blogId: 'seed-sokolite',
@@ -1628,7 +1716,7 @@
         recommendedTier: 'Build My Online Store'
       },
       silowatch: {
-        index: 'CASE STUDY // 2',
+        index: 'CASE STUDY // INDUSTRIAL TELEMETRY',
         category: 'Precision Telemetry & Agri-Monitoring',
         title: 'Silo Watch',
         blogId: 'seed-silo-watch',
@@ -1649,7 +1737,7 @@
         recommendedTier: 'Build It For Me'
       },
       fundi: {
-        index: 'CASE STUDY // 4',
+        index: 'CASE STUDY // MARKETPLACE APP',
         category: 'On-Demand Skilled Trades App',
         title: 'FundiGrid',
         blogId: 'seed-fundigrid',
@@ -1722,106 +1810,14 @@
       document.body.style.overflow = '';
     }
 
-    // =========================================================
-    // PERSONAL JOURNAL / BLOG DATA & READER DRAWER
-    // =========================================================
-    const journalArticles = {
-      'ncpb-lessons': {
-        meta: 'FIELD NOTE // NOV 2026 • 5 MIN READ',
-        tag: 'Control & Field Instrumentation',
-        title: 'What Calibrating Grain Silo Probes at NCPB Taught Me About Software Reliability',
-        paragraphs: [
-          'During my industrial attachment at the National Cereals and Produce Board (NCPB), much of our day revolved around verifying physical measurements that operators rely on blindly: weighbridge load cells, conveyor limit switches, compressor interlocks, and silo-level probes.',
-          'When a physical sensor drifts or a contactor chatters, you quickly learn that an alarm fatigue problem is just as dangerous as a broken sensor. If a control panel flashes warnings for harmless fluctuations, operators stop trusting the screen.',
-          'That same principle carries directly into how I build software and IoT dashboards today. Whether I am designing a telemetry interface like Silo Watch or an e-commerce checkout flow, the interface should remain calm, predictable, and quiet during normal operation—surfacing high-contrast alerts only when a threshold genuinely requires human intervention.',
-          'Just as proper earthing and clean cable termination prevent phantom faults on a plant floor, clean state management and graceful error handling keep web and mobile applications dependable under poor network conditions.'
-        ]
-      },
-      'esp32-pwm': {
-        meta: 'ENGINEERING NOTE // OCT 2026 • 4 MIN READ',
-        tag: 'IoT & Embedded Firmware',
-        title: 'Designing a Closed-Loop PWM Fan Controller on ESP32 Without Power Brownouts',
-        paragraphs: [
-          'One of the earliest lessons in moving an IoT prototype from a breadboard to a reliable closed-loop system is power isolation. When an ESP32-WROOM transmits over Wi-Fi while an L298N H-Bridge switches a 12V DC fan via PWM, shared supply transients can easily trigger unexpected microcontroller resets.',
-          'For my final-year capstone project at the Technical University of Kenya, regulating the logic rail cleanly through an AMS1117-3.3 stage with proper decoupling capacitors made the difference between intermittent disconnects and continuous, stable telemetry.',
-          'On the control side, mapping real-time DHT22 temperature readings to proportional PWM duty cycles eliminated the constant on/off relay chatter of basic bang-bang thermostats—reducing power draw while streaming live state updates to both ThingSpeak and the Blynk mobile app.'
-        ]
-      },
-      'fast-kenyan-web': {
-        meta: 'STUDIO ESSAY // SEP 2026 • 3 MIN READ',
-        tag: 'Web & Product Engineering',
-        title: 'Why Local Businesses Need Sub-Second Websites & Frictionless M-Pesa Flows',
-        paragraphs: [
-          'Most visitors browsing a Kenyan retail store, clinic, or engineering firm are doing so on a smartphone over mobile data. Yet many business websites are built on heavy templates bloated with megabytes of unused scripts and unoptimized images.',
-          'When a page takes six seconds to become interactive, potential customers bounce before they ever read your headline. Engineering a site with clean semantic markup, crisp typography, and zero unnecessary dependencies makes it feel instantaneous even on 3G or congested 4G connections.',
-          'The second half of conversion is checkout. Pairing a fast catalog with familiar local settlement—like M-Pesa STK Push alongside card payments—removes the final point of hesitation between discovery and payment.'
-        ]
-      },
-      'control-theory-ui': {
-        meta: 'ENGINEERING ESSAY // AUG 2026 • 4 MIN READ',
-        tag: 'Control & Field Instrumentation',
-        title: 'Feedback Loops Everywhere: Applying Digital Control Thinking to Product Design',
-        paragraphs: [
-          'In Digital Control Engineering, we analyze how a system responds to an input, measure the error between desired output and actual behavior, and tune our controller gain so the system settles quickly without wild overshoot.',
-          'Launching a website or mobile app works the exact same way. Spending months building features in isolation is like running an open-loop system—you have no real-world measurement of how users actually interact with what you built.',
-          'That is why I offer live co-building sprints alongside full custom builds: getting a working, well-structured version in front of real users within days creates an immediate feedback loop so every subsequent iteration is guided by real evidence rather than guesswork.'
-        ]
-      }
-    };
-
-    function openArticle(key) {
-      const article = journalArticles[key];
-      if (!article) return;
-
-      document.getElementById('articleMeta').textContent = article.meta;
-      document.getElementById('articleTag').textContent = article.tag;
-      document.getElementById('articleTitle').textContent = article.title;
-
-      const bodyEl = document.getElementById('articleBody');
-      bodyEl.innerHTML = article.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
-
-      const modal = document.getElementById('articleModal');
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeArticle() {
-      const modal = document.getElementById('articleModal');
-      modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function filterJournal(category) {
-      const buttons = document.querySelectorAll('.journal-filter-btn');
-      buttons.forEach(btn => {
-        if (btn.dataset.journalFilter === category) {
-          btn.classList.add('bg-ink', 'text-paper');
-          btn.classList.remove('text-inkMuted');
-        } else {
-          btn.classList.remove('bg-ink', 'text-paper');
-          btn.classList.add('text-inkMuted');
-        }
-      });
-
-      const cards = document.querySelectorAll('.journal-card');
-      cards.forEach(card => {
-        if (category === 'all' || card.dataset.journalCat === category) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeCaseStudy();
-        closeArticle();
       }
     });
 
     // =========================================================
-    // PROJECT ARCHIVE FILTERING
+    // 6. PROJECT ARCHIVE FILTERING
     // =========================================================
     function filterProjects(category) {
       const buttons = document.querySelectorAll('.filter-btn');
@@ -1846,7 +1842,7 @@
     }
 
     // =========================================================
-    // INTERACTIVE PROJECT BRIEF BUILDER
+    // 7. INTERACTIVE PROJECT BRIEF BUILDER (WEB3FORMS)
     // =========================================================
     let selectedAddons = new Set();
 
@@ -1981,7 +1977,7 @@
     }
 
     // =========================================================
-    // FAQ ACCORDION TOGGLE
+    // 8. FAQ ACCORDION TOGGLE
     // =========================================================
     function toggleFaq(index) {
       const items = document.querySelectorAll('#faqAccordion > div');
@@ -2000,7 +1996,7 @@
     }
 
     // =========================================================
-    // CLIPBOARD COPY HELPER
+    // 9. CLIPBOARD COPY HELPER
     // =========================================================
     function copyStudioEmail() {
       const tempInput = document.createElement('input');
@@ -2018,7 +2014,7 @@
     }
 
     // =========================================================
-    // LIVE SYNC WITH BLOG PORTFOLIO FEED (./entries.json)
+    // 10. LIVE SYNC WITH BLOG PORTFOLIO FEED (./entries.json)
     // =========================================================
     const BUILTIN_BLOG_IDS = new Set([
       'seed-smarttemp-fan',
@@ -2067,7 +2063,7 @@
             }));
 
             caseStudies[key] = {
-              index: `ACCOMPLISHED BUILD // ${4 + addedCount + 1}`,
+              index: 'CASE STUDY // ARCHIVE',
               category: item.category || 'Engineering & IoT Build',
               title: item.title,
               blogId: item.id,
@@ -2099,8 +2095,8 @@
                 <div>
                   <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
                     <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                      <span>SYNCED BUILD // ${4 + addedCount + 1}</span>
-                      <span class="px-2 py-0.5 rounded-[2px] bg-cobalt text-white uppercase">${escapeHtml(item.status || 'ACCOMPLISHED')}</span>
+                      <span>ACCOMPLISHED BUILD</span>
+                      <span class="px-2 py-0.5 rounded-[2px] bg-cobalt text-white uppercase">${escapeHtml(item.status || 'COMPLETED')}</span>
                     </div>
                     <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5">
                       <div class="flex items-center justify-between mb-1.5">
