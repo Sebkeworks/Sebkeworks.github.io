@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sebastian Nzioka — Blog, Portfolio &amp; IoT Lab Hub</title>
+  <meta name="description" content="Editorial journal, portfolio case studies (Silo Watch, SmartTemp Thermal Control, SokoLite, FundiGrid), and IoT/hardware lab logs by Sebastian Nzioka." />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FFFFFF',
+            paperLight: '#FAFAFA',
+            stoneSurface: '#F4F4F5',
+            ink: '#171717',
+            inkMuted: '#525252',
+            cobalt: '#1D4ED8',
+            cobaltHover: '#1E40AF',
+            olive: '#15803D',
+          },
+          fontFamily: {
+            serif: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #FFFFFF;
+      --bg-stone: #F4F4F5;
+      --ink: #171717;
+      --hairline: #E5E5E5;
+      --cobalt: #1D4ED8;
+      --olive: #15803D;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Clean subtle borders */
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-r { border-right: 1px solid var(--hairline); }
+    .hairline-l { border-left: 1px solid var(--hairline); }
+    .hairline-all { border: 1px solid var(--hairline); }
+    .dashed-b { border-bottom: 1px solid var(--hairline); }
+
+    /* Clean flat cards */
+    .editorial-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E5E5;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .editorial-card:hover {
+      border-color: #A3A3A3;
+    }
+
+    /* Clean flat buttons */
+    .btn-tactile {
+      border: 1px solid #E5E5E5;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-tactile:hover {
+      border-color: #A3A3A3;
+    }
+
+    .tabular-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Rich technical prose styling inside reader drawer */
+    .prose-editorial h4 {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #171717;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .prose-editorial p {
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    .prose-editorial ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .prose-editorial li {
+      margin-bottom: 0.4rem;
+      line-height: 1.65;
+    }
+    .prose-editorial pre {
+      background-color: #171717;
+      color: #FAFAFA;
+      padding: 1rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    .prose-editorial code.inline-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background-color: #F4F4F5;
+      border: 1px solid #E5E5E5;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FAFAFA; }
+    ::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A3A3A3; }
+  </style>
+</head>
+<body class="selection:bg-cobalt selection:text-white">
+
+  <!-- =========================================================
+       TOP EDITORIAL NAVIGATION & SECTION TABS
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm hairline-b">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <!-- Top Bar: Identity & Primary Composer CTA -->
+      <div class="h-16 flex items-center justify-between gap-4">
+        <button
+          type="button"
+          onclick="switchView('all')"
+          class="flex items-center gap-3 text-left group cursor-pointer"
+        >
+          <span class="w-8 h-8 rounded-md bg-ink text-paper tabular-mono text-xs font-medium flex items-center justify-center group-hover:bg-cobalt transition-colors">
+            SN
+          </span>
+          <div>
+            <div class="text-sm sm:text-base font-semibold tracking-tight text-ink leading-none">
+              Sebastian Nzioka
+            </div>
+            <div class="hidden sm:block text-xs text-inkMuted mt-1">
+              Electrical &amp; Control Systems Engineer
+            </div>
+          </div>
+        </button>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="openDeployModal()"
+            title="GitHub Pages Deployment Checklist & entries.json sync"
+            class="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 bg-paperLight hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
+          >
+            <span>GitHub Pages</span>
+          </button>
+          <button
+            type="button"
+            onclick="exportEntriesJson()"
+            title="Export archive as JSON"
+            class="btn-tactile hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 bg-paperLight hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
+          >
+            <span>Export</span>
+          </button>
+          <label
+            title="Import archive from JSON"
+            class="btn-tactile hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 bg-paperLight hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
+          >
+            <span>Import</span>
+            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" onchange="importEntriesJson(event)" />
+          </label>
+          <button
+            type="button"
+            onclick="openComposer()"
+            class="bg-ink hover:bg-cobalt text-white rounded-md text-xs font-medium px-3.5 py-1.5 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span>+ Write Entry</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary View Tabs Strip -->
+      <nav aria-label="Primary Sections" class="flex items-center gap-1 overflow-x-auto hairline-t py-2 -mx-5 px-5 sm:mx-0 sm:px-0">
+        <button
+          type="button"
+          data-view="all"
+          onclick="switchView('all')"
+          class="view-tab px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-ink whitespace-nowrap transition-colors cursor-pointer"
+        >
+          All Entries (<span id="count-all">0</span>)
+        </button>
+        <button
+          type="button"
+          data-view="blog"
+          onclick="switchView('blog')"
+          class="view-tab px-3 py-1.5 rounded-md text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperLight whitespace-nowrap transition-colors cursor-pointer"
+        >
+          Journal &amp; Notes (<span id="count-blog">0</span>)
+        </button>
+        <button
+          type="button"
+          data-view="portfolio"
+          onclick="switchView('portfolio')"
+          class="view-tab px-3 py-1.5 rounded-md text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperLight whitespace-nowrap transition-colors cursor-pointer"
+        >
+          Portfolio &amp; IoT (<span id="count-portfolio">0</span>)
+        </button>
+        <button
+          type="button"
+          data-view="projects"
+          onclick="switchView('projects')"
+          class="view-tab px-3 py-1.5 rounded-md text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperLight whitespace-nowrap transition-colors cursor-pointer"
+        >
+          Workbench Logs (<span id="count-projects">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         CLEAN PERSONAL HEADER & PORTRAIT
+    ========================================================== -->
+    <section class="hairline-b py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <!-- Personal Bio & Portrait Row -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 mb-12">
+          <div class="max-w-2xl">
+            <div class="tabular-mono text-xs text-inkMuted mb-2.5">
+              Nairobi, Kenya &bull; B.Tech. Electrical &amp; Electronic Engineering (Control Systems)
+            </div>
+
+            <h1 id="heroPosterTitle" class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink leading-tight mb-4">
+              Hi, I&rsquo;m Sebastian Nzioka.
+            </h1>
+
+            <p id="heroSubheading" class="text-base text-inkMuted leading-relaxed mb-4">
+              I&rsquo;m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software&mdash;including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">SmartTemp</strong> (closed-loop PWM thermal control), <strong class="font-medium text-ink">SokoLite</strong>, and <strong class="font-medium text-ink">FundiGrid</strong>.
+            </p>
+
+            <p class="text-sm text-inkMuted leading-relaxed mb-5">
+              This site is my personal workbench: a place where I publish field notes, firmware logs, and progress updates on things I&rsquo;m building.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 text-xs">
+              <a href="mailto:engnzioka@gmail.com" class="font-medium text-cobalt hover:underline">engnzioka@gmail.com</a>
+              <span class="text-inkMuted">&bull;</span>
+              <a href="https://github.com/sebastian-nzioka" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-cobalt hover:underline">GitHub &nearr;</a>
+              <span class="text-inkMuted">&bull;</span>
+              <span id="archiveStatusLine" class="tabular-mono text-inkMuted">
+                Showing all published notes, case studies &amp; lab logs
+              </span>
+            </div>
+          </div>
+
+          <!-- Clean Minimal Portrait Card -->
+          <div class="shrink-0 w-44 sm:w-48">
+            <div class="rounded-lg hairline-all overflow-hidden bg-paperLight">
+              <div class="aspect-square w-full bg-white overflow-hidden">
+                <img
+                  id="authorPortraitImg"
+                  alt="Sebastian Nzioka"
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div class="p-2 bg-paperLight hairline-t flex items-center justify-between gap-1.5">
+                <label class="flex-1 text-center py-1 rounded bg-white hairline-all hover:bg-stoneSurface text-[11px] font-medium text-ink cursor-pointer transition-colors">
+                  Change Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)" />
+                </label>
+                <button
+                  type="button"
+                  onclick="resetPortrait()"
+                  class="px-2 py-1 rounded bg-white hairline-all hover:bg-stoneSurface text-[11px] text-inkMuted hover:text-ink cursor-pointer transition-colors"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+            <div class="tabular-mono text-[11px] text-inkMuted mt-2 text-center">
+              Updated <span id="lastUpdatedMeta">2026-12-03</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flagship Portfolio Trio Quick-Bar (Silo Watch, SmartTemp, SokoLite) -->
+        <div class="pt-8 hairline-t">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-inkMuted">Featured Engineering &amp; Software</h2>
+            <button
+              type="button"
+              onclick="switchView('portfolio')"
+              class="text-xs font-medium text-cobalt hover:underline cursor-pointer"
+            >
+              View all portfolio &rarr;
+            </button>
+          </div>
+          <div id="flagshipStrip" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FILTERABLE FEED & SEARCH BAR
+    ========================================================== -->
+    <section class="py-10 sm:py-12">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+
+        <!-- Filter Pills + Search Input -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 hairline-b">
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter entries by category">
+            <button
+              type="button"
+              data-category="All"
+              onclick="selectCategory('All')"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-ink text-white transition-colors cursor-pointer"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-category="Hardware & Systems"
+              onclick="selectCategory('Hardware & Systems')"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-inkMuted hover:text-ink transition-colors cursor-pointer"
+            >
+              Hardware &amp; IoT
+            </button>
+            <button
+              type="button"
+              data-category="Portfolio"
+              onclick="selectCategory('Portfolio')"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-inkMuted hover:text-ink transition-colors cursor-pointer"
+            >
+              Portfolio
+            </button>
+            <button
+              type="button"
+              data-category="Personal Projects"
+              onclick="selectCategory('Personal Projects')"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-inkMuted hover:text-ink transition-colors cursor-pointer"
+            >
+              Personal Projects
+            </button>
+            <button
+              type="button"
+              data-category="Field Notes / Blog"
+              onclick="selectCategory('Field Notes / Blog')"
+              class="cat-btn px-3 py-1.5 rounded-md text-xs font-medium bg-stoneSurface text-inkMuted hover:text-ink transition-colors cursor-pointer"
+            >
+              Field Notes / Blog
+            </button>
+          </div>
+
+          <!-- Search + Reset Controls -->
+          <div class="flex items-center gap-2 w-full lg:w-auto">
+            <div class="relative flex-1 lg:w-64">
+              <input
+                id="searchInput"
+                type="search"
+                oninput="handleSearchInput(this.value)"
+                placeholder="Search posts, projects, tags..."
+                class="w-full px-3 py-1.5 rounded-md bg-paper hairline-all text-sm text-ink placeholder:text-inkMuted/60 focus:outline-none focus:border-ink"
+              />
+            </div>
+            <button
+              type="button"
+              id="clearFiltersBtn"
+              onclick="resetAllFilters()"
+              class="hidden px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Status / Toast Banner -->
+        <div id="statusBanner" class="hidden mb-6 p-3.5 rounded-md bg-stoneSurface hairline-all flex items-center justify-between gap-4">
+          <p id="statusBannerText" class="text-sm text-ink"></p>
+          <button
+            type="button"
+            onclick="hideStatusBanner()"
+            class="text-xs font-medium text-cobalt hover:underline cursor-pointer shrink-0"
+          >
+            Dismiss
+          </button>
+        </div>
+
+        <!-- Entries Grid -->
+        <div id="entriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Cards rendered by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-14 px-6 rounded-lg bg-paperLight hairline-all">
+          <h3 class="text-lg font-semibold text-ink mb-1">No matching entries</h3>
+          <p class="text-sm text-inkMuted max-w-md mx-auto mb-5">
+            Try clearing your search query, switching tabs, or write a new post.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onclick="resetAllFilters()"
+              class="px-3.5 py-2 rounded-md hairline-all bg-paper hover:bg-stoneSurface text-xs font-medium text-ink cursor-pointer"
+            >
+              Reset Filters
+            </button>
+            <button
+              type="button"
+              onclick="openComposer()"
+              class="px-3.5 py-2 rounded-md bg-ink hover:bg-cobalt text-white text-xs font-medium cursor-pointer"
+            >
+              + Write Entry
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile JSON Export/Import Strip -->
+        <div class="mt-10 pt-6 hairline-t flex md:hidden flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-inkMuted">Archive Backup:</span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="exportEntriesJson()"
+              class="px-3 py-1.5 rounded-md hairline-all bg-paperLight text-xs font-medium text-ink cursor-pointer"
+            >
+              Export JSON
+            </button>
+            <label class="px-3 py-1.5 rounded-md hairline-all bg-paperLight text-xs font-medium text-ink cursor-pointer">
+              Import JSON
+              <input type="file" accept="application/json,.json" class="hidden" onchange="importEntriesJson(event)" />
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="bg-paperLight hairline-t py-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-inkMuted">
+      <div>&copy; <span id="footerYear"></span> Sebastian Nzioka</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          onclick="openDeployModal()"
+          class="hover:text-ink underline underline-offset-4 cursor-pointer"
+        >
+          GitHub Pages Sync
+        </button>
+        <span>&bull;</span>
+        <button
+          type="button"
+          onclick="restoreSeedEntries()"
+          class="hover:text-ink underline underline-offset-4 cursor-pointer"
+        >
+          Restore Default Posts
+        </button>
+        <span>&bull;</span>
+        <span>Nairobi, Kenya</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       READING / INSPECTION DRAWER
+  ========================================================== -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div onclick="closeReader()" class="fixed inset-0 bg-ink/45 backdrop-blur-sm"></div>
+
+    <div class="fixed inset-y-0 right-0 w-full max-w-2xl bg-paper shadow-2xl hairline-l overflow-y-auto flex flex-col justify-between">
+      <div class="p-6 sm:p-10">
+        <!-- Top Bar -->
+        <div class="flex items-center justify-between gap-3 pb-5 mb-6 hairline-b">
+          <div class="flex flex-wrap items-center gap-2 tabular-mono text-xs uppercase tracking-widest">
+            <span id="readerCategory" class="text-cobalt font-medium">CATEGORY</span>
+            <span class="text-inkMuted">&bull;</span>
+            <span id="readerDate" class="text-inkMuted">2026-12-03</span>
+            <span class="text-inkMuted">&bull;</span>
+            <span id="readerReadTime" class="text-inkMuted">2 MIN READ</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="copyEntryShareLink()"
+              class="px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink transition-colors cursor-pointer"
+            >
+              Share Link
+            </button>
+            <button
+              type="button"
+              onclick="closeReader()"
+              class="px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-ink hover:text-paper tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Close [ESC]
+            </button>
+          </div>
+        </div>
+
+        <!-- Cover Illustration / Photo -->
+        <div id="readerVisualContainer" class="mb-6 rounded-xl overflow-hidden hairline-all"></div>
+
+        <!-- Status, Section & External Links -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="readerStatus" class="px-2.5 py-1 rounded bg-stoneSurface hairline-all tabular-mono text-xs uppercase text-ink">
+              Active
+            </span>
+            <span id="readerSection" class="px-2.5 py-1 rounded bg-paperLight hairline-all tabular-mono text-xs uppercase text-inkMuted">
+              Portfolio
+            </span>
+          </div>
+          <div id="readerExternalLinks" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- Title & Summary -->
+        <h2 id="readerTitle" class="font-serif text-4xl sm:text-5xl text-ink leading-[1.05] mb-4"></h2>
+        <p id="readerSummary" class="text-base sm:text-lg text-inkMuted leading-relaxed mb-7 pb-7 hairline-b"></p>
+
+        <!-- Hardware / System Specs Table -->
+        <div id="readerSpecsBlock" class="hidden mb-8 rounded-xl bg-paperLight hairline-all overflow-hidden">
+          <div class="px-4 py-2.5 bg-stoneSurface hairline-b tabular-mono text-[11px] uppercase tracking-widest text-ink">
+            System &amp; Hardware Specifications
+          </div>
+          <dl id="readerSpecsGrid" class="grid grid-cols-1 sm:grid-cols-2"></dl>
+        </div>
+
+        <!-- Full Body Notes -->
+        <div class="mb-8">
+          <h3 class="tabular-mono text-xs uppercase tracking-widest text-ink mb-3">Full Notes &amp; Technical Context</h3>
+          <div id="readerBody" class="prose-editorial text-sm sm:text-base text-ink leading-relaxed"></div>
+        </div>
+
+        <!-- Milestones / Highlights -->
+        <div id="readerMilestonesBlock" class="mb-8 p-5 rounded-xl bg-paperLight hairline-all">
+          <h3 class="tabular-mono text-xs uppercase tracking-widest text-cobalt mb-3">Milestones &amp; System Highlights</h3>
+          <ul id="readerMilestones" class="space-y-2.5 text-sm text-ink"></ul>
+        </div>
+
+        <!-- Chronological Lab / Build Changelog -->
+        <div class="mb-8 p-5 rounded-xl bg-paperLight hairline-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="tabular-mono text-xs uppercase tracking-widest text-ink">Chronological Build &amp; Lab Updates</h3>
+            <span id="readerChangelogCount" class="tabular-mono text-[11px] text-inkMuted">0 updates</span>
+          </div>
+          <div id="readerChangelogList" class="space-y-3 mb-4"></div>
+          <form onsubmit="appendChangelogUpdate(event)" class="flex flex-col sm:flex-row gap-2 pt-3 hairline-t">
+            <input
+              id="quickUpdateInput"
+              type="text"
+              placeholder="Log a new bench test, firmware tweak, or milestone..."
+              class="flex-1 px-3 py-2 rounded-md bg-paper hairline-all text-xs text-ink focus:outline-none focus:border-cobalt"
+            />
+            <button
+              type="submit"
+              class="px-3.5 py-2 rounded-md bg-ink hover:bg-cobalt text-paper tabular-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+            >
+              + Log Update
+            </button>
+          </form>
+        </div>
+
+        <!-- Tags -->
+        <div class="mb-8">
+          <h3 class="tabular-mono text-xs uppercase tracking-widest text-inkMuted mb-2.5">Tags</h3>
+          <div id="readerTags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Previous / Next Entry Navigation -->
+        <div class="grid grid-cols-2 gap-3 pt-6 hairline-t">
+          <button
+            type="button"
+            id="readerPrevBtn"
+            class="text-left p-3 rounded-lg hairline-all bg-paperLight hover:bg-stoneSurface disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+          >
+            <div class="tabular-mono text-[10px] uppercase tracking-wider text-inkMuted mb-1">&larr; Previous</div>
+            <div id="readerPrevTitle" class="text-xs font-medium text-ink truncate">Start of archive</div>
+          </button>
+          <button
+            type="button"
+            id="readerNextBtn"
+            class="text-right p-3 rounded-lg hairline-all bg-paperLight hover:bg-stoneSurface disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+          >
+            <div class="tabular-mono text-[10px] uppercase tracking-wider text-inkMuted mb-1">Next &rarr;</div>
+            <div id="readerNextTitle" class="text-xs font-medium text-ink truncate">End of archive</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Action Footer -->
+      <div class="p-6 sm:px-10 py-4 bg-stoneSurface hairline-t flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          id="readerDeleteBtn"
+          class="px-4 py-2.5 rounded-md border border-ink/25 bg-paperLight hover:bg-ink hover:text-paper tabular-mono text-xs uppercase tracking-wider text-ink transition-colors cursor-pointer"
+        >
+          Delete Entry
+        </button>
+        <button
+          type="button"
+          id="readerEditBtn"
+          class="px-5 py-2.5 rounded-md bg-cobalt hover:bg-cobaltHover text-white tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          Edit Entry &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NEW ENTRY / UPDATE COMPOSER DRAWER
+  ========================================================== -->
+  <div id="composerModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="composerHeading">
+    <div onclick="closeComposer()" class="fixed inset-0 bg-ink/45 backdrop-blur-sm"></div>
+
+    <div class="fixed inset-y-0 right-0 w-full max-w-2xl bg-paper shadow-2xl hairline-l overflow-y-auto">
+      <div class="p-6 sm:p-10">
+        <!-- Header -->
+        <div class="flex items-center justify-between gap-4 pb-5 mb-7 hairline-b">
+          <div>
+            <span class="tabular-mono text-xs uppercase tracking-widest text-cobalt block mb-1">Studio Publisher</span>
+            <h2 id="composerHeading" class="font-serif text-3xl sm:text-4xl text-ink leading-none">New Entry / Update</h2>
+          </div>
+          <button
+            type="button"
+            onclick="closeComposer()"
+            class="px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-ink hover:text-paper tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            Close [ESC]
+          </button>
+        </div>
+
+        <form id="entryForm" onsubmit="saveEntryFromForm(event)" class="space-y-5">
+          <input type="hidden" id="entryIdInput" />
+          <input type="hidden" id="entryCustomImageInput" />
+
+          <div>
+            <label for="entryTitleInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+              Title *
+            </label>
+            <input
+              id="entryTitleInput"
+              type="text"
+              required
+              placeholder="e.g. Silo Watch v2.4 — Grain Moisture Calibration Notes"
+              class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+            />
+          </div>
+
+          <!-- Hub Section + Category -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="entrySectionInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                Primary Hub Section *
+              </label>
+              <select
+                id="entrySectionInput"
+                class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+              >
+                <option value="blog">Blog &amp; Field Notes</option>
+                <option value="portfolio">Portfolio &amp; IoT</option>
+                <option value="projects">Personal Projects &amp; Lab Logs</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="entryCategoryInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                Filter Category *
+              </label>
+              <select
+                id="entryCategoryInput"
+                class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+              >
+                <option value="Hardware & Systems">Hardware &amp; Systems (IoT)</option>
+                <option value="Portfolio">Portfolio</option>
+                <option value="Personal Projects">Personal Projects</option>
+                <option value="Field Notes / Blog">Field Notes / Blog</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Visual Schematic Preset + Custom Image Upload -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="entryVisualPresetInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                IoT / System Diagram Preset
+              </label>
+              <select
+                id="entryVisualPresetInput"
+                class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+              >
+                <option value="auto">Auto-Detect from Title/Tags</option>
+                <option value="silo-watch">Silo Watch — Grain Probe &amp; Telemetry</option>
+                <option value="temp-control">SmartTemp — ESP32 PWM Fan Closed-Loop</option>
+                <option value="sensor-bench">ESP32-S3 — PCB &amp; Sensor Airflow</option>
+                <option value="soko">SokoLite — Mobile STK Checkout &amp; Ledger</option>
+                <option value="fundi">FundiGrid — 3-Node Trades Dispatch</option>
+                <option value="editorial">Editorial — Field Note Typography</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                Or Upload Hardware / Cover Photo
+              </label>
+              <div class="flex items-center gap-2">
+                <label class="flex-1 text-center px-3 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink cursor-pointer">
+                  Upload Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="handleEntryImageUpload(event)" />
+                </label>
+                <button
+                  type="button"
+                  onclick="clearEntryCustomImage()"
+                  class="px-3 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase text-inkMuted hover:text-ink cursor-pointer"
+                >
+                  Clear
+                </button>
+              </div>
+              <div id="entryImagePreviewStatus" class="hidden mt-1.5 tabular-mono text-[11px] text-cobalt">
+                Custom compressed photo attached.
+              </div>
+            </div>
+          </div>
+
+          <!-- Status + Date -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="entryStatusInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                Status Tag
+              </label>
+              <input
+                id="entryStatusInput"
+                type="text"
+                placeholder="e.g. Active IoT System, Shipped, Lab Log"
+                class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+              />
+            </div>
+
+            <div>
+              <label for="entryDateInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                Date (YYYY-MM-DD)
+              </label>
+              <input
+                id="entryDateInput"
+                type="date"
+                class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm tabular-mono text-ink focus:outline-none focus:border-cobalt"
+              />
+            </div>
+          </div>
+
+          <!-- Short Summary -->
+          <div>
+            <label for="entrySummaryInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+              Summary / Lead Excerpt *
+            </label>
+            <textarea
+              id="entrySummaryInput"
+              rows="2"
+              required
+              placeholder="A concise one- or two-sentence summary shown on the feed card..."
+              class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+            ></textarea>
+          </div>
+
+          <!-- Full Body Notes -->
+          <div>
+            <label for="entryBodyInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+              Full Notes / Case Study / Lab Log * (supports ## Headings, **bold**, - lists, `code`)
+            </label>
+            <textarea
+              id="entryBodyInput"
+              rows="6"
+              required
+              placeholder="Write full notes, firmware architecture decisions, lessons learned, or project updates..."
+              class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+            ></textarea>
+          </div>
+
+          <!-- Hardware / System Specs (Key: Value per line) -->
+          <div>
+            <label for="entrySpecsInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+              Hardware / System Specs (Key: Value per line)
+            </label>
+            <textarea
+              id="entrySpecsInput"
+              rows="3"
+              placeholder="MCU & Radio: ESP32-WROOM / LoRaWAN&#10;Sensors: DHT22 & SHT45&#10;Power Stage: AMS1117-3.3 Regulated"
+              class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+            ></textarea>
+          </div>
+
+          <!-- GitHub / Demo Links -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="entryRepoUrlInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                GitHub / Spec URL (optional)
+              </label>
+              <input
+                id="entryRepoUrlInput"
+                type="url"
+                placeholder="https://github.com/..."
+                class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+              />
+            </div>
+
+            <div>
+              <label for="entryDemoUrlInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+                Live Demo URL (optional)
+              </label>
+              <input
+                id="entryDemoUrlInput"
+                type="url"
+                placeholder="https://..."
+                class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+              />
+            </div>
+          </div>
+
+          <!-- Milestones (one per line) -->
+          <div>
+            <label for="entryMilestonesInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+              Milestones / Highlights (one per line)
+            </label>
+            <textarea
+              id="entryMilestonesInput"
+              rows="3"
+              placeholder="Sub-second mobile checkout flow&#10;M-Pesa STK Push webhook verification&#10;Published v1.2 field report"
+              class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+            ></textarea>
+          </div>
+
+          <!-- Tags (comma separated) -->
+          <div>
+            <label for="entryTagsInput" class="block tabular-mono text-xs uppercase tracking-wider text-ink mb-1.5">
+              Tags (comma separated)
+            </label>
+            <input
+              id="entryTagsInput"
+              type="text"
+              placeholder="iot, silo-watch, esp32, nairobi, telemetry"
+              class="w-full px-3.5 py-2.5 rounded-md bg-paperLight hairline-all text-sm text-ink focus:outline-none focus:border-cobalt"
+            />
+          </div>
+
+          <!-- Submit Row -->
+          <div class="pt-4 hairline-t flex items-center justify-end gap-3">
+            <button
+              type="button"
+              onclick="closeComposer()"
+              class="px-4 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-6 py-2.5 rounded-md bg-cobalt hover:bg-cobaltHover text-white tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Publish / Save Entry &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GITHUB PAGES DEPLOYMENT CHECKLIST & ENTRIES.JSON MODAL
+  ========================================================== -->
+  <div id="deployModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="deployModalTitle">
+    <div onclick="closeDeployModal()" class="fixed inset-0 bg-ink/45 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl rounded-xl bg-paper p-6 sm:p-8 editorial-card max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 mb-6 hairline-b">
+        <div>
+          <span class="tabular-mono text-xs uppercase tracking-widest text-cobalt block mb-1">Static Publishing Workflow</span>
+          <h3 id="deployModalTitle" class="font-serif text-3xl sm:text-4xl text-ink leading-none">GitHub Pages Deployment Checklist</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeDeployModal()"
+          class="px-3 py-1.5 rounded-md hairline-all bg-paperLight hover:bg-ink hover:text-paper tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          Close [ESC]
+        </button>
+      </div>
+
+      <p class="text-sm text-inkMuted leading-relaxed mb-5">
+        Because this site runs cleanly without a backend server, edits you make in the browser live in <code class="px-1.5 py-0.5 rounded bg-stoneSurface tabular-mono text-xs text-ink">localStorage</code> until you commit an <code class="px-1.5 py-0.5 rounded bg-stoneSurface tabular-mono text-xs text-ink">entries.json</code> snapshot to your GitHub repository. On page load, the site automatically fetches <code class="px-1.5 py-0.5 rounded bg-stoneSurface tabular-mono text-xs text-ink">./entries.json</code> so visitors see your latest published notes and IoT logs.
+      </p>
+
+      <!-- 4-Step Deployment Checklist -->
+      <ol class="space-y-3 mb-6 text-sm text-ink">
+        <li class="p-3.5 rounded-lg bg-paperLight hairline-all flex items-start gap-3">
+          <span class="tabular-mono text-xs font-bold text-cobalt pt-0.5">01</span>
+          <div>
+            <strong class="font-semibold">Create a GitHub Repository:</strong> Create a repository on GitHub (e.g., <code class="tabular-mono text-xs bg-stoneSurface px-1 py-0.5 rounded">sebastian-nzioka.github.io</code> or <code class="tabular-mono text-xs bg-stoneSurface px-1 py-0.5 rounded">iot-lab-blog</code>).
+          </div>
+        </li>
+        <li class="p-3.5 rounded-lg bg-paperLight hairline-all flex items-start gap-3">
+          <span class="tabular-mono text-xs font-bold text-cobalt pt-0.5">02</span>
+          <div>
+            <strong class="font-semibold">Upload <code class="tabular-mono text-xs">index.html</code>:</strong> Place this HTML file in the root of your <code class="tabular-mono text-xs">main</code> branch.
+          </div>
+        </li>
+        <li class="p-3.5 rounded-lg bg-paperLight hairline-all flex items-start gap-3">
+          <span class="tabular-mono text-xs font-bold text-cobalt pt-0.5">03</span>
+          <div>
+            <strong class="font-semibold">Commit <code class="tabular-mono text-xs">entries.json</code>:</strong> Click <strong>Copy entries.json Payload</strong> (or <strong>Download entries.json</strong>) below and save it next to <code class="tabular-mono text-xs">index.html</code> in your repo whenever you publish new posts.
+          </div>
+        </li>
+        <li class="p-3.5 rounded-lg bg-paperLight hairline-all flex items-start gap-3">
+          <span class="tabular-mono text-xs font-bold text-cobalt pt-0.5">04</span>
+          <div>
+            <strong class="font-semibold">Enable GitHub Pages:</strong> Open <em>Settings &rarr; Pages</em> in your repository, choose <strong>Deploy from a branch</strong>, select <code class="tabular-mono text-xs">main</code> and <code class="tabular-mono text-xs">/(root)</code>, and click <strong>Save</strong>.
+          </div>
+        </li>
+      </ol>
+
+      <!-- Live JSON Preview Box -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="tabular-mono text-xs uppercase tracking-wider text-inkMuted">Formatted entries.json Payload (<span id="deployEntryCount">0</span> entries)</span>
+          <span id="remoteSyncBadge" class="tabular-mono text-[11px] text-cobalt">Ready to copy</span>
+        </div>
+        <textarea
+          id="deployJsonPreview"
+          readonly
+          rows="6"
+          class="w-full p-3 rounded-lg bg-ink text-paper tabular-mono text-xs leading-relaxed focus:outline-none"
+        ></textarea>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-4 hairline-t">
+        <button
+          type="button"
+          onclick="downloadEntriesJsonFile()"
+          class="px-4 py-2.5 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink transition-colors cursor-pointer"
+        >
+          Download entries.json
+        </button>
+        <button
+          type="button"
+          onclick="copyEntriesJsonPayload()"
+          class="px-5 py-2.5 rounded-md bg-cobalt hover:bg-cobaltHover text-white tabular-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          Copy entries.json Payload
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONFIRMATION MODAL
+  ========================================================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div onclick="closeConfirmModal()" class="fixed inset-0 bg-ink/45 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md rounded-xl bg-paper p-6 sm:p-7 editorial-card">
+      <div class="tabular-mono text-xs uppercase tracking-widest text-cobalt mb-2">Confirm Action</div>
+      <h3 id="confirmTitle" class="font-serif text-3xl text-ink mb-2">Are you sure?</h3>
+      <p id="confirmMessage" class="text-sm text-inkMuted leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeConfirmModal()"
+          class="px-4 py-2 rounded-md hairline-all bg-paperLight hover:bg-stoneSurface tabular-mono text-xs uppercase tracking-wider text-ink cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          id="confirmProceedBtn"
+          class="px-4 py-2 rounded-md bg-cobalt hover:bg-cobaltHover text-white tabular-mono text-xs uppercase tracking-wider cursor-pointer"
+        >
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION STATE, BESPOKE IOT VISUALS & LOGIC
+  ========================================================== -->
+  <script>
+    const STORAGE_KEY = 'sn_studio_hub_entries_v3';
+    const PORTRAIT_STORAGE_KEY = 'sn_studio_author_portrait_v1';
+
+    // Default clean studio portrait placeholder (crisp white backdrop, editorial contrast)
+    const DEFAULT_PORTRAIT_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460">
+        <rect width="400" height="460" fill="#FFFFFF"/>
+        <line x1="24" y1="24" x2="376" y2="24" stroke="#1A1A19" stroke-opacity="0.12" stroke-width="1"/>
+        <line x1="24" y1="436" x2="376" y2="436" stroke="#1A1A19" stroke-opacity="0.12" stroke-width="1"/>
+        <path d="M72 460 C84 378, 132 346, 200 346 C268 346, 316 378, 328 460 Z" fill="#FAF8F5" stroke="#1A1A19" stroke-width="2"/>
+        <path d="M158 348 L200 404 L242 348" fill="none" stroke="#1A1A19" stroke-width="2"/>
+        <path d="M174 352 Q200 412 226 352" fill="none" stroke="#575652" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <rect x="174" y="284" width="52" height="68" rx="18" fill="#EFECE6" stroke="#1A1A19" stroke-width="2"/>
+        <path d="M132 194 C132 128, 268 128, 268 194 L264 242 C260 288, 232 312, 200 312 C168 312, 140 288, 136 242 Z" fill="#F7F5F0" stroke="#1A1A19" stroke-width="2.2"/>
+        <path d="M133 184 C136 124, 264 124, 267 184 C256 154, 144 154, 133 184 Z" fill="#1A1A19"/>
+        <line x1="160" y1="196" x2="184" y2="194" stroke="#1A1A19" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="216" y1="194" x2="240" y2="196" stroke="#1A1A19" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="172" cy="208" r="4" fill="#1A1A19"/>
+        <circle cx="228" cy="208" r="4" fill="#1A1A19"/>
+        <path d="M200 206 L195 236 L205 238" fill="none" stroke="#1A1A19" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M182 264 Q200 272 218 264" fill="none" stroke="#1A1A19" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="200" y="424" text-anchor="middle" font-family="monospace" font-size="11" fill="#0047AB" letter-spacing="1.5">CLICK "CHANGE PHOTO" TO USE YOUR PORTRAIT</text>
+      </svg>
+    `)}`;
+
+    // Bespoke architectural / IoT schematic illustrations for each project
+    function getProjectIllustrationSvg(preset) {
+      const svgs = {
+        'silo-watch': `
+          <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <g stroke="#1F1E1B" stroke-opacity="0.09" stroke-width="1">
+              <line x1="0" y1="56" x2="640" y2="56"/><line x1="0" y1="112" x2="640" y2="112"/>
+              <line x1="0" y1="168" x2="640" y2="168"/><line x1="0" y1="224" x2="640" y2="224"/>
+              <line x1="128" y1="0" x2="128" y2="280"/><line x1="256" y1="0" x2="256" y2="280"/>
+              <line x1="384" y1="0" x2="384" y2="280"/><line x1="512" y1="0" x2="512" y2="280"/>
+            </g>
+            <path d="M84 82 L144 44 L204 82 L204 226 L84 226 Z" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="2"/>
+            <line x1="84" y1="82" x2="204" y2="82" stroke="#1F1E1B" stroke-width="1.5"/>
+            <path d="M86 132 Q144 118 202 132 L202 224 L86 224 Z" fill="#B44C2E" fill-opacity="0.14"/>
+            <line x1="144" y1="68" x2="144" y2="212" stroke="#B44C2E" stroke-width="2.5"/>
+            <circle cx="144" cy="108" r="5" fill="#B44C2E"/>
+            <circle cx="144" cy="148" r="5" fill="#B44C2E"/>
+            <circle cx="144" cy="188" r="5" fill="#B44C2E"/>
+            <path d="M222 76 Q236 62 250 76" fill="none" stroke="#B44C2E" stroke-width="2"/>
+            <path d="M216 66 Q236 46 256 66" fill="none" stroke="#B44C2E" stroke-width="1.5" stroke-opacity="0.6"/>
+            <rect x="282" y="48" width="314" height="180" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="302" y="76" font-family="monospace" font-size="11" fill="#5C5850">SILO-04 // EQUILIBRIUM MOISTURE &amp; TEMP</text>
+            <text x="302" y="106" font-family="monospace" font-size="22" font-weight="bold" fill="#1F1E1B">23.4°C  <tspan fill="#B44C2E">12.8% RH</tspan></text>
+            <polyline points="302,178 342,172 382,175 422,162 462,158 502,144 542,148 574,142" fill="none" stroke="#B44C2E" stroke-width="2.5"/>
+            <line x1="302" y1="134" x2="574" y2="134" stroke="#1F1E1B" stroke-dasharray="4 4" stroke-opacity="0.4"/>
+            <text x="302" y="208" font-family="monospace" font-size="10" fill="#2F5233">STATUS: NOMINAL // SPOILAGE RISK LOW</text>
+          </svg>
+        `,
+        'temp-control': `
+          <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#F4F4F5"/>
+            <g stroke="#171717" stroke-opacity="0.07" stroke-width="1">
+              <line x1="0" y1="56" x2="640" y2="56"/><line x1="0" y1="112" x2="640" y2="112"/>
+              <line x1="0" y1="168" x2="640" y2="168"/><line x1="0" y1="224" x2="640" y2="224"/>
+            </g>
+            <!-- DHT22 Sensor Block -->
+            <rect x="44" y="64" width="112" height="72" rx="4" fill="#FFFFFF" stroke="#171717" stroke-width="1.6"/>
+            <text x="100" y="92" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#1D4ED8">DHT22</text>
+            <text x="100" y="114" text-anchor="middle" font-family="monospace" font-size="10" fill="#525252">TEMP &amp; RH FEEDBACK</text>
+            <line x1="156" y1="100" x2="210" y2="100" stroke="#171717" stroke-width="1.8"/>
+            <polygon points="210,95 220,100 210,105" fill="#171717"/>
+            <!-- ESP32-WROOM Controller -->
+            <rect x="220" y="52" width="166" height="96" rx="4" fill="#171717"/>
+            <text x="303" y="84" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" fill="#FFFFFF">ESP32-WROOM</text>
+            <text x="303" y="106" text-anchor="middle" font-family="monospace" font-size="10" fill="#93C5FD">CLOSED-LOOP PWM</text>
+            <text x="303" y="126" text-anchor="middle" font-family="monospace" font-size="9" fill="#D4D4D8">THINGSPEAK + BLYNK</text>
+            <line x1="386" y1="100" x2="440" y2="100" stroke="#1D4ED8" stroke-width="1.8"/>
+            <polygon points="440,95 450,100 440,105" fill="#1D4ED8"/>
+            <!-- L298N + 12V DC Fan -->
+            <rect x="450" y="64" width="146" height="72" rx="4" fill="#FFFFFF" stroke="#171717" stroke-width="1.6"/>
+            <text x="523" y="92" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#171717">L298N + 12V FAN</text>
+            <text x="523" y="114" text-anchor="middle" font-family="monospace" font-size="10" fill="#15803D">DUTY CYCLE: 74%</text>
+            <!-- PWM Waveform & Closed-Loop Return -->
+            <rect x="44" y="172" width="552" height="64" rx="4" fill="#FFFFFF" stroke="#171717" stroke-width="1.4"/>
+            <text x="62" y="198" font-family="monospace" font-size="10" fill="#525252">PWM ACTUATION SIGNAL (25 kHz) // AMS1117-3.3V REGULATED RAIL</text>
+            <polyline points="62,222 92,222 92,206 132,206 132,222 162,222 162,206 202,206 202,222 232,222 232,206 272,206 272,222 310,222" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+            <text x="342" y="218" font-family="monospace" font-size="10" fill="#171717">SETPOINT: 26.0°C  |  MEASURED: 28.4°C</text>
+          </svg>
+        `,
+        'sensor-bench': `
+          <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <rect x="64" y="44" width="276" height="192" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="2"/>
+            <circle cx="82" cy="62" r="5" fill="#E7E0D2" stroke="#1F1E1B" stroke-width="1.5"/>
+            <circle cx="322" cy="62" r="5" fill="#E7E0D2" stroke="#1F1E1B" stroke-width="1.5"/>
+            <circle cx="82" cy="218" r="5" fill="#E7E0D2" stroke="#1F1E1B" stroke-width="1.5"/>
+            <circle cx="322" cy="218" r="5" fill="#E7E0D2" stroke="#1F1E1B" stroke-width="1.5"/>
+            <rect x="112" y="88" width="76" height="76" rx="2" fill="#1F1E1B"/>
+            <text x="150" y="130" text-anchor="middle" font-family="monospace" font-size="11" fill="#FBF9F4">ESP32-S3</text>
+            <polyline points="188,112 228,112 246,94 274,94" fill="none" stroke="#B44C2E" stroke-width="2"/>
+            <polyline points="188,140 234,140 254,162 274,162" fill="none" stroke="#B44C2E" stroke-width="2"/>
+            <rect x="274" y="78" width="38" height="34" rx="2" fill="#B44C2E" fill-opacity="0.16" stroke="#B44C2E" stroke-width="1.8"/>
+            <text x="293" y="99" text-anchor="middle" font-family="monospace" font-size="9" fill="#B44C2E">SHT45</text>
+            <rect x="274" y="146" width="38" height="34" rx="2" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.5"/>
+            <text x="293" y="167" text-anchor="middle" font-family="monospace" font-size="9" fill="#1F1E1B">I2C</text>
+            <rect x="372" y="44" width="208" height="192" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="390" y="74" font-family="monospace" font-size="11" fill="#5C5850">ENCLOSURE AIRFLOW</text>
+            <path d="M392 106 Q440 94 488 106 T560 106" fill="none" stroke="#2F5233" stroke-width="2"/>
+            <path d="M392 136 Q440 124 488 136 T560 136" fill="none" stroke="#2F5233" stroke-width="2" stroke-opacity="0.65"/>
+            <path d="M392 166 Q440 154 488 166 T560 166" fill="none" stroke="#2F5233" stroke-width="2" stroke-opacity="0.35"/>
+            <text x="390" y="206" font-family="monospace" font-size="11" fill="#1F1E1B">DRIFT DELTA: -0.18°C</text>
+          </svg>
+        `,
+        'soko': `
+          <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <rect x="74" y="34" width="176" height="212" rx="4" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="2"/>
+            <rect x="92" y="56" width="140" height="24" rx="2" fill="#E7E0D2"/>
+            <rect x="92" y="92" width="64" height="64" rx="2" fill="#B44C2E" fill-opacity="0.16" stroke="#B44C2E"/>
+            <rect x="168" y="92" width="64" height="64" rx="2" fill="#E7E0D2" stroke="#1F1E1B" stroke-opacity="0.3"/>
+            <rect x="92" y="172" width="140" height="32" rx="2" fill="#B44C2E" stroke="#1F1E1B" stroke-width="1.5"/>
+            <text x="162" y="192" text-anchor="middle" font-family="monospace" font-size="11" fill="#FBF9F4">STK PUSH PAY</text>
+            <line x1="266" y1="140" x2="344" y2="140" stroke="#1F1E1B" stroke-width="2" stroke-dasharray="5 5"/>
+            <polygon points="344,134 356,140 344,146" fill="#B44C2E"/>
+            <rect x="372" y="52" width="204" height="176" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="392" y="82" font-family="monospace" font-size="11" fill="#5C5850">SOKOLITE CHECKOUT</text>
+            <text x="392" y="114" font-family="monospace" font-size="20" font-weight="bold" fill="#1F1E1B">PAYLOAD: 18 KB</text>
+            <text x="392" y="144" font-family="monospace" font-size="12" fill="#2F5233">✓ M-PESA WEBHOOK VERIFIED</text>
+            <text x="392" y="172" font-family="monospace" font-size="12" fill="#1F1E1B">✓ SKU INVENTORY LOCKED</text>
+            <text x="392" y="200" font-family="monospace" font-size="11" fill="#5C5850">LATENCY: 340ms (3G MOBILE)</text>
+          </svg>
+        `,
+        'fundi': `
+          <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <rect x="58" y="64" width="150" height="152" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="76" y="94" font-family="monospace" font-size="10" fill="#B44C2E">01 // INTAKE</text>
+            <text x="76" y="122" font-family="serif" font-size="22" fill="#1F1E1B">Diagnostic</text>
+            <text x="76" y="148" font-family="monospace" font-size="11" fill="#5C5850">Electrical / Plumbing</text>
+            <line x1="208" y1="140" x2="245" y2="140" stroke="#B44C2E" stroke-width="2"/>
+            <rect x="245" y="64" width="150" height="152" rx="3" fill="#FBF9F4" stroke="#B44C2E" stroke-width="2.2"/>
+            <text x="263" y="94" font-family="monospace" font-size="10" fill="#B44C2E">02 // FUNDIGRID</text>
+            <text x="263" y="122" font-family="serif" font-size="22" fill="#1F1E1B">Vetted Tech</text>
+            <text x="263" y="148" font-family="monospace" font-size="11" fill="#5C5850">ID + Trade Verified</text>
+            <line x1="395" y1="140" x2="432" y2="140" stroke="#B44C2E" stroke-width="2"/>
+            <rect x="432" y="64" width="150" height="152" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <text x="450" y="94" font-family="monospace" font-size="10" fill="#2F5233">03 // SIGN-OFF</text>
+            <text x="450" y="122" font-family="serif" font-size="22" fill="#1F1E1B">Milestone</text>
+            <text x="450" y="148" font-family="monospace" font-size="11" fill="#5C5850">Escrow Release</text>
+          </svg>
+        `,
+        'editorial': `
+          <svg viewBox="0 0 640 280" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="280" fill="#E7E0D2"/>
+            <rect x="64" y="42" width="512" height="196" rx="3" fill="#FBF9F4" stroke="#1F1E1B" stroke-width="1.8"/>
+            <line x1="64" y1="84" x2="576" y2="84" stroke="#1F1E1B" stroke-opacity="0.2"/>
+            <text x="88" y="68" font-family="monospace" font-size="11" fill="#B44C2E">FIELD NOTE // ARCHITECTURAL TYPOGRAPHY &amp; SIGNAL</text>
+            <text x="88" y="142" font-family="serif" font-size="38" fill="#1F1E1B">Clarity over visual noise.</text>
+            <line x1="88" y1="168" x2="440" y2="168" stroke="#1F1E1B" stroke-opacity="0.28" stroke-width="2"/>
+            <line x1="88" y1="188" x2="360" y2="188" stroke="#1F1E1B" stroke-opacity="0.2" stroke-width="2"/>
+            <rect x="470" y="158" width="82" height="44" rx="2" fill="#B44C2E" stroke="#1F1E1B" stroke-width="1.5"/>
+            <text x="511" y="184" text-anchor="middle" font-family="monospace" font-size="11" fill="#FBF9F4">1 STAMP</text>
+          </svg>
+        `
+      };
+      return svgs[preset] || svgs['silo-watch'];
+    }
+
+    function resolveVisualPreset(entry) {
+      if (entry.visualPreset && entry.visualPreset !== 'auto') return entry.visualPreset;
+      const t = (entry.title + ' ' + (entry.tags || []).join(' ')).toLowerCase();
+      if (t.includes('silo')) return 'silo-watch';
+      if (t.includes('temp') || t.includes('fan') || t.includes('pwm') || t.includes('dht22')) return 'temp-control';
+      if (t.includes('sensor') || t.includes('bench') || t.includes('airflow') || t.includes('esp32') || t.includes('iot')) return 'sensor-bench';
+      if (t.includes('soko')) return 'soko';
+      if (t.includes('fundi')) return 'fundi';
+      return 'editorial';
+    }
+
+    function renderEntryMediaHtml(entry, heightClass = 'h-44') {
+      if (entry.customImage) {
+        return `
+          <div class="${heightClass} w-full bg-stoneSurface hairline-b overflow-hidden">
+            <img
+              src="${escapeAttr(entry.customImage)}"
+              alt="${escapeAttr(entry.title)}"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        `;
+      }
+      const preset = resolveVisualPreset(entry);
+      return `
+        <div class="${heightClass} w-full bg-stoneSurface hairline-b overflow-hidden">
+          ${getProjectIllustrationSvg(preset)}
+        </div>
+      `;
+    }
+
+    // Default seed entries highlighting Silo Watch, SmartTemp, SokoLite, FundiGrid & Lab Logs
+    const SEED_ENTRIES = [
+      {
+        id: 'seed-silo-watch',
+        title: 'Silo Watch — IoT Grain Storage Telemetry & Spoilage Alerts',
+        section: 'portfolio',
+        category: 'Hardware & Systems',
+        visualPreset: 'silo-watch',
+        customImage: '',
+        status: 'Active IoT System',
+        date: '2026-11-28',
+        flagship: true,
+        summary: 'End-to-end IoT monitoring platform turning continuous silo temperature and relative humidity probe telemetry into calm, high-contrast operator alerts.',
+        body: '## Problem & Field Context\nBulk grain preservation depends on catching localized moisture migration and thermal drift early—before mold or insect activity escalates.\n\n## System Architecture\n**Silo Watch** pairs multi-depth digital probe nodes over `LoRaWAN` with a low-noise operator console where healthy bins stay visually quiet and threshold breaches surface with immediate remediation steps.\n\n- Multi-point probe cable assembly calibrated against reference hygrometers\n- Compact `14-byte` binary uplink frames for multi-year battery autonomy\n- Equilibrium moisture content (EMC) alert thresholds tailored per grain type',
+        specs: [
+          { key: 'MCU & Radio', value: 'ESP32-S3 + SX1262 LoRaWAN' },
+          { key: 'Sensors', value: 'Multi-point DS18B20 + SHT45' },
+          { key: 'Power Architecture', value: '3.6V Li-SOCl2 + Solar Trickle' },
+          { key: 'Payload Interval', value: '15 min (14-byte binary frame)' }
+        ],
+        repoUrl: 'https://github.com/sebastian-nzioka',
+        demoUrl: '',
+        milestones: [
+          'Multi-depth temperature and equilibrium moisture tracking across storage bins',
+          'Low-power LoRaWAN uplink packets with solar battery health telemetry',
+          'Field-readable operator layout tested on bright mobile screens'
+        ],
+        changelog: [
+          { date: '2026-11-28', note: 'Added equilibrium moisture spoilage threshold alerts to operator view.' },
+          { date: '2026-10-14', note: 'Completed multi-point probe calibration and laser-assisted bin profiling.' }
+        ],
+        tags: ['iot', 'silo-watch', 'lorawan', 'telemetry', 'agri-tech']
+      },
+      {
+        id: 'seed-smarttemp-fan',
+        title: 'SmartTemp — Closed-Loop IoT Temperature-Controlled Fan System',
+        section: 'portfolio',
+        category: 'Hardware & Systems',
+        visualPreset: 'temp-control',
+        customImage: '',
+        status: 'B.Tech Final Year Project',
+        date: '2026-10-22',
+        flagship: true,
+        summary: 'Closed-loop thermal regulation system using an ESP32-WROOM, DHT22 sensor, L298N H-Bridge driver, and 12V DC fan with real-time PWM speed control and cloud logging.',
+        body: '## Control Loop Architecture\nBuilt as my B.Tech Control Systems capstone project at the Technical University of Kenya, **SmartTemp** continuously samples ambient temperature via a `DHT22` sensor and modulates a `12V DC` fan using hardware `PWM` through an `L298N` H-Bridge driver.\n\n## Embedded Firmware & Cloud Telemetry\n- **Closed-Loop Actuation:** Dynamically scales PWM duty cycle as measured temperature rises above user-defined thermal setpoints\n- **Power Integrity:** Regulated `AMS1117-3.3` stage isolates the `ESP32-WROOM` logic rail from motor switching transients\n- **Dual Cloud Logging:** Streams real-time temperature, humidity, and fan duty cycle to **ThingSpeak** and **Blynk** for remote monitoring and setpoint tuning',
+        specs: [
+          { key: 'Controller', value: 'ESP32-WROOM (Dual-Core Wi-Fi)' },
+          { key: 'Sensor & Driver', value: 'DHT22 + L298N H-Bridge (PWM)' },
+          { key: 'Power Regulation', value: '12V DC Bus + AMS1117-3.3V' },
+          { key: 'Cloud Telemetry', value: 'ThingSpeak + Blynk Mobile App' }
+        ],
+        repoUrl: 'https://github.com/sebastian-nzioka',
+        demoUrl: '',
+        milestones: [
+          'Closed-loop PWM duty-cycle speed regulation tuned against thermal step responses',
+          'Real-time telemetry logging and remote threshold control via ThingSpeak and Blynk',
+          'Authored full hardware design, stability testing, and implementation report'
+        ],
+        changelog: [
+          { date: '2026-10-22', note: 'Completed full bench validation, ThingSpeak logging, and technical report.' }
+        ],
+        tags: ['iot', 'smarttemp', 'esp32', 'control-systems', 'pwm', 'thingspeak']
+      },
+      {
+        id: 'seed-sokolite',
+        title: 'SokoLite — Low-Bandwidth Commerce & Merchant Checkout',
+        section: 'portfolio',
+        category: 'Portfolio',
+        visualPreset: 'soko',
+        customImage: '',
+        status: 'Shipped Case Study',
+        date: '2026-11-18',
+        flagship: true,
+        summary: 'Commerce storefront and order infrastructure built for East African retailers, pairing instant catalog search with M-Pesa STK Push and card settlement.',
+        body: '## Engineering for Variable Mobile Networks\n**SokoLite** was designed around a practical constraint: shoppers browsing on variable mobile data connections abandon heavy storefronts before the product grid even settles.\n\n## Key Implementation Details\n- Kept initial storefront payloads under `18 KB` for sub-second interactive rendering\n- Built idempotent `M-Pesa STK Push` webhook verification so orders reconcile cleanly even on flaky cellular handoffs\n- Structured SKU variants and inventory locks to prevent overselling during flash drops',
+        specs: [
+          { key: 'Initial Payload', value: '< 18 KB Gzipped' },
+          { key: 'Payment Rails', value: 'M-Pesa Daraja STK Push + Card' },
+          { key: 'Target Network', value: '3G / High-Latency Mobile' },
+          { key: 'Reconciliation', value: 'Idempotent Webhook Ledger' }
+        ],
+        repoUrl: 'https://github.com/sebastian-nzioka',
+        demoUrl: '',
+        milestones: [
+          'Two-step mobile checkout flow with real-time STK status feedback',
+          'Multi-attribute SKU variant matrix and instant collection filters',
+          'Merchant order reconciliation and dispatch status tracking'
+        ],
+        changelog: [
+          { date: '2026-11-18', note: 'Shipped real-time STK Push callback polling and receipt ledger.' }
+        ],
+        tags: ['sokolite', 'commerce', 'payments', 'm-pesa', 'case-study']
+      },
+      {
+        id: 'seed-fundigrid',
+        title: 'FundiGrid — Vetted Skilled Trades Dispatch & Trust Layer',
+        section: 'portfolio',
+        category: 'Portfolio',
+        visualPreset: 'fundi',
+        customImage: '',
+        status: 'Prototype & Pilot',
+        date: '2026-09-14',
+        flagship: false,
+        summary: 'Structured booking and verification workflow connecting property managers and homeowners with vetted electrical, plumbing, and repair technicians.',
+        body: '## Solving Trust & Scope Ambiguity\nFinding reliable tradespeople often involves guesswork around credentials, arrival windows, and fair pricing.\n\n## Three-Node Dispatch Workflow\n- **01 Diagnostic Intake:** Structured fault checklists capture breaker/pipe symptoms before dispatch\n- **02 Vetted Technician Match:** Surfaces verified trade certifications and live arrival windows\n- **03 Milestone Sign-Off:** Ties payment release to photo-verified completion checklists',
+        specs: [
+          { key: 'Core Workflow', value: 'Intake -> Verification -> Sign-Off' },
+          { key: 'Trade Verticals', value: 'Electrical, Plumbing & HVAC' },
+          { key: 'Client Personas', value: 'Property Managers & Homeowners' },
+          { key: 'Status', value: 'Interactive Pilot Prototype' }
+        ],
+        repoUrl: 'https://github.com/sebastian-nzioka',
+        demoUrl: '',
+        milestones: [
+          'Guided trade category intake with upfront scope expectations',
+          'Technician verification profiles and availability windows',
+          'Milestone completion flow built for property managers and clients'
+        ],
+        changelog: [
+          { date: '2026-09-14', note: 'Completed 3-node dispatch prototype and electrical fault intake tree.' }
+        ],
+        tags: ['fundigrid', 'marketplace', 'trades', 'booking', 'prototype']
+      },
+      {
+        id: 'seed-hardware-sensor-bench',
+        title: 'IoT Bench Log: ESP32-S3 Enclosure Airflow & Sensor Drift',
+        section: 'projects',
+        category: 'Hardware & Systems',
+        visualPreset: 'sensor-bench',
+        customImage: '',
+        status: 'IoT Lab Log',
+        date: '2026-12-01',
+        flagship: false,
+        summary: 'Bench experiments comparing radiation shields, SHT45 sensor isolation from MCU heat, and deep-sleep logging intervals before field deployment.',
+        body: '## Thermal Isolation Findings\nDirect sunlight or warm MCU regulators skew ambient readings quickly if sensors sit flush on the same thermal plane.\n\n```cpp\n// Deep sleep telemetry cycle (ESP32-S3 + SHT45)\nvoid enterDeepSleep(uint32_t seconds) {\n  esp_sleep_enable_timer_wakeup(seconds * 1000000ULL);\n  esp_deep_sleep_start();\n}\n```\n\nLogging raw vs. baffled runs side by side over 24 hours reduced self-heating drift by `-0.18°C` when paired with PCB thermal routing slots.',
+        specs: [
+          { key: 'Microcontroller', value: 'ESP32-S3 (Deep Sleep 18 µA)' },
+          { key: 'Sensor Bus', value: 'SHT45 over I2C (400 kHz)' },
+          { key: 'Thermal Drift Delta', value: '-0.18°C with PCB isolation slot' },
+          { key: 'Logging Interval', value: '60s bench / 900s field' }
+        ],
+        repoUrl: '',
+        demoUrl: '',
+        milestones: [
+          'Side-by-side 24-hour thermal drift comparison log (-0.18°C delta)',
+          'Updated PCB thermal isolation slot checklist for field enclosures'
+        ],
+        changelog: [
+          { date: '2026-12-01', note: 'Verified louvred radiation shield airflow across 24-hour bench run.' }
+        ],
+        tags: ['iot', 'esp32', 'sensors', 'bench-log', 'hardware']
+      },
+      {
+        id: 'seed-blog-editorial-speed',
+        title: 'Why Calm Interfaces Outperform Noisy Dashboards',
+        section: 'blog',
+        category: 'Field Notes / Blog',
+        visualPreset: 'editorial',
+        customImage: '',
+        status: 'Field Note',
+        date: '2026-11-25',
+        flagship: false,
+        summary: 'Field notes on using clear typographic hierarchy, subtle dividers, and restrained accent color so IoT operators and readers can scan without fatigue.',
+        body: '## Designing for Operator Focus\nWhen software tries to highlight everything at once with saturated cards, badges, and floating widgets, nothing stands out.\n\n- Keep the reading ground clean and uncluttered for extended monitoring\n- Reserve accent color strictly for primary actions and active states\n- Use tabular monospace metrics so sensor readings and timestamps align vertically',
+        specs: [],
+        repoUrl: '',
+        demoUrl: '',
+        milestones: [
+          'Clean card hierarchy with low-glare reading ground',
+          'Tabular monospace metadata for scannable telemetry and dates'
+        ],
+        changelog: [],
+        tags: ['design-notes', 'typography', 'ui-architecture']
+      },
+      {
+        id: 'seed-lab-local-archive',
+        title: 'Personal Project Lab: Zero-Backend JSON Notebook & GitHub Sync',
+        section: 'projects',
+        category: 'Personal Projects',
+        visualPreset: 'editorial',
+        customImage: '',
+        status: 'In Progress',
+        date: '2026-10-19',
+        flagship: false,
+        summary: 'A personal experiment keeping project logs, IoT schematics, and shipping notes fast in localStorage with clean entries.json snapshots for GitHub Pages.',
+        body: '## Local-First Publishing Workflow\nI wanted a personal hub where adding a project update or hardware log takes thirty seconds—no database migrations, no login friction, and full portability via plain JSON.\n\n- Instant browser CRUD backed by `localStorage`\n- Automatic `./entries.json` fetch when hosted on GitHub Pages\n- Built-in client-side `<canvas>` compression for hardware photos',
+        specs: [
+          { key: 'Storage Layer', value: 'localStorage + static entries.json' },
+          { key: 'Hosting Target', value: 'GitHub Pages (Zero Backend)' },
+          { key: 'Media Pipeline', value: 'HTML5 Canvas Auto-Compression' }
+        ],
+        repoUrl: '',
+        demoUrl: '',
+        milestones: [
+          'Instant browser CRUD backed by localStorage',
+          'One-click entries.json export and copy for GitHub Pages'
+        ],
+        changelog: [
+          { date: '2026-12-04', note: 'Added GitHub Pages deployment checklist and automatic ./entries.json sync.' }
+        ],
+        tags: ['personal-project', 'lab-log', 'local-first', 'json']
+      }
+    ];
+
+    // Current application state
+    let state = {
+      entries: [],
+      activeView: 'all',
+      activeCategory: 'All',
+      searchQuery: '',
+      currentReaderId: null,
+      pendingConfirmCallback: null
+    };
+
+    // Initialize app on load
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+      loadPortrait();
+      loadEntries();
+      applyHashRouting();
+      renderAll();
+
+      // Automatically fetch ./entries.json when hosted on GitHub Pages or a web server
+      await syncRemoteEntriesJson();
+
+      window.addEventListener('hashchange', applyHashRouting);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeReader();
+          closeComposer();
+          closeDeployModal();
+          closeConfirmModal();
+        }
+      });
+    });
+
+    // =========================================================
+    // CLIENT-SIDE IMAGE COMPRESSION & PORTRAIT MANAGEMENT
+    // =========================================================
+    function compressImageFile(file, maxDimension = 1200, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image file'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDimension || height > maxDimension) {
+              if (width >= height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadPortrait() {
+      const imgEl = document.getElementById('authorPortraitImg');
+      if (!imgEl) return;
+      try {
+        const saved = localStorage.getItem(PORTRAIT_STORAGE_KEY);
+        imgEl.src = saved || DEFAULT_PORTRAIT_SVG;
+      } catch (err) {
+        imgEl.src = DEFAULT_PORTRAIT_SVG;
+      }
+    }
+
+    async function handlePortraitUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 720, 0.85);
+        document.getElementById('authorPortraitImg').src = compressed;
+        localStorage.setItem(PORTRAIT_STORAGE_KEY, compressed);
+        showStatusBanner('Author portrait optimized and saved to browser storage.');
+      } catch (err) {
+        showStatusBanner('Could not process portrait image. Please try another JPG or PNG.');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function resetPortrait() {
+      try { localStorage.removeItem(PORTRAIT_STORAGE_KEY); } catch (e) {}
+      document.getElementById('authorPortraitImg').src = DEFAULT_PORTRAIT_SVG;
+      showStatusBanner('Portrait reset to default editorial studio frame.');
+    }
+
+    // =========================================================
+    // GITHUB PAGES ./entries.json LOADER & DEPLOYMENT MODAL
+    // =========================================================
+    function buildEntriesJsonString() {
+      const payload = {
+        schemaVersion: 1,
+        updatedAt: new Date().toISOString(),
+        author: 'Sebastian Nzioka',
+        entries: state.entries
+      };
+      return JSON.stringify(payload, null, 2);
+    }
+
+    async function syncRemoteEntriesJson() {
+      if (window.location.protocol === 'file:') return;
+      try {
+        const res = await fetch(`./entries.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const parsed = await res.json();
+        const remoteList = Array.isArray(parsed)
+          ? parsed
+          : (Array.isArray(parsed.entries) ? parsed.entries : null);
+
+        if (!remoteList || remoteList.length === 0) return;
+
+        // Merge remote entries with any local-only drafts so neither is lost
+        const localById = new Map(state.entries.map(e => [e.id, e]));
+        remoteList.forEach(remoteItem => {
+          if (remoteItem && remoteItem.id && remoteItem.title) {
+            localById.set(remoteItem.id, remoteItem);
+          }
+        });
+
+        state.entries = Array.from(localById.values());
+        persistEntries();
+        applyHashRouting();
+        renderAll();
+      } catch (err) {
+        // Silently ignore when ./entries.json does not exist yet
+      }
+    }
+
+    function openDeployModal() {
+      const jsonStr = buildEntriesJsonString();
+      document.getElementById('deployEntryCount').textContent = state.entries.length;
+      document.getElementById('deployJsonPreview').value = jsonStr;
+      document.getElementById('deployModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDeployModal() {
+      document.getElementById('deployModal').classList.add('hidden');
+      if (
+        document.getElementById('readerModal').classList.contains('hidden') &&
+        document.getElementById('composerModal').classList.contains('hidden') &&
+        document.getElementById('confirmModal').classList.contains('hidden')
+      ) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function copyEntriesJsonPayload() {
+      const jsonStr = buildEntriesJsonString();
+      const previewEl = document.getElementById('deployJsonPreview');
+      previewEl.value = jsonStr;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr)
+          .then(() => {
+            showStatusBanner(`Copied entries.json (${state.entries.length} entries) to clipboard—paste it into your GitHub repository.`);
+          })
+          .catch(() => {
+            previewEl.select();
+            document.execCommand('copy');
+            showStatusBanner('Copied entries.json payload to clipboard.');
+          });
+      } else {
+        previewEl.select();
+        document.execCommand('copy');
+        showStatusBanner('Copied entries.json payload to clipboard.');
+      }
+    }
+
+    function downloadEntriesJsonFile() {
+      try {
+        const jsonStr = buildEntriesJsonString();
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'entries.json';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showStatusBanner('Downloaded entries.json—commit it to the root of your GitHub Pages repository.');
+      } catch (err) {
+        showStatusBanner('Could not download entries.json in this browser environment.');
+      }
+    }
+
+    // =========================================================
+    // ENTRIES STORAGE
+    // =========================================================
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.entries = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Falling back to seed entries.', err);
+      }
+      state.entries = structuredClone(SEED_ENTRIES);
+      persistEntries();
+    }
+
+    function persistEntries() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.entries));
+      } catch (err) {
+        showStatusBanner('Warning: Could not persist to localStorage (storage quota may be full).');
+      }
+    }
+
+    function restoreSeedEntries() {
+      openConfirmModal(
+        'Restore Default Seed Entries?',
+        'This will replace your current browser entries with the default Silo Watch, SmartTemp, SokoLite, FundiGrid, IoT Bench Log, and Blog entries.',
+        () => {
+          state.entries = structuredClone(SEED_ENTRIES);
+          persistEntries();
+          renderAll();
+          showStatusBanner('Default seed entries restored.');
+        }
+      );
+    }
+
+    // =========================================================
+    // NAVIGATION, CATEGORY FILTERING & SEARCH
+    // =========================================================
+    function switchView(view) {
+      state.activeView = view;
+
+      document.querySelectorAll('.view-tab').forEach(btn => {
+        const isSelected = btn.dataset.view === view;
+        btn.classList.toggle('bg-stoneSurface', isSelected);
+        btn.classList.toggle('text-ink', isSelected);
+        btn.classList.toggle('text-inkMuted', !isSelected);
+      });
+
+      const heroPosterTitle = document.getElementById('heroPosterTitle');
+      const heroSubheading = document.getElementById('heroSubheading');
+
+      if (view === 'blog') {
+        heroPosterTitle.textContent = 'Journal & Field Notes';
+        heroSubheading.textContent = 'Essays, architectural trade-offs, and honest notes on shipping software and IoT hardware.';
+      } else if (view === 'portfolio') {
+        heroPosterTitle.textContent = 'Portfolio & IoT Systems';
+        heroSubheading.textContent = 'Selected IoT telemetry systems, closed-loop control builds, and lightweight software prototypes.';
+      } else if (view === 'projects') {
+        heroPosterTitle.textContent = 'Personal Projects & Workbench Logs';
+        heroSubheading.textContent = 'Hardware experiments, sensor calibration bench tests, and personal tooling updates.';
+      } else {
+        heroPosterTitle.textContent = 'Hi, I\u2019m Sebastian Nzioka.';
+        heroSubheading.innerHTML = 'I\u2019m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software\u2014including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">SmartTemp</strong> (closed-loop PWM thermal control), <strong class="font-medium text-ink">SokoLite</strong>, and <strong class="font-medium text-ink">FundiGrid</strong>.';
+      }
+
+      renderFeed();
+      updateStatusLine();
+    }
+
+    function selectCategory(category) {
+      state.activeCategory = category;
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isActive = btn.dataset.category === category;
+        btn.classList.toggle('bg-ink', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('bg-stoneSurface', !isActive);
+        btn.classList.toggle('text-inkMuted', !isActive);
+      });
+
+      renderFeed();
+      updateStatusLine();
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      renderFeed();
+      updateStatusLine();
+    }
+
+    function resetAllFilters() {
+      state.activeView = 'all';
+      state.activeCategory = 'All';
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      switchView('all');
+      selectCategory('All');
+    }
+
+    function getFilteredEntries() {
+      return state.entries
+        .slice()
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .filter(entry => {
+          const matchesView = state.activeView === 'all' || entry.section === state.activeView;
+          const matchesCategory = state.activeCategory === 'All' || entry.category === state.activeCategory;
+          const haystack = [
+            entry.title,
+            entry.summary,
+            entry.body,
+            entry.status,
+            entry.category,
+            ...(entry.tags || []),
+            ...(entry.milestones || [])
+          ].join(' ').toLowerCase();
+          const matchesSearch = !state.searchQuery || haystack.includes(state.searchQuery);
+          return matchesView && matchesCategory && matchesSearch;
+        });
+    }
+
+    // =========================================================
+    // RENDERING
+    // =========================================================
+    function renderAll() {
+      updateCounts();
+      renderFlagshipStrip();
+      renderFeed();
+      updateStatusLine();
+    }
+
+    function updateCounts() {
+      document.getElementById('count-all').textContent = state.entries.length;
+      document.getElementById('count-blog').textContent = state.entries.filter(e => e.section === 'blog').length;
+      document.getElementById('count-portfolio').textContent = state.entries.filter(e => e.section === 'portfolio').length;
+      document.getElementById('count-projects').textContent = state.entries.filter(e => e.section === 'projects').length;
+
+      const latestDate = state.entries.map(e => e.date).filter(Boolean).sort().pop() || '2026-12-03';
+      document.getElementById('lastUpdatedMeta').textContent = latestDate;
+    }
+
+    function renderFlagshipStrip() {
+      const strip = document.getElementById('flagshipStrip');
+      const flagshipNames = ['silo watch', 'smarttemp', 'sokolite'];
+      const flagshipEntries = flagshipNames
+        .map(name => state.entries.find(e => e.title.toLowerCase().startsWith(name)))
+        .filter(Boolean);
+
+      if (flagshipEntries.length === 0) {
+        strip.innerHTML = '';
+        return;
+      }
+
+      strip.innerHTML = flagshipEntries.map(item => {
+        const shortName = item.title.split('—')[0].trim();
+        return `
+          <button
+            type="button"
+            onclick="openReader('${escapeAttr(item.id)}')"
+            class="text-left rounded-xl bg-paperLight hover:bg-stoneSurface hairline-all overflow-hidden transition-all flex flex-col justify-between cursor-pointer group"
+          >
+            ${renderEntryMediaHtml(item, 'h-32')}
+            <div class="p-4 flex items-start justify-between gap-3 w-full">
+              <div>
+                <div class="tabular-mono text-[11px] uppercase tracking-wider text-cobalt mb-1">${escapeHtml(item.status || 'Portfolio')}</div>
+                <div class="font-serif text-xl font-semibold text-ink group-hover:text-cobalt transition-colors leading-tight">${escapeHtml(shortName)}</div>
+                <p class="text-xs text-inkMuted mt-1">${escapeHtml(item.summary)}</p>
+              </div>
+              <span class="tabular-mono text-xs text-inkMuted group-hover:text-cobalt shrink-0 pt-1">&rarr;</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFeed() {
+      const grid = document.getElementById('entriesGrid');
+      const empty = document.getElementById('emptyState');
+      const clearBtn = document.getElementById('clearFiltersBtn');
+
+      const hasActiveFilter = state.activeView !== 'all' || state.activeCategory !== 'All' || Boolean(state.searchQuery);
+      clearBtn.classList.toggle('hidden', !hasActiveFilter);
+
+      const items = getFilteredEntries();
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      grid.innerHTML = items.map(entry => {
+        const tagsHtml = (entry.tags || []).slice(0, 3).map(tag => `
+          <span class="px-2 py-0.5 rounded bg-stoneSurface tabular-mono text-[11px] text-inkMuted">#${escapeHtml(tag)}</span>
+        `).join('');
+        const readMins = estimateReadingMinutes(entry);
+        const updateCount = (entry.changelog || []).length;
+
+        return `
+          <article class="editorial-card rounded-lg overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Respective IoT / System Cover Illustration -->
+              <div onclick="openReader('${escapeAttr(entry.id)}')" class="cursor-pointer">
+                ${renderEntryMediaHtml(entry, 'h-40')}
+              </div>
+
+              <div class="p-5 pb-4">
+                <!-- Top Metadata Row -->
+                <div class="flex items-center justify-between gap-2 mb-2.5 tabular-mono text-xs text-inkMuted">
+                  <span>${escapeHtml(entry.category)}</span>
+                  <span>${escapeHtml(entry.date || '')} &bull; ${readMins} min</span>
+                </div>
+
+                <!-- Title & Summary -->
+                <h3
+                  onclick="openReader('${escapeAttr(entry.id)}')"
+                  class="text-lg font-semibold text-ink hover:text-cobalt transition-colors leading-snug mb-2 cursor-pointer"
+                >
+                  ${escapeHtml(entry.title)}
+                </h3>
+                <p class="text-sm text-inkMuted leading-relaxed">
+                  ${escapeHtml(entry.summary)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Footer Tags & Actions -->
+            <div class="px-5 pb-5 pt-3 hairline-t">
+              <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                <span class="px-2 py-0.5 rounded bg-paperLight hairline-all tabular-mono text-[11px] text-ink">
+                  ${escapeHtml(entry.status || sectionLabel(entry.section))}
+                </span>
+                ${updateCount > 0 ? `<span class="px-2 py-0.5 rounded bg-paperLight hairline-all tabular-mono text-[11px] text-cobalt">${updateCount} ${updateCount === 1 ? 'update' : 'updates'}</span>` : ''}
+                ${tagsHtml}
+              </div>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <button
+                  type="button"
+                  onclick="openReader('${escapeAttr(entry.id)}')"
+                  class="text-cobalt hover:underline font-medium cursor-pointer"
+                >
+                  Read entry &rarr;
+                </button>
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onclick="openComposer('${escapeAttr(entry.id)}')"
+                    class="text-inkMuted hover:text-ink cursor-pointer"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onclick="confirmDeleteEntry('${escapeAttr(entry.id)}')"
+                    class="text-inkMuted hover:text-ink cursor-pointer"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateStatusLine() {
+      const count = getFilteredEntries().length;
+      const viewText = state.activeView === 'all' ? 'All Sections' : sectionLabel(state.activeView);
+      const catText = state.activeCategory === 'All' ? 'All Categories' : state.activeCategory;
+      const searchText = state.searchQuery ? ` matching “${state.searchQuery}”` : '';
+      document.getElementById('archiveStatusLine').textContent =
+        `${count} ${count === 1 ? 'entry' : 'entries'} \u2022 ${viewText} \u2022 ${catText}${searchText}`;
+    }
+
+    function sectionLabel(section) {
+      switch (section) {
+        case 'blog': return 'Blog & Field Notes';
+        case 'portfolio': return 'Portfolio & IoT';
+        case 'projects': return 'Personal Projects & Lab Logs';
+        default: return 'Archive';
+      }
+    }
+
+    // =========================================================
+    // LIGHTWEIGHT MARKDOWN RENDERER & READING TIME
+    // =========================================================
+    function estimateReadingMinutes(entry) {
+      const text = [entry.title, entry.summary, entry.body, ...(entry.milestones || [])].join(' ');
+      const words = text.trim().split(/\s+/).filter(Boolean).length;
+      return Math.max(1, Math.round(words / 190));
+    }
+
+    function renderFormattedBody(rawText) {
+      const text = String(rawText || '');
+      const segments = text.split(/```([\s\S]*?)```/g);
+      let html = '';
+
+      segments.forEach((seg, index) => {
+        if (index % 2 === 1) {
+          const cleanCode = seg.replace(/^\n+|\n+$/g, '');
+          html += `<pre><code>${escapeHtml(cleanCode)}</code></pre>`;
+          return;
+        }
+
+        const lines = seg.split('\n');
+        let inList = false;
+
+        lines.forEach(line => {
+          const trimmed = line.trim();
+          if (!trimmed) {
+            if (inList) {
+              html += '</ul>';
+              inList = false;
+            }
+            return;
+          }
+
+          if (trimmed.startsWith('## ')) {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += `<h4>${formatInlineMarkdown(trimmed.slice(3))}</h4>`;
+          } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+            if (!inList) {
+              html += '<ul>';
+              inList = true;
+            }
+            html += `<li>${formatInlineMarkdown(trimmed.slice(2))}</li>`;
+          } else {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += `<p>${formatInlineMarkdown(trimmed)}</p>`;
+          }
+        });
+
+        if (inList) html += '</ul>';
+      });
+
+      return html;
+    }
+
+    function formatInlineMarkdown(str) {
+      let safe = escapeHtml(str);
+      safe = safe.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>');
+      return safe;
+    }
+
+    // =========================================================
+    // SHAREABLE DEEP LINKING (#entry=...)
+    // =========================================================
+    function applyHashRouting() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#entry=')) {
+        const id = decodeURIComponent(hash.slice('#entry='.length));
+        if (state.entries.some(e => e.id === id)) {
+          openReader(id, false);
+        }
+      }
+    }
+
+    function copyEntryShareLink() {
+      if (!state.currentReaderId) return;
+      const url = new URL(window.location.href);
+      url.hash = `entry=${encodeURIComponent(state.currentReaderId)}`;
+      const shareUrl = url.toString();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl)
+          .then(() => showStatusBanner(`Copied shareable link: ${shareUrl}`))
+          .catch(() => showStatusBanner(`Share link ready in address bar: ${shareUrl}`));
+      } else {
+        showStatusBanner(`Share link ready in address bar: ${shareUrl}`);
+      }
+    }
+
+    // =========================================================
+    // READING / INSPECTION DRAWER
+    // =========================================================
+    function openReader(id, updateHash = true) {
+      const ordered = getFilteredEntries().length > 0 ? getFilteredEntries() : state.entries;
+      const entryIndex = ordered.findIndex(e => e.id === id);
+      const entry = entryIndex !== -1 ? ordered[entryIndex] : state.entries.find(e => e.id === id);
+      if (!entry) return;
+
+      state.currentReaderId = entry.id;
+      if (updateHash) {
+        history.replaceState(null, '', `#entry=${encodeURIComponent(entry.id)}`);
+      }
+
+      document.getElementById('readerCategory').textContent = entry.category || 'Entry';
+      document.getElementById('readerDate').textContent = entry.date || '';
+      document.getElementById('readerReadTime').textContent = `${estimateReadingMinutes(entry)} MIN READ`;
+      document.getElementById('readerVisualContainer').innerHTML = renderEntryMediaHtml(entry, 'h-56 sm:h-64');
+      document.getElementById('readerStatus').textContent = entry.status || 'Published';
+      document.getElementById('readerSection').textContent = sectionLabel(entry.section);
+      document.getElementById('readerTitle').textContent = entry.title;
+      document.getElementById('readerSummary').textContent = entry.summary;
+      document.getElementById('readerBody').innerHTML = renderFormattedBody(entry.body || entry.summary);
+
+      // External links (Repo / Live Demo)
+      const linksEl = document.getElementById('readerExternalLinks');
+      const linkButtons = [];
+      if (entry.repoUrl) {
+        linkButtons.push(`<a href="${escapeAttr(entry.repoUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-paperLight hover:bg-ink hover:text-paper hairline-all tabular-mono text-[11px] uppercase text-ink transition-colors">GitHub / Spec &nearr;</a>`);
+      }
+      if (entry.demoUrl) {
+        linkButtons.push(`<a href="${escapeAttr(entry.demoUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-cobalt hover:bg-cobaltHover text-white tabular-mono text-[11px] uppercase transition-colors">Live Demo &nearr;</a>`);
+      }
+      linksEl.innerHTML = linkButtons.join('');
+
+      // Structured Hardware / System Specs Table
+      const specsBlock = document.getElementById('readerSpecsBlock');
+      const specsGrid = document.getElementById('readerSpecsGrid');
+      const specs = (entry.specs || []).filter(s => s && s.key && s.value);
+      if (specs.length > 0) {
+        specsBlock.classList.remove('hidden');
+        specsGrid.innerHTML = specs.map((s, idx) => `
+          <div class="p-3.5 sm:px-5 ${idx % 2 === 1 ? 'sm:hairline-l' : ''} ${idx >= 2 ? 'sm:hairline-t' : ''}">
+            <dt class="tabular-mono text-[10px] uppercase tracking-wider text-inkMuted mb-0.5">${escapeHtml(s.key)}</dt>
+            <dd class="tabular-mono text-xs font-medium text-ink">${escapeHtml(s.value)}</dd>
+          </div>
+        `).join('');
+      } else {
+        specsBlock.classList.add('hidden');
+      }
+
+      // Milestones
+      const milestonesBlock = document.getElementById('readerMilestonesBlock');
+      const milestonesList = document.getElementById('readerMilestones');
+      const milestones = (entry.milestones || []).filter(Boolean);
+
+      if (milestones.length > 0) {
+        milestonesBlock.classList.remove('hidden');
+        milestonesList.innerHTML = milestones.map(m => `
+          <li class="flex items-start gap-2.5">
+            <span class="tabular-mono text-cobalt font-bold">+</span>
+            <span>${escapeHtml(m)}</span>
+          </li>
+        `).join('');
+      } else {
+        milestonesBlock.classList.add('hidden');
+      }
+
+      // Chronological Changelog / Build Updates
+      renderReaderChangelog(entry);
+
+      // Tags
+      const tagsContainer = document.getElementById('readerTags');
+      const tags = (entry.tags || []).filter(Boolean);
+      tagsContainer.innerHTML = tags.length > 0
+        ? tags.map(t => `<span class="px-3 py-1 rounded-md bg-stoneSurface hairline-all tabular-mono text-xs text-ink">#${escapeHtml(t)}</span>`).join('')
+        : `<span class="tabular-mono text-xs text-inkMuted">No tags</span>`;
+
+      // Previous / Next Navigation
+      const prevBtn = document.getElementById('readerPrevBtn');
+      const nextBtn = document.getElementById('readerNextBtn');
+      const prevEntry = entryIndex > 0 ? ordered[entryIndex - 1] : null;
+      const nextEntry = entryIndex !== -1 && entryIndex < ordered.length - 1 ? ordered[entryIndex + 1] : null;
+
+      prevBtn.disabled = !prevEntry;
+      document.getElementById('readerPrevTitle').textContent = prevEntry ? prevEntry.title : 'Start of archive';
+      prevBtn.onclick = prevEntry ? () => openReader(prevEntry.id) : null;
+
+      nextBtn.disabled = !nextEntry;
+      document.getElementById('readerNextTitle').textContent = nextEntry ? nextEntry.title : 'End of archive';
+      nextBtn.onclick = nextEntry ? () => openReader(nextEntry.id) : null;
+
+      document.getElementById('readerEditBtn').onclick = () => {
+        closeReader();
+        openComposer(entry.id);
+      };
+
+      document.getElementById('readerDeleteBtn').onclick = () => {
+        confirmDeleteEntry(entry.id, () => closeReader());
+      };
+
+      document.getElementById('readerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderReaderChangelog(entry) {
+      const list = document.getElementById('readerChangelogList');
+      const countEl = document.getElementById('readerChangelogCount');
+      const logs = entry.changelog || [];
+
+      countEl.textContent = `${logs.length} ${logs.length === 1 ? 'update' : 'updates'}`;
+
+      if (logs.length === 0) {
+        list.innerHTML = `<p class="text-xs text-inkMuted">No incremental lab updates logged yet. Add a dated progress note below.</p>`;
+        return;
+      }
+
+      list.innerHTML = logs.map(item => `
+        <div class="pl-3.5 hairline-l border-cobalt flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+          <span class="tabular-mono text-[11px] text-cobalt shrink-0">${escapeHtml(item.date)}</span>
+          <span class="text-xs sm:text-sm text-ink">${escapeHtml(item.note)}</span>
+        </div>
+      `).join('');
+    }
+
+    function appendChangelogUpdate(event) {
+      event.preventDefault();
+      if (!state.currentReaderId) return;
+      const input = document.getElementById('quickUpdateInput');
+      const note = input.value.trim();
+      if (!note) return;
+
+      const idx = state.entries.findIndex(e => e.id === state.currentReaderId);
+      if (idx === -1) return;
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const existingLogs = Array.isArray(state.entries[idx].changelog) ? state.entries[idx].changelog : [];
+      state.entries[idx].changelog = [{ date: todayIso, note }, ...existingLogs];
+      state.entries[idx].date = todayIso;
+
+      input.value = '';
+      persistEntries();
+      renderReaderChangelog(state.entries[idx]);
+      renderAll();
+      showStatusBanner(`Logged new update on “${state.entries[idx].title}”.`);
+    }
+
+    function closeReader() {
+      state.currentReaderId = null;
+      if (window.location.hash.startsWith('#entry=')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      document.getElementById('readerModal').classList.add('hidden');
+      if (
+        document.getElementById('composerModal').classList.contains('hidden') &&
+        document.getElementById('deployModal').classList.contains('hidden') &&
+        document.getElementById('confirmModal').classList.contains('hidden')
+      ) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // =========================================================
+    // NEW ENTRY / UPDATE COMPOSER
+    // =========================================================
+    function openComposer(existingId = null) {
+      const form = document.getElementById('entryForm');
+      form.reset();
+      clearEntryCustomImage();
+
+      const heading = document.getElementById('composerHeading');
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      if (existingId) {
+        const entry = state.entries.find(e => e.id === existingId);
+        if (!entry) return;
+
+        heading.textContent = 'Edit Entry / Update';
+        document.getElementById('entryIdInput').value = entry.id;
+        document.getElementById('entryTitleInput').value = entry.title || '';
+        document.getElementById('entrySectionInput').value = entry.section || 'blog';
+        document.getElementById('entryCategoryInput').value = entry.category || 'Field Notes / Blog';
+        document.getElementById('entryVisualPresetInput').value = entry.visualPreset || 'auto';
+        document.getElementById('entryStatusInput').value = entry.status || '';
+        document.getElementById('entryDateInput').value = entry.date || todayIso;
+        document.getElementById('entrySummaryInput').value = entry.summary || '';
+        document.getElementById('entryBodyInput').value = entry.body || '';
+        document.getElementById('entrySpecsInput').value = (entry.specs || []).map(s => `${s.key}: ${s.value}`).join('\n');
+        document.getElementById('entryRepoUrlInput').value = entry.repoUrl || '';
+        document.getElementById('entryDemoUrlInput').value = entry.demoUrl || '';
+        document.getElementById('entryMilestonesInput').value = (entry.milestones || []).join('\n');
+        document.getElementById('entryTagsInput').value = (entry.tags || []).join(', ');
+
+        if (entry.customImage) {
+          document.getElementById('entryCustomImageInput').value = entry.customImage;
+          document.getElementById('entryImagePreviewStatus').classList.remove('hidden');
+        }
+      } else {
+        heading.textContent = 'New Entry / Update';
+        document.getElementById('entryIdInput').value = '';
+        document.getElementById('entryDateInput').value = todayIso;
+        document.getElementById('entryVisualPresetInput').value = 'auto';
+
+        if (state.activeView === 'portfolio') {
+          document.getElementById('entrySectionInput').value = 'portfolio';
+          document.getElementById('entryCategoryInput').value = 'Hardware & Systems';
+          document.getElementById('entryStatusInput').value = 'IoT Case Study';
+        } else if (state.activeView === 'projects') {
+          document.getElementById('entrySectionInput').value = 'projects';
+          document.getElementById('entryCategoryInput').value = 'Hardware & Systems';
+          document.getElementById('entryStatusInput').value = 'IoT Lab Log';
+        } else {
+          document.getElementById('entrySectionInput').value = 'blog';
+          document.getElementById('entryCategoryInput').value = 'Field Notes / Blog';
+          document.getElementById('entryStatusInput').value = 'Field Note';
+        }
+      }
+
+      document.getElementById('composerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('entryTitleInput').focus();
+    }
+
+    async function handleEntryImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 1200, 0.82);
+        document.getElementById('entryCustomImageInput').value = compressed;
+        document.getElementById('entryImagePreviewStatus').classList.remove('hidden');
+      } catch (err) {
+        showStatusBanner('Could not process uploaded image. Please try another JPG or PNG.');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function clearEntryCustomImage() {
+      document.getElementById('entryCustomImageInput').value = '';
+      document.getElementById('entryImagePreviewStatus').classList.add('hidden');
+    }
+
+    function closeComposer() {
+      document.getElementById('composerModal').classList.add('hidden');
+      if (
+        document.getElementById('readerModal').classList.contains('hidden') &&
+        document.getElementById('deployModal').classList.contains('hidden') &&
+        document.getElementById('confirmModal').classList.contains('hidden')
+      ) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function saveEntryFromForm(event) {
+      event.preventDefault();
+
+      const idVal = document.getElementById('entryIdInput').value.trim();
+      const title = document.getElementById('entryTitleInput').value.trim();
+      const section = document.getElementById('entrySectionInput').value;
+      const category = document.getElementById('entryCategoryInput').value;
+      const visualPreset = document.getElementById('entryVisualPresetInput').value;
+      const customImage = document.getElementById('entryCustomImageInput').value.trim();
+      const status = document.getElementById('entryStatusInput').value.trim() || 'Published';
+      const date = document.getElementById('entryDateInput').value || new Date().toISOString().slice(0, 10);
+      const summary = document.getElementById('entrySummaryInput').value.trim();
+      const body = document.getElementById('entryBodyInput').value.trim();
+      const repoUrl = document.getElementById('entryRepoUrlInput').value.trim();
+      const demoUrl = document.getElementById('entryDemoUrlInput').value.trim();
+
+      const specs = document.getElementById('entrySpecsInput').value
+        .split('\n')
+        .map(line => {
+          const colonIdx = line.indexOf(':');
+          if (colonIdx === -1) return null;
+          const key = line.slice(0, colonIdx).trim();
+          const value = line.slice(colonIdx + 1).trim();
+          return key && value ? { key, value } : null;
+        })
+        .filter(Boolean);
+
+      const milestones = document.getElementById('entryMilestonesInput').value
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      const tags = document.getElementById('entryTagsInput').value
+        .split(',')
+        .map(t => t.trim().toLowerCase().replace(/^#/, ''))
+        .filter(Boolean);
+
+      if (!title || !summary || !body) return;
+
+      if (idVal) {
+        const idx = state.entries.findIndex(e => e.id === idVal);
+        if (idx !== -1) {
+          state.entries[idx] = {
+            ...state.entries[idx],
+            title,
+            section,
+            category,
+            visualPreset,
+            customImage,
+            status,
+            date,
+            summary,
+            body,
+            specs,
+            repoUrl,
+            demoUrl,
+            milestones,
+            tags
+          };
+          showStatusBanner(`Updated “${title}”.`);
+        }
+      } else {
+        const newEntry = {
+          id: 'entry-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          title,
+          section,
+          category,
+          visualPreset,
+          customImage,
+          status,
+          date,
+          flagship: false,
+          summary,
+          body,
+          specs,
+          repoUrl,
+          demoUrl,
+          milestones,
+          changelog: [{ date, note: 'Initial entry published to archive.' }],
+          tags
+        };
+        state.entries.unshift(newEntry);
+        showStatusBanner(`Published “${title}” to ${sectionLabel(section)}.`);
+      }
+
+      persistEntries();
+      closeComposer();
+      renderAll();
+    }
+
+    // =========================================================
+    // DELETE & CONFIRM MODAL
+    // =========================================================
+    function confirmDeleteEntry(id, onAfterDelete = null) {
+      const entry = state.entries.find(e => e.id === id);
+      if (!entry) return;
+
+      openConfirmModal(
+        'Delete Entry?',
+        `Remove “${entry.title}” from your browser archive? You can always restore seed entries or import a JSON backup later.`,
+        () => {
+          state.entries = state.entries.filter(e => e.id !== id);
+          persistEntries();
+          renderAll();
+          if (typeof onAfterDelete === 'function') onAfterDelete();
+          showStatusBanner(`Deleted “${entry.title}”.`);
+        }
+      );
+    }
+
+    function openConfirmModal(title, message, callback) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      state.pendingConfirmCallback = callback;
+
+      const btn = document.getElementById('confirmProceedBtn');
+      btn.onclick = () => {
+        const fn = state.pendingConfirmCallback;
+        closeConfirmModal();
+        if (typeof fn === 'function') fn();
+      };
+
+      document.getElementById('confirmModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      state.pendingConfirmCallback = null;
+      if (
+        document.getElementById('readerModal').classList.contains('hidden') &&
+        document.getElementById('composerModal').classList.contains('hidden') &&
+        document.getElementById('deployModal').classList.contains('hidden')
+      ) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // =========================================================
+    // JSON EXPORT & IMPORT
+    // =========================================================
+    function exportEntriesJson() {
+      try {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          owner: 'Sebastian Nzioka',
+          entries: state.entries
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `sebastian-nzioka-archive-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showStatusBanner(`Exported ${state.entries.length} entries as JSON.`);
+      } catch (err) {
+        showStatusBanner('Could not export JSON in this browser environment.');
+      }
+    }
+
+    function importEntriesJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedList = Array.isArray(parsed)
+            ? parsed
+            : (Array.isArray(parsed.entries) ? parsed.entries : null);
+
+          if (!importedList) {
+            showStatusBanner('Invalid JSON format: expected an array of entries or an object with an "entries" array.');
+            return;
+          }
+
+          const sanitized = importedList
+            .filter(item => item && typeof item.title === 'string' && item.title.trim().length > 0)
+            .map((item, idx) => ({
+              id: item.id || `imported-${Date.now()}-${idx}`,
+              title: item.title.trim(),
+              section: ['blog', 'portfolio', 'projects'].includes(item.section) ? item.section : 'blog',
+              category: item.category || 'Field Notes / Blog',
+              visualPreset: item.visualPreset || 'auto',
+              customImage: item.customImage || '',
+              status: item.status || 'Imported',
+              date: item.date || new Date().toISOString().slice(0, 10),
+              flagship: Boolean(item.flagship),
+              summary: item.summary || '',
+              body: item.body || item.summary || '',
+              specs: Array.isArray(item.specs) ? item.specs : [],
+              repoUrl: item.repoUrl || '',
+              demoUrl: item.demoUrl || '',
+              milestones: Array.isArray(item.milestones) ? item.milestones : [],
+              changelog: Array.isArray(item.changelog) ? item.changelog : [],
+              tags: Array.isArray(item.tags) ? item.tags : []
+            }));
+
+          if (sanitized.length === 0) {
+            showStatusBanner('No valid entries with titles found in the imported JSON file.');
+            return;
+          }
+
+          state.entries = sanitized;
+          persistEntries();
+          renderAll();
+          showStatusBanner(`Imported ${sanitized.length} entries from ${file.name}.`);
+        } catch (err) {
+          showStatusBanner('Failed to parse JSON file. Please check that the file contains valid JSON.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================
+    // STATUS BANNER & ESCAPE HELPERS
+    // =========================================================
+    function showStatusBanner(message) {
+      const banner = document.getElementById('statusBanner');
+      document.getElementById('statusBannerText').textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideStatusBanner() {
+      document.getElementById('statusBanner').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = String(str ?? '');
+      return div.innerHTML;
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
