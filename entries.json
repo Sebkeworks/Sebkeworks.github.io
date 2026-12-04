@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-04T09:42:27.249Z",
+  "author": "Sebastian Nzioka",
+  "entries": [
+    {
+      "id": "seed-silo-watch",
+      "title": "Silo Watch — IoT Grain Storage Telemetry & Spoilage Alerts",
+      "section": "portfolio",
+      "category": "Hardware & Systems",
+      "visualPreset": "silo-watch",
+      "customImage": "",
+      "status": "Active IoT System",
+      "date": "2026-11-28",
+      "flagship": true,
+      "summary": "End-to-end IoT monitoring platform turning continuous silo temperature and relative humidity probe telemetry into calm, high-contrast operator alerts.",
+      "body": "## Problem & Field Context\nBulk grain preservation depends on catching localized moisture migration and thermal drift early—before mold or insect activity escalates.\n\n## System Architecture\n**Silo Watch** pairs multi-depth digital probe nodes over `LoRaWAN` with a low-noise operator console where healthy bins stay visually quiet and threshold breaches surface with immediate remediation steps.\n\n- Multi-point probe cable assembly calibrated against reference hygrometers\n- Compact `14-byte` binary uplink frames for multi-year battery autonomy\n- Equilibrium moisture content (EMC) alert thresholds tailored per grain type",
+      "specs": [
+        {
+          "key": "MCU & Radio",
+          "value": "ESP32-S3 + SX1262 LoRaWAN"
+        },
+        {
+          "key": "Sensors",
+          "value": "Multi-point DS18B20 + SHT45"
+        },
+        {
+          "key": "Power Architecture",
+          "value": "3.6V Li-SOCl2 + Solar Trickle"
+        },
+        {
+          "key": "Payload Interval",
+          "value": "15 min (14-byte binary frame)"
+        }
+      ],
+      "repoUrl": "https://github.com/sebastian-nzioka",
+      "demoUrl": "",
+      "milestones": [
+        "Multi-depth temperature and equilibrium moisture tracking across storage bins",
+        "Low-power LoRaWAN uplink packets with solar battery health telemetry",
+        "Field-readable operator layout tested on bright mobile screens"
+      ],
+      "changelog": [
+        {
+          "date": "2026-11-28",
+          "note": "Added equilibrium moisture spoilage threshold alerts to operator view."
+        },
+        {
+          "date": "2026-10-14",
+          "note": "Completed multi-point probe calibration and laser-assisted bin profiling."
+        }
+      ],
+      "tags": [
+        "iot",
+        "silo-watch",
+        "lorawan",
+        "telemetry",
+        "agri-tech"
+      ]
+    },
+    {
+      "id": "seed-smarttemp-fan",
+      "title": "SmartTemp — Closed-Loop IoT Temperature-Controlled Fan System",
+      "section": "portfolio",
+      "category": "Hardware & Systems",
+      "visualPreset": "temp-control",
+      "customImage": "",
+      "status": "B.Tech Final Year Project",
+      "date": "2026-10-22",
+      "flagship": true,
+      "summary": "Closed-loop thermal regulation system using an ESP32-WROOM, DHT22 sensor, L298N H-Bridge driver, and 12V DC fan with real-time PWM speed control and cloud logging.",
+      "body": "## Control Loop Architecture\nBuilt as my B.Tech Control Systems capstone project at the Technical University of Kenya, **SmartTemp** continuously samples ambient temperature via a `DHT22` sensor and modulates a `12V DC` fan using hardware `PWM` through an `L298N` H-Bridge driver.\n\n## Embedded Firmware & Cloud Telemetry\n- **Closed-Loop Actuation:** Dynamically scales PWM duty cycle as measured temperature rises above user-defined thermal setpoints\n- **Power Integrity:** Regulated `AMS1117-3.3` stage isolates the `ESP32-WROOM` logic rail from motor switching transients\n- **Dual Cloud Logging:** Streams real-time temperature, humidity, and fan duty cycle to **ThingSpeak** and **Blynk** for remote monitoring and setpoint tuning",
+      "specs": [
+        {
+          "key": "Controller",
+          "value": "ESP32-WROOM (Dual-Core Wi-Fi)"
+        },
+        {
+          "key": "Sensor & Driver",
+          "value": "DHT22 + L298N H-Bridge (PWM)"
+        },
+        {
+          "key": "Power Regulation",
+          "value": "12V DC Bus + AMS1117-3.3V"
+        },
+        {
+          "key": "Cloud Telemetry",
+          "value": "ThingSpeak + Blynk Mobile App"
+        }
+      ],
+      "repoUrl": "https://github.com/sebastian-nzioka",
+      "demoUrl": "",
+      "milestones": [
+        "Closed-loop PWM duty-cycle speed regulation tuned against thermal step responses",
+        "Real-time telemetry logging and remote threshold control via ThingSpeak and Blynk",
+        "Authored full hardware design, stability testing, and implementation report"
+      ],
+      "changelog": [
+        {
+          "date": "2026-10-22",
+          "note": "Completed full bench validation, ThingSpeak logging, and technical report."
+        }
+      ],
+      "tags": [
+        "iot",
+        "smarttemp",
+        "esp32",
+        "control-systems",
+        "pwm",
+        "thingspeak"
+      ]
+    },
+    {
+      "id": "seed-sokolite",
+      "title": "SokoLite — Low-Bandwidth Commerce & Merchant Checkout",
+      "section": "portfolio",
+      "category": "Portfolio",
+      "visualPreset": "soko",
+      "customImage": "",
+      "status": "Shipped Case Study",
+      "date": "2026-11-18",
+      "flagship": true,
+      "summary": "Commerce storefront and order infrastructure built for East African retailers, pairing instant catalog search with M-Pesa STK Push and card settlement.",
+      "body": "## Engineering for Variable Mobile Networks\n**SokoLite** was designed around a practical constraint: shoppers browsing on variable mobile data connections abandon heavy storefronts before the product grid even settles.\n\n## Key Implementation Details\n- Kept initial storefront payloads under `18 KB` for sub-second interactive rendering\n- Built idempotent `M-Pesa STK Push` webhook verification so orders reconcile cleanly even on flaky cellular handoffs\n- Structured SKU variants and inventory locks to prevent overselling during flash drops",
+      "specs": [
+        {
+          "key": "Initial Payload",
+          "value": "< 18 KB Gzipped"
+        },
+        {
+          "key": "Payment Rails",
+          "value": "M-Pesa Daraja STK Push + Card"
+        },
+        {
+          "key": "Target Network",
+          "value": "3G / High-Latency Mobile"
+        },
+        {
+          "key": "Reconciliation",
+          "value": "Idempotent Webhook Ledger"
+        }
+      ],
+      "repoUrl": "https://github.com/sebastian-nzioka",
+      "demoUrl": "",
+      "milestones": [
+        "Two-step mobile checkout flow with real-time STK status feedback",
+        "Multi-attribute SKU variant matrix and instant collection filters",
+        "Merchant order reconciliation and dispatch status tracking"
+      ],
+      "changelog": [
+        {
+          "date": "2026-11-18",
+          "note": "Shipped real-time STK Push callback polling and receipt ledger."
+        }
+      ],
+      "tags": [
+        "sokolite",
+        "commerce",
+        "payments",
+        "m-pesa",
+        "case-study"
+      ]
+    },
+    {
+      "id": "seed-fundigrid",
+      "title": "FundiGrid — Vetted Skilled Trades Dispatch & Trust Layer",
+      "section": "portfolio",
+      "category": "Portfolio",
+      "visualPreset": "fundi",
+      "customImage": "",
+      "status": "Prototype & Pilot",
+      "date": "2026-09-14",
+      "flagship": false,
+      "summary": "Structured booking and verification workflow connecting property managers and homeowners with vetted electrical, plumbing, and repair technicians.",
+      "body": "## Solving Trust & Scope Ambiguity\nFinding reliable tradespeople often involves guesswork around credentials, arrival windows, and fair pricing.\n\n## Three-Node Dispatch Workflow\n- **01 Diagnostic Intake:** Structured fault checklists capture breaker/pipe symptoms before dispatch\n- **02 Vetted Technician Match:** Surfaces verified trade certifications and live arrival windows\n- **03 Milestone Sign-Off:** Ties payment release to photo-verified completion checklists",
+      "specs": [
+        {
+          "key": "Core Workflow",
+          "value": "Intake -> Verification -> Sign-Off"
+        },
+        {
+          "key": "Trade Verticals",
+          "value": "Electrical, Plumbing & HVAC"
+        },
+        {
+          "key": "Client Personas",
+          "value": "Property Managers & Homeowners"
+        },
+        {
+          "key": "Status",
+          "value": "Interactive Pilot Prototype"
+        }
+      ],
+      "repoUrl": "https://github.com/sebastian-nzioka",
+      "demoUrl": "",
+      "milestones": [
+        "Guided trade category intake with upfront scope expectations",
+        "Technician verification profiles and availability windows",
+        "Milestone completion flow built for property managers and clients"
+      ],
+      "changelog": [
+        {
+          "date": "2026-09-14",
+          "note": "Completed 3-node dispatch prototype and electrical fault intake tree."
+        }
+      ],
+      "tags": [
+        "fundigrid",
+        "marketplace",
+        "trades",
+        "booking",
+        "prototype"
+      ]
+    },
+    {
+      "id": "seed-hardware-sensor-bench",
+      "title": "IoT Bench Log: ESP32-S3 Enclosure Airflow & Sensor Drift",
+      "section": "projects",
+      "category": "Hardware & Systems",
+      "visualPreset": "sensor-bench",
+      "customImage": "",
+      "status": "IoT Lab Log",
+      "date": "2026-12-01",
+      "flagship": false,
+      "summary": "Bench experiments comparing radiation shields, SHT45 sensor isolation from MCU heat, and deep-sleep logging intervals before field deployment.",
+      "body": "## Thermal Isolation Findings\nDirect sunlight or warm MCU regulators skew ambient readings quickly if sensors sit flush on the same thermal plane.\n\n```cpp\n// Deep sleep telemetry cycle (ESP32-S3 + SHT45)\nvoid enterDeepSleep(uint32_t seconds) {\n  esp_sleep_enable_timer_wakeup(seconds * 1000000ULL);\n  esp_deep_sleep_start();\n}\n```\n\nLogging raw vs. baffled runs side by side over 24 hours reduced self-heating drift by `-0.18°C` when paired with PCB thermal routing slots.",
+      "specs": [
+        {
+          "key": "Microcontroller",
+          "value": "ESP32-S3 (Deep Sleep 18 µA)"
+        },
+        {
+          "key": "Sensor Bus",
+          "value": "SHT45 over I2C (400 kHz)"
+        },
+        {
+          "key": "Thermal Drift Delta",
+          "value": "-0.18°C with PCB isolation slot"
+        },
+        {
+          "key": "Logging Interval",
+          "value": "60s bench / 900s field"
+        }
+      ],
+      "repoUrl": "",
+      "demoUrl": "",
+      "milestones": [
+        "Side-by-side 24-hour thermal drift comparison log (-0.18°C delta)",
+        "Updated PCB thermal isolation slot checklist for field enclosures"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-01",
+          "note": "Verified louvred radiation shield airflow across 24-hour bench run."
+        }
+      ],
+      "tags": [
+        "iot",
+        "esp32",
+        "sensors",
+        "bench-log",
+        "hardware"
+      ]
+    },
+    {
+      "id": "seed-blog-editorial-speed",
+      "title": "Why Calm Interfaces Outperform Noisy Dashboards",
+      "section": "blog",
+      "category": "Field Notes / Blog",
+      "visualPreset": "editorial",
+      "customImage": "",
+      "status": "Field Note",
+      "date": "2026-11-25",
+      "flagship": false,
+      "summary": "Field notes on using clear typographic hierarchy, subtle dividers, and restrained accent color so IoT operators and readers can scan without fatigue.",
+      "body": "## Designing for Operator Focus\nWhen software tries to highlight everything at once with saturated cards, badges, and floating widgets, nothing stands out.\n\n- Keep the reading ground clean and uncluttered for extended monitoring\n- Reserve accent color strictly for primary actions and active states\n- Use tabular monospace metrics so sensor readings and timestamps align vertically",
+      "specs": [],
+      "repoUrl": "",
+      "demoUrl": "",
+      "milestones": [
+        "Clean card hierarchy with low-glare reading ground",
+        "Tabular monospace metadata for scannable telemetry and dates"
+      ],
+      "changelog": [],
+      "tags": [
+        "design-notes",
+        "typography",
+        "ui-architecture"
+      ]
+    },
+    {
+      "id": "seed-lab-local-archive",
+      "title": "Personal Project Lab: Zero-Backend JSON Notebook & GitHub Sync",
+      "section": "projects",
+      "category": "Personal Projects",
+      "visualPreset": "editorial",
+      "customImage": "",
+      "status": "In Progress",
+      "date": "2026-10-19",
+      "flagship": false,
+      "summary": "A personal experiment keeping project logs, IoT schematics, and shipping notes fast in localStorage with clean entries.json snapshots for GitHub Pages.",
+      "body": "## Local-First Publishing Workflow\nI wanted a personal hub where adding a project update or hardware log takes thirty seconds—no database migrations, no login friction, and full portability via plain JSON.\n\n- Instant browser CRUD backed by `localStorage`\n- Automatic `./entries.json` fetch when hosted on GitHub Pages\n- Built-in client-side `<canvas>` compression for hardware photos",
+      "specs": [
+        {
+          "key": "Storage Layer",
+          "value": "localStorage + static entries.json"
+        },
+        {
+          "key": "Hosting Target",
+          "value": "GitHub Pages (Zero Backend)"
+        },
+        {
+          "key": "Media Pipeline",
+          "value": "HTML5 Canvas Auto-Compression"
+        }
+      ],
+      "repoUrl": "",
+      "demoUrl": "",
+      "milestones": [
+        "Instant browser CRUD backed by localStorage",
+        "One-click entries.json export and copy for GitHub Pages"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-04",
+          "note": "Added GitHub Pages deployment checklist and automatic ./entries.json sync."
+        }
+      ],
+      "tags": [
+        "personal-project",
+        "lab-log",
+        "local-first",
+        "json"
+      ]
+    }
+  ]
+}
