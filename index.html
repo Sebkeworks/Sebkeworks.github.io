@@ -668,8 +668,8 @@
             <div>
               <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
                 <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>COMMERCE</span>
-                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">STOREFRONT INFRASTRUCTURE</span>
+                  <span>COMMERCE &amp; OPS</span>
+                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">STOREFRONT + ADMIN</span>
                 </div>
                 <div class="my-auto grid grid-cols-3 gap-2.5 pt-3">
                   <div class="col-span-2 bg-paperLight hairline-all rounded-[2px] p-3 group-hover:border-cobalt/50 transition-colors">
@@ -683,25 +683,25 @@
                   </div>
                 </div>
                 <div class="font-mono text-[11px] text-inkMuted flex justify-between">
-                  <span>STK-SKU ENGINE</span>
+                  <span>NEXT.JS + SUPABASE RLS</span>
                   <span class="group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">Inspect system &rarr;</span>
                 </div>
               </div>
 
               <div class="p-6 sm:p-8">
-                <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Multi-Vendor &amp; Retail Web Architecture</div>
+                <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Commerce, Admin Ops &amp; Automated Alerts</div>
                 <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
                   SokoLite
                 </h3>
                 <p class="text-sm text-inkMuted leading-relaxed mb-6">
-                  Modern commerce and storefront infrastructure engineered for East African merchants—combining instant catalog filtering, M-Pesa &amp; card settlement, and low-bandwidth mobile speed.
+                  Storefront and merchant operations platform for East African sellers—combining Paystack webhook settlement, Supabase RLS order &amp; catalog control, live Africa’s Talking SMS alerts, and zero-cost 1-tap WhatsApp customer updates.
                 </p>
               </div>
             </div>
 
             <div class="px-6 sm:px-8 py-4 bg-stoneSurface/60 hairline-t flex items-center justify-between text-xs">
-              <span class="font-mono text-inkMuted">Next.js / Headless Checkout</span>
-              <span class="font-sans font-medium text-cobalt group-hover:underline underline-offset-4">Read brief &rarr;</span>
+              <span class="font-mono text-inkMuted">Next.js / Supabase / SMS &amp; WhatsApp</span>
+              <span class="font-sans font-medium text-cobalt group-hover:underline underline-offset-4">Read technical brief &rarr;</span>
             </div>
           </article>
 
@@ -749,7 +749,7 @@
 
             <div class="px-6 sm:px-8 py-4 bg-stoneSurface/60 hairline-t flex items-center justify-between text-xs">
               <span class="font-mono text-inkMuted">Mobile App / Trust &amp; Escrow</span>
-              <span class="font-sans font-medium text-cobalt group-hover:underline underline-offset-4">Read brief &rarr;</span>
+              <span class="font-sans font-medium text-cobalt group-hover:underline underline-offset-4">Read technical brief &rarr;</span>
             </div>
           </article>
         </div>
@@ -1189,7 +1189,7 @@
 
               <div>
                 <label class="block font-sans text-sm font-medium text-ink mb-3">
-                  Select engagement model
+                  1. Select engagement model
                 </label>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="tierSelectorGroup">
                   <button
@@ -1219,44 +1219,6 @@
                     class="tier-option text-left p-3.5 rounded-[3px] hairline-all bg-paper hover:border-ink transition-all cursor-pointer"
                   >
                     <div class="font-mono text-[11px] text-inkMuted">Storefront</div>
-                    <div class="font-semibold text-sm text-ink mt-0.5">Build My Online Store</div>
-                  </button>
-                </div>
-                <input type="hidden" id="selectedTierInput" name="engagement_tier" value="Build It For Me" />
-              </div>
-
-              <div>
-                <label class="block font-sans text-sm font-medium text-ink mb-3">
-                  Focus areas &amp; studio modules
-                </label>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="tierSelectorGroup">
-                  <button
-                    type="button"
-                    data-tier="Build It With Me"
-                    onclick="setFormTier('Build It With Me')"
-                    class="tier-option text-left p-3.5 rounded-[3px] hairline-all bg-paper hover:border-ink transition-all cursor-pointer"
-                  >
-                    <div class="font-mono text-[11px] text-inkMuted">Tier 01</div>
-                    <div class="font-semibold text-sm text-ink mt-0.5">Build It With Me</div>
-                  </button>
-
-                  <button
-                    type="button"
-                    data-tier="Build It For Me"
-                    onclick="setFormTier('Build It For Me')"
-                    class="tier-option text-left p-3.5 rounded-[3px] border-2 border-cobalt bg-cobalt/5 transition-all cursor-pointer"
-                  >
-                    <div class="font-mono text-[11px] text-cobalt">Tier 02 &bull; Recommended</div>
-                    <div class="font-semibold text-sm text-ink mt-0.5">Build It For Me</div>
-                  </button>
-
-                  <button
-                    type="button"
-                    data-tier="Build My Online Store"
-                    onclick="setFormTier('Build My Online Store')"
-                    class="tier-option text-left p-3.5 rounded-[3px] hairline-all bg-paper hover:border-ink transition-all cursor-pointer"
-                  >
-                    <div class="font-mono text-[11px] text-inkMuted">Tier 03</div>
                     <div class="font-semibold text-sm text-ink mt-0.5">Build My Online Store</div>
                   </button>
                 </div>
@@ -1552,7 +1514,7 @@
           </button>
         </div>
 
-        <div class="font-mono text-xs tracking-wide text-inkMuted mb-2" id="modalCategory">Commerce Infrastructure</div>
+        <div class="font-mono text-xs tracking-wide text-inkMuted mb-2" id="modalCategory">Commerce, Admin Ops &amp; Automated Alerts</div>
         <h2 id="modalTitle" class="font-serif text-4xl sm:text-6xl text-ink leading-none mb-4">SokoLite</h2>
         <p id="modalSummary" class="text-base sm:text-lg text-inkMuted leading-relaxed mb-8"></p>
 
@@ -1695,23 +1657,23 @@
         recommendedTier: 'Build It For Me'
       },
       soko: {
-        index: 'CASE STUDY // COMMERCE',
-        category: 'Commerce & Storefront Infrastructure',
+        index: 'CASE STUDY // COMMERCE & OPS',
+        category: 'Storefront, Admin Ops & Automated Alerts',
         title: 'SokoLite',
         blogId: 'seed-sokolite',
-        summary: 'A fast, mobile-first commerce platform engineered to give independent East African merchants enterprise-grade catalog management and frictionless checkout.',
+        summary: 'A fast, mobile-first commerce platform and passcode-protected merchant admin dashboard engineered for East African merchants with Paystack webhooks, Supabase RLS, live Africa’s Talking SMS, and 1-tap WhatsApp alerts.',
         metrics: [
-          { label: 'Checkout Flow', value: '2-Step' },
-          { label: 'Page Load', value: '< 0.9s' },
-          { label: 'Payments', value: 'M-Pesa + Card' }
+          { label: 'Backend & DB', value: 'Next.js + Supabase' },
+          { label: 'Live SMS App', value: 'Sokolite_ke' },
+          { label: 'WhatsApp Alerts', value: '1-Tap Free' }
         ],
-        problem: 'Growing retail brands often face bloated e-commerce templates that load slowly on mobile networks and lack native support for regional mobile-money settlement alongside international cards.',
-        architecture: 'Designed an editorial, low-weight storefront architecture featuring instant faceted search, clear product variant rules, and a unified checkout layer supporting STK Push mobile payments and global cards.',
+        problem: 'Merchants need an affordable way to track incoming orders, confirm payments, and notify customers on status changes without heavy monthly software fees or silent messaging failures.',
+        architecture: 'Built an App Router storefront and /admin dashboard backed by Supabase PostgreSQL with Row-Level Security policies, Paystack HMAC-SHA512 webhook verification, live Africa’s Talking (Sokolite_ke) SMS delivery with surfaced API error diagnostics, and status-aware wa.me links on every order card.',
         deliverables: [
-          'Custom responsive storefront & product detail system',
-          'Multi-variant SKU inventory & collection filtering engine',
-          'Integrated M-Pesa, Paystack, and Stripe payment webhooks',
-          'Automated order receipts & merchant fulfillment dashboard'
+          'Passcode-protected /admin dashboard for live order & catalog management',
+          'Paystack webhook handler & Supabase RLS policies for orders and products',
+          'Live Africa’s Talking (Sokolite_ke) SMS alerts with Kenyan phone normalization & error reporting',
+          'Zero-cost 1-tap WhatsApp customer button with pre-filled tracking links'
         ],
         recommendedTier: 'Build My Online Store'
       },
