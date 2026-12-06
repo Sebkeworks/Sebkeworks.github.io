@@ -301,7 +301,7 @@
               </div>
             </div>
             <div class="tabular-mono text-[11px] text-inkMuted mt-2 text-center">
-              Updated <span id="lastUpdatedMeta">2026-12-03</span>
+              Updated <span id="lastUpdatedMeta">2026-12-07</span>
             </div>
           </div>
         </div>
@@ -453,7 +453,7 @@
             </button>
             <label class="px-3 py-1.5 rounded-md hairline-all bg-paperLight text-xs font-medium text-ink cursor-pointer">
               Import JSON
-              <input type="file" accept="application/json,.json" class="hidden" onchange="importEntriesJson(event)" />
+              <input id="importJsonInputMobile" type="file" accept="application/json,.json" class="hidden" onchange="importEntriesJson(event)" />
             </label>
           </div>
         </div>
@@ -503,7 +503,7 @@
           <div class="flex flex-wrap items-center gap-2 tabular-mono text-xs uppercase tracking-widest">
             <span id="readerCategory" class="text-cobalt font-medium">CATEGORY</span>
             <span class="text-inkMuted">&bull;</span>
-            <span id="readerDate" class="text-inkMuted">2026-12-03</span>
+            <span id="readerDate" class="text-inkMuted">2026-12-07</span>
             <span class="text-inkMuted">&bull;</span>
             <span id="readerReadTime" class="text-inkMuted">2 MIN READ</span>
           </div>
@@ -1269,33 +1269,34 @@
       },
       {
         id: 'seed-sokolite',
-        title: 'SokoLite — Low-Bandwidth Commerce & Merchant Checkout',
+        title: 'SokoLite — Admin Ops, Live SMS Diagnostics & 1-Tap WhatsApp Alerts',
         section: 'portfolio',
         category: 'Portfolio',
         visualPreset: 'soko',
         customImage: '',
-        status: 'Shipped Case Study',
-        date: '2026-11-18',
+        status: 'Shipped Milestone',
+        date: '2026-12-07',
         flagship: true,
-        summary: 'Commerce storefront and order infrastructure built for East African retailers, pairing instant catalog search with M-Pesa STK Push and card settlement.',
-        body: '## Engineering for Variable Mobile Networks\n**SokoLite** was designed around a practical constraint: shoppers browsing on variable mobile data connections abandon heavy storefronts before the product grid even settles.\n\n## Key Implementation Details\n- Kept initial storefront payloads under `18 KB` for sub-second interactive rendering\n- Built idempotent `M-Pesa STK Push` webhook verification so orders reconcile cleanly even on flaky cellular handoffs\n- Structured SKU variants and inventory locks to prevent overselling during flash drops',
+        summary: 'Merchant admin dashboard and storefront built with Next.js, Supabase (RLS), Paystack webhooks, live Africa’s Talking (Sokolite_ke) SMS alerts with surfaced API errors, and zero-cost 1-tap WhatsApp updates.',
+        body: '## Merchant Operations & Notification Pipeline\nBeyond storefront checkout, **SokoLite** now includes a passcode-protected `/admin` dashboard backed by Supabase PostgreSQL and Row-Level Security (RLS) policies for managing orders and catalog items in real time.\n\n## Key Engineering & Delivery Notes\n- **Live SMS & Diagnostics:** Moved Africa’s Talking from sandbox to the live `Sokolite_ke` app with Kenyan phone normalization (`+254...`) and surfaced exact provider responses in the `/admin` banner (such as `UserInBlacklist` and shared-sender `AFRICASTKNG` delivery windows)\n- **Zero-Cost 1-Tap WhatsApp:** Added a status-aware `wa.me` button on every order card so merchants can send pre-filled payment, dispatch, or delivery updates anytime at zero API cost\n- **Clean Production Builds:** Self-contained server notification logic with strict TypeScript types deployed cleanly on Vercel',
         specs: [
-          { key: 'Initial Payload', value: '< 18 KB Gzipped' },
-          { key: 'Payment Rails', value: 'M-Pesa Daraja STK Push + Card' },
-          { key: 'Target Network', value: '3G / High-Latency Mobile' },
-          { key: 'Reconciliation', value: 'Idempotent Webhook Ledger' }
+          { key: 'Stack & Auth', value: 'Next.js + Supabase RLS + PIN' },
+          { key: 'Live SMS App', value: 'Africa’s Talking (Sokolite_ke)' },
+          { key: 'Instant Follow-Up', value: '1-Tap WhatsApp (wa.me)' },
+          { key: 'Payments', value: 'Paystack Webhook + M-Pesa/Card' }
         ],
-        repoUrl: 'https://github.com/sebastian-nzioka',
-        demoUrl: '',
+        repoUrl: 'https://github.com/Sebkeworks/SokoLite',
+        demoUrl: 'https://soko-lite-ten.vercel.app',
         milestones: [
-          'Two-step mobile checkout flow with real-time STK status feedback',
-          'Multi-attribute SKU variant matrix and instant collection filters',
-          'Merchant order reconciliation and dispatch status tracking'
+          'Configured Supabase RLS policies so /admin reads and updates orders and catalog items cleanly',
+          'Switched Africa’s Talking to live Sokolite_ke production and surfaced exact API errors in /admin',
+          'Added a zero-cost 1-tap WhatsApp customer button with pre-filled status and tracking links'
         ],
         changelog: [
+          { date: '2026-12-07', note: 'Added zero-cost 1-tap WhatsApp button on order cards and surfaced live Africa’s Talking error reasons in /admin.' },
           { date: '2026-11-18', note: 'Shipped real-time STK Push callback polling and receipt ledger.' }
         ],
-        tags: ['sokolite', 'commerce', 'payments', 'm-pesa', 'case-study']
+        tags: ['sokolite', 'nextjs', 'supabase', 'africas-talking', 'whatsapp']
       },
       {
         id: 'seed-fundigrid',
@@ -1355,6 +1356,34 @@
           { date: '2026-12-01', note: 'Verified louvred radiation shield airflow across 24-hour bench run.' }
         ],
         tags: ['iot', 'esp32', 'sensors', 'bench-log', 'hardware']
+      },
+      {
+        id: 'lab-sokolite-alerts-debugging',
+        title: 'Workbench Log: SokoLite Live SMS Diagnostics & 1-Tap WhatsApp',
+        section: 'projects',
+        category: 'Personal Projects',
+        visualPreset: 'editorial',
+        customImage: '',
+        status: 'Workbench Log',
+        date: '2026-12-07',
+        flagship: false,
+        summary: 'Field notes from moving SokoLite notifications to live Africa’s Talking (Sokolite_ke), surfacing exact API reasons in /admin, and pairing SMS with free 1-tap WhatsApp follow-ups.',
+        body: '## What Came Up in Production Testing\nMoving from sandbox to live SMS in Kenya surfaced practical telco and configuration details that are easy to miss if errors are swallowed silently.\n\n- **Surfaced Exact Provider Reasons:** Returning structured error reasons from `/api/orders/notify` directly to the `/admin` banner made it clear when a recipient hit `UserInBlacklist` versus when a request succeeded at the API layer\n- **Shared Sender & Timing Rules:** Without a registered sender ID, live SMS routes via the shared sender and is subject to Safaricom promotional delivery windows and subscriber promotional settings (`*456*9*5#`)\n- **Zero-Cost 1-Tap WhatsApp:** Added a `wa.me` button on every order card in `app/admin/page.tsx` so merchants can send pre-filled payment, dispatch, or delivery updates anytime without per-message API cost',
+        specs: [
+          { key: 'Live SMS App', value: 'Sokolite_ke (Africa’s Talking)' },
+          { key: 'Delivery Window', value: 'Daytime Promotional Window (Shared ID)' },
+          { key: 'Instant Channel', value: '1-Tap wa.me Deep Link' }
+        ],
+        repoUrl: 'https://github.com/Sebkeworks/SokoLite',
+        demoUrl: 'https://soko-lite-ten.vercel.app',
+        milestones: [
+          'Surfaced exact Africa’s Talking response statuses in the /admin banner',
+          'Added status-aware 1-tap WhatsApp links on order cards in app/admin/page.tsx'
+        ],
+        changelog: [
+          { date: '2026-12-07', note: 'Added 1-tap WhatsApp button on /admin order cards and verified live Sokolite_ke outbox logging.' }
+        ],
+        tags: ['sokolite', 'workbench-log', 'africas-talking', 'whatsapp', 'nextjs']
       },
       {
         id: 'seed-blog-editorial-speed',
@@ -1756,7 +1785,7 @@
       document.getElementById('count-portfolio').textContent = state.entries.filter(e => e.section === 'portfolio').length;
       document.getElementById('count-projects').textContent = state.entries.filter(e => e.section === 'projects').length;
 
-      const latestDate = state.entries.map(e => e.date).filter(Boolean).sort().pop() || '2026-12-03';
+      const latestDate = state.entries.map(e => e.date).filter(Boolean).sort().pop() || '2026-12-07';
       document.getElementById('lastUpdatedMeta').textContent = latestDate;
     }
 
