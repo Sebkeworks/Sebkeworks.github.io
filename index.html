@@ -241,6 +241,23 @@
       .hero-photo img { transform: scale(1.05); }
     }
 
+    /* Project card product photos, blended onto the studio backdrop like the hero */
+    .project-card-media {
+      background-color: #FCFCFB;
+      background-image: radial-gradient(60% 74% at 68% 50%, rgba(17, 17, 16, 0.065) 0%, rgba(17, 17, 16, 0.02) 44%, rgba(255, 255, 255, 0) 74%);
+    }
+    .project-card-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      user-select: none;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-card:hover .project-card-media img { transform: scale(1.04); }
+
     /* Live status beacon pulse */
     @keyframes beaconPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
@@ -327,9 +344,8 @@
 
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Brand / Studio Monogram -->
-      <a href="#" class="flex items-start gap-1 group" aria-label="Sabastian Nzioka — home">
-        <span class="font-sans text-lg sm:text-xl font-extrabold tracking-[-0.04em] text-ink leading-none pt-0.5">Sabastian Nzioka</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-[#B89544] transition-transform group-hover:scale-125" aria-hidden="true"></span>
+      <a href="#" class="flex items-center group shrink-0" aria-label="Sabastian Nzioka — home">
+        <span class="font-sans text-base sm:text-xl font-extrabold tracking-[-0.04em] text-ink leading-none whitespace-nowrap">Sabastian Nzioka<span class="inline-block w-1.5 h-1.5 ml-1.5 rounded-full bg-[#B89544] align-middle transition-transform group-hover:scale-125" aria-hidden="true"></span></span>
       </a>
 
       <!-- Center Anchor Links -->
@@ -545,26 +561,14 @@
             class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
-              <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>CONTROL &amp; IOT</span>
-                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">CLOSED-LOOP CONTROL</span>
-                </div>
-                <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5 group-hover:border-cobalt/50 transition-colors">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="font-mono text-[10px] text-inkMuted">ESP32-WROOM // DHT22 &rarr; PWM FAN</span>
-                    <span class="font-mono text-[10px] text-cobalt font-medium">CLOSED-LOOP</span>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2 text-center font-mono text-[10px] pt-1">
-                    <div class="bg-stoneSurface rounded-[2px] py-1.5 text-ink">26.4&deg;C INPUT</div>
-                    <div class="bg-cobalt/10 text-cobalt rounded-[2px] py-1.5 font-medium">68% PWM DUTY</div>
-                    <div class="bg-stoneSurface rounded-[2px] py-1.5 text-ink">BLYNK SYNC</div>
-                  </div>
-                </div>
-                <div class="font-mono text-[11px] text-inkMuted flex justify-between">
-                  <span>FINAL YEAR CAPSTONE PROJECT // TUK</span>
-                  <span class="group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">Inspect system &rarr;</span>
-                </div>
+              <div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
+                <img
+                  src="./project-smarttemp.jpg"
+                  alt="SmartTemp control unit with a black and gold fan, ESP32 board and temperature probe"
+                  width="924"
+                  height="684"
+                  loading="lazy"
+                />
               </div>
 
               <div class="p-6 sm:p-8">
@@ -591,25 +595,14 @@
             class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
-              <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>INDUSTRIAL TELEMETRY</span>
-                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">GRAIN SENSING</span>
-                </div>
-                <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5 group-hover:border-cobalt/50 transition-colors">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="font-mono text-[10px] text-inkMuted">SILO-4 // LEVEL, MOISTURE &amp; TEMP</span>
-                    <span class="font-mono text-[10px] text-cobalt font-medium">NOMINAL</span>
-                  </div>
-                  <svg class="w-full h-10" viewBox="0 0 200 36" fill="none">
-                    <path d="M2 28 L35 24 L68 26 L102 14 L138 17 L170 8 L198 10" stroke="#A6822F" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M2 32 L198 32" stroke="rgba(17,17,16,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
-                  </svg>
-                </div>
-                <div class="font-mono text-[11px] text-inkMuted flex justify-between">
-                  <span>INSPIRED BY NCPB SILO INSTRUMENTATION</span>
-                  <span class="group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">Inspect system &rarr;</span>
-                </div>
+              <div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
+                <img
+                  src="./project-silowatch.jpg"
+                  alt="Silo Watch black and gold grain probe with antenna box and sensor cable"
+                  width="680"
+                  height="803"
+                  loading="lazy"
+                />
               </div>
 
               <div class="p-6 sm:p-8">
@@ -636,26 +629,14 @@
             class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
-              <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>COMMERCE &amp; OPS</span>
-                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">STOREFRONT + ADMIN</span>
-                </div>
-                <div class="my-auto grid grid-cols-3 gap-2.5 pt-3">
-                  <div class="col-span-2 bg-paperLight hairline-all rounded-[2px] p-3 group-hover:border-cobalt/50 transition-colors">
-                    <div class="w-12 h-1.5 bg-cobalt rounded mb-2"></div>
-                    <div class="w-full h-2 bg-ink/15 rounded mb-1.5"></div>
-                    <div class="w-2/3 h-2 bg-ink/10 rounded"></div>
-                  </div>
-                  <div class="bg-paperLight hairline-all rounded-[2px] p-3 flex flex-col justify-between">
-                    <div class="w-full h-6 bg-stoneSurface rounded-[2px]"></div>
-                    <div class="w-full h-2 bg-cobalt/80 rounded"></div>
-                  </div>
-                </div>
-                <div class="font-mono text-[11px] text-inkMuted flex justify-between">
-                  <span>NEXT.JS + SUPABASE RLS</span>
-                  <span class="group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">Inspect system &rarr;</span>
-                </div>
+              <div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
+                <img
+                  src="./project-sokolite.jpg"
+                  alt="SokoLite storefront on a phone beside a laptop and a gold card payment terminal"
+                  width="994"
+                  height="726"
+                  loading="lazy"
+                />
               </div>
 
               <div class="p-6 sm:p-8">
@@ -682,28 +663,14 @@
             class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
-              <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                  <span>MARKETPLACE APP</span>
-                  <span class="px-2 py-0.5 rounded-[2px] bg-paper hairline-all text-ink">MOBILE &amp; WEB</span>
-                </div>
-                <div class="my-auto space-y-2 pt-2">
-                  <div class="bg-paperLight hairline-all rounded-[2px] px-3 py-2 flex items-center justify-between group-hover:border-cobalt/50 transition-colors">
-                    <div class="flex items-center gap-2">
-                      <span class="w-2 h-2 rounded-full bg-cobalt"></span>
-                      <span class="font-mono text-[10px] text-ink">VERIFIED ELECTRICAL &amp; CONTROLS</span>
-                    </div>
-                    <span class="font-mono text-[10px] text-inkMuted">14 MIN ETA</span>
-                  </div>
-                  <div class="bg-paperLight hairline-all rounded-[2px] px-3 py-2 flex items-center justify-between opacity-75">
-                    <span class="font-mono text-[10px] text-ink">ESCROW MILESTONE</span>
-                    <span class="font-mono text-[10px] text-cobalt">LOCKED</span>
-                  </div>
-                </div>
-                <div class="font-mono text-[11px] text-inkMuted flex justify-between">
-                  <span>DISPATCH &amp; TRUST LAYER</span>
-                  <span class="group-hover:text-cobalt group-hover:translate-x-0.5 transition-all">Inspect system &rarr;</span>
-                </div>
+              <div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
+                <img
+                  src="./project-fundigrid.jpg"
+                  alt="FundiGrid dispatch map on a phone beside a screwdriver and a multimeter"
+                  width="903"
+                  height="760"
+                  loading="lazy"
+                />
               </div>
 
               <div class="p-6 sm:p-8">
@@ -2031,6 +1998,28 @@
             const filterCat = inferProjectFilterCategory(item);
             const tagPreview = (item.tags || []).slice(0, 3).map(t => `#${t}`).join(' / ') || 'Synced from Blog';
 
+            const cardMediaHtml = item.customImage
+              ? `<div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
+                  <img src="${escapeAttr(item.customImage)}" alt="${escapeAttr(shortTitle)} project photo" loading="lazy" />
+                </div>`
+              : `<div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
+                  <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
+                    <span>ACCOMPLISHED BUILD</span>
+                    <span class="px-2 py-0.5 rounded-[2px] bg-cobalt text-white uppercase">${escapeHtml(item.status || 'COMPLETED')}</span>
+                  </div>
+                  <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="font-mono text-[10px] text-inkMuted">${escapeHtml(item.category || 'PORTFOLIO')}</span>
+                      <span class="font-mono text-[10px] text-cobalt font-medium">${escapeHtml(item.date || '')}</span>
+                    </div>
+                    <div class="font-serif text-xl text-ink truncate">${escapeHtml(shortTitle)}</div>
+                  </div>
+                  <div class="font-mono text-[11px] text-inkMuted flex justify-between">
+                    <span>AUTO-SYNCED FROM BLOG</span>
+                    <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
+                  </div>
+                </div>`;
+
             const cardHtml = `
               <article
                 data-category="${filterCat}"
@@ -2038,23 +2027,7 @@
                 class="project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
               >
                 <div>
-                  <div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
-                    <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                      <span>ACCOMPLISHED BUILD</span>
-                      <span class="px-2 py-0.5 rounded-[2px] bg-cobalt text-white uppercase">${escapeHtml(item.status || 'COMPLETED')}</span>
-                    </div>
-                    <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5">
-                      <div class="flex items-center justify-between mb-1.5">
-                        <span class="font-mono text-[10px] text-inkMuted">${escapeHtml(item.category || 'PORTFOLIO')}</span>
-                        <span class="font-mono text-[10px] text-cobalt font-medium">${escapeHtml(item.date || '')}</span>
-                      </div>
-                      <div class="font-serif text-xl text-ink truncate">${escapeHtml(shortTitle)}</div>
-                    </div>
-                    <div class="font-mono text-[11px] text-inkMuted flex justify-between">
-                      <span>AUTO-SYNCED FROM BLOG</span>
-                      <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
-                    </div>
-                  </div>
+                  ${cardMediaHtml}
 
                   <div class="p-6 sm:p-8">
                     <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">${escapeHtml(item.category || 'Engineering & Software')}</div>

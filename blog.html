@@ -242,6 +242,21 @@
       pointer-events: none;
     }
 
+    /* Journal / archive card covers: fit the whole image inside the frame */
+    .entry-media {
+      background-color: #FCFCFB;
+      background-image: radial-gradient(64% 78% at 68% 50%, rgba(17, 17, 16, 0.06) 0%, rgba(17, 17, 16, 0.015) 46%, rgba(255, 255, 255, 0) 76%);
+    }
+    .entry-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      user-select: none;
+      pointer-events: none;
+    }
+
     @media (min-width: 1024px) {
       .hero-page {
         min-height: calc(100vh - 6.875rem);
@@ -285,10 +300,7 @@
           onclick="switchView('all')"
           class="flex flex-col text-left group cursor-pointer"
         >
-          <span class="flex items-start gap-1">
-            <span class="text-lg sm:text-xl font-extrabold tracking-[-0.04em] text-ink leading-none">Sabastian Nzioka</span>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#B89544] transition-transform group-hover:scale-125" aria-hidden="true"></span>
-          </span>
+          <span class="text-base sm:text-xl font-extrabold tracking-[-0.04em] text-ink leading-none whitespace-nowrap">Sabastian Nzioka<span class="inline-block w-1.5 h-1.5 ml-1.5 rounded-full bg-[#B89544] align-middle transition-transform group-hover:scale-125" aria-hidden="true"></span></span>
           <span class="hidden sm:block text-xs text-inkMuted mt-1">
             Electrical &amp; Control Systems Engineer
           </span>
@@ -1327,18 +1339,18 @@
     function renderEntryMediaHtml(entry, heightClass = 'h-44') {
       if (entry.customImage) {
         return `
-          <div class="${heightClass} w-full bg-stoneSurface hairline-b overflow-hidden">
+          <div class="${heightClass} w-full entry-media hairline-b overflow-hidden">
             <img
               src="${escapeAttr(entry.customImage)}"
               alt="${escapeAttr(entry.title)}"
-              class="w-full h-full object-cover"
             />
           </div>
         `;
       }
       const preset = resolveVisualPreset(entry);
+      const presetBg = preset === 'temp-control' ? '#F4F4F5' : '#F2EFE8';
       return `
-        <div class="${heightClass} w-full bg-stoneSurface hairline-b overflow-hidden">
+        <div class="${heightClass} w-full hairline-b overflow-hidden" style="background-color: ${presetBg};">
           ${getProjectIllustrationSvg(preset)}
         </div>
       `;
