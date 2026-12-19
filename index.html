@@ -4,7 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sabastian Nzioka — Control Systems Engineer | IoT, Web &amp; App Studio</title>
-  <meta name="description" content="Munyao Sabastian Nzioka — Electrical & Electronic Engineering graduate (Control Systems) building closed-loop IoT telemetry systems, mobile apps, and fast commercial websites in Nairobi." />
+  <meta name="description" content="Munyao Sebastian Nzioka — Electrical & Electronic Engineering graduate (Control Systems) building closed-loop IoT telemetry systems, mobile apps, and fast commercial websites in Nairobi." />
+  <meta name="theme-color" content="#F7F5F0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231A1A19'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23F7F5F0' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sebastian Nzioka — Control Systems Engineer | IoT, Web &amp; App Studio" />
+  <meta property="og:description" content="Closed-loop IoT telemetry systems, mobile apps, and fast commercial websites built in Nairobi." />
+  <meta name="twitter:card" content="summary" />
 
   <!-- Google Fonts: Newsreader, DM Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,9 +230,42 @@
 
     .drawer-backdrop { transition: opacity 0.25s ease; }
     .drawer-panel { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Visible keyboard focus */
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      background: #1A1A19;
+      color: #F7F5F0;
+      padding: 0.65rem 1rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; }
+
+    html { scroll-padding-top: 5.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-on-scroll { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body class="selection:bg-cobalt selection:text-white">
+  <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- =========================================================
        1. MINIMAL STICKY NAVIGATION + SCROLL PROGRESS BAR
@@ -243,7 +284,7 @@
         </span>
         <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
           <span class="font-sans text-sm sm:text-base font-semibold tracking-tight text-ink">
-            Sabastian Nzioka
+            Sebastian Nzioka
           </span>
           <span class="hidden md:inline font-mono text-xs text-inkMuted">
             — Control Systems &amp; Studio / NBO
@@ -280,6 +321,8 @@
           id="mobileMenuBtn"
           type="button"
           aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
           class="md:hidden p-2.5 rounded-[3px] hairline-all text-ink hover:bg-stoneSurface transition-colors"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
@@ -299,7 +342,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- =========================================================
          2. EDITORIAL HERO + LIVE ESP32 CLOSED-LOOP TELEMETRY SANDBOX
     ========================================================== -->
@@ -327,7 +370,7 @@
               I build <span class="italic text-cobalt">control systems</span> that hold steady—and web &amp; mobile products that move fast.
             </h1>
             <p class="text-base sm:text-lg text-inkMuted max-w-2xl leading-relaxed mb-8">
-              I’m <strong>Munyao Sabastian Nzioka</strong>, an Electrical &amp; Electronic Engineering graduate (Control Systems) from the Technical University of Kenya. From industrial instrumentation and ESP32 closed-loop telemetry to custom websites, mobile apps, and storefronts, I bridge physical hardware with crisp digital software.
+              I’m <strong>Munyao Sebastian Nzioka</strong>, an Electrical &amp; Electronic Engineering graduate (Control Systems) from the Technical University of Kenya. From industrial instrumentation and ESP32 closed-loop telemetry to custom websites, mobile apps, and storefronts, I bridge physical hardware with crisp digital software.
             </p>
 
             <!-- Primary & Secondary Hero CTAs -->
@@ -1183,7 +1226,7 @@
             <form id="projectBriefForm" action="https://api.web3forms.com/submit" method="POST" class="studio-card rounded-[4px] p-6 sm:p-9 space-y-7">
               <input type="hidden" name="access_key" value="1de1e503-640f-4914-a051-5d9f544caa37" />
               <input type="hidden" name="subject" id="emailSubjectInput" value="New Studio & Engineering Inquiry — Build It For Me" />
-              <input type="hidden" name="from_name" value="Sabastian Nzioka Portfolio" />
+              <input type="hidden" name="from_name" value="Sebastian Nzioka Portfolio" />
               <input type="hidden" name="selected_modules" id="selectedModulesInput" value="None" />
               <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
@@ -1349,7 +1392,7 @@
 
               <div id="briefConfirmation" class="hidden p-5 rounded-[3px] bg-cobalt/10 border border-cobalt text-ink space-y-2">
                 <div class="flex items-center justify-between">
-                  <span id="confirmationTitle" class="font-mono text-xs tracking-wide text-cobalt font-semibold">Brief Sent // Delivered to Sabastian</span>
+                  <span id="confirmationTitle" class="font-mono text-xs tracking-wide text-cobalt font-semibold">Brief Sent // Delivered to Sebastian</span>
                   <button type="button" onclick="resetBriefForm()" class="font-sans text-xs underline text-inkMuted hover:text-ink cursor-pointer">Send another</button>
                 </div>
                 <p id="confirmationText" class="text-sm leading-relaxed"></p>
@@ -1369,6 +1412,7 @@
                 <button
                   type="button"
                   onclick="toggleFaq(0)"
+                  aria-expanded="false"
                   class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                 >
                   <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
@@ -1385,6 +1429,7 @@
                 <button
                   type="button"
                   onclick="toggleFaq(1)"
+                  aria-expanded="false"
                   class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                 >
                   <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
@@ -1401,6 +1446,7 @@
                 <button
                   type="button"
                   onclick="toggleFaq(2)"
+                  aria-expanded="false"
                   class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                 >
                   <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
@@ -1417,6 +1463,7 @@
                 <button
                   type="button"
                   onclick="toggleFaq(3)"
+                  aria-expanded="false"
                   class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                 >
                   <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
@@ -1433,6 +1480,7 @@
                 <button
                   type="button"
                   onclick="toggleFaq(4)"
+                  aria-expanded="false"
                   class="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                 >
                   <span class="font-medium text-base text-ink group-hover:text-cobalt transition-colors">
@@ -1458,7 +1506,7 @@
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pb-10 hairline-b">
         <div>
-          <div class="font-mono text-xs tracking-wide text-cobalt mb-2">Munyao Sabastian Nzioka — Engineering &amp; Studio</div>
+          <div class="font-mono text-xs tracking-wide text-cobalt mb-2">Munyao Sebastian Nzioka — Engineering &amp; Studio</div>
           <p class="font-serif text-3xl sm:text-4xl text-ink max-w-md leading-tight">
             Control systems, connected IoT, and digital products engineered in Nairobi.
           </p>
@@ -1474,7 +1522,7 @@
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-inkMuted">
-        <div>&copy; <span id="currentYear"></span> Munyao Sabastian Nzioka. All rights reserved.</div>
+        <div>&copy; <span id="currentYear"></span> Munyao Sebastian Nzioka. All rights reserved.</div>
         <div class="flex flex-wrap items-center gap-4">
           <span>Nairobi, Kenya</span>
           <span>&bull;</span>
@@ -1498,7 +1546,7 @@
   <!-- =========================================================
        CASE STUDY EDITORIAL DRAWER / MODAL
   ========================================================== -->
-  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-labelledby="modalTitle">
     <div onclick="closeCaseStudy()" class="drawer-backdrop fixed inset-0 bg-ink/45 backdrop-blur-xs"></div>
 
     <div class="drawer-panel fixed inset-y-0 right-0 w-full max-w-2xl bg-paper shadow-2xl hairline-l overflow-y-auto flex flex-col justify-between">
@@ -1617,11 +1665,13 @@
     const mobileMenu = document.getElementById('mobileMenu');
 
     mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+      const isOpen = mobileMenu.classList.toggle('hidden') === false;
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
     function closeMobileMenu() {
       mobileMenu.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
     }
 
     function scrollToBrief() {
@@ -1899,8 +1949,8 @@
           confirmationBox.classList.add('bg-cobalt/10', 'border-cobalt');
           confirmationTitle.classList.remove('text-red-700');
           confirmationTitle.classList.add('text-cobalt');
-          confirmationTitle.textContent = 'Brief Sent // Delivered to Sabastian';
-          confirmationText.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>. Your <strong>${escapeHtml(tier)}</strong> brief${escapeHtml(addonsList)} targeting a <strong>${escapeHtml(timeline)}</strong> window has been sent directly to <strong>engnzioka@gmail.com</strong>. Sabastian will reply to <strong>${escapeHtml(email)}</strong> within 24 hours.`;
+          confirmationTitle.textContent = 'Brief Sent // Delivered to Sebastian';
+          confirmationText.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>. Your <strong>${escapeHtml(tier)}</strong> brief${escapeHtml(addonsList)} targeting a <strong>${escapeHtml(timeline)}</strong> window has been sent directly to <strong>engnzioka@gmail.com</strong>. Sebastian will reply to <strong>${escapeHtml(email)}</strong> within 24 hours.`;
         } else {
           throw new Error(result.message || 'Submission failed');
         }
@@ -1946,13 +1996,16 @@
       items.forEach((item, idx) => {
         const content = item.querySelector('.faq-content');
         const icon = item.querySelector('.faq-icon');
+        const btn = item.querySelector('button');
         if (idx === index) {
           const isOpen = !content.classList.contains('hidden');
           content.classList.toggle('hidden');
           icon.textContent = isOpen ? '+' : '−';
+          if (btn) btn.setAttribute('aria-expanded', String(!isOpen));
         } else {
           content.classList.add('hidden');
           icon.textContent = '+';
+          if (btn) btn.setAttribute('aria-expanded', 'false');
         }
       });
     }
@@ -2008,13 +2061,16 @@
         const data = await response.json();
         const entries = Array.isArray(data) ? data : (data.entries || []);
 
+        // Only portfolio case studies belong in the selected-builds grid.
+        // Workbench logs and journal posts stay on the blog page.
         const accomplished = entries.filter(
-          item => item && (item.section === 'portfolio' || item.section === 'projects')
+          item => item && item.section === 'portfolio'
         );
 
         let addedCount = 0;
 
         accomplished.forEach((item) => {
+          if (!item || !item.id || !item.title) return;
           const shortTitle = item.title.split('—')[0].trim();
 
           if (!BUILTIN_BLOG_IDS.has(item.id)) {
@@ -2104,6 +2160,12 @@
             : `Live sync: ${totalCards} builds active`;
           badge.classList.remove('text-inkMuted');
           badge.classList.add('text-cobalt');
+        }
+
+        // Keep the currently selected filter applied after new cards sync in
+        const activeFilterBtn = document.querySelector('.filter-btn.bg-ink');
+        if (activeFilterBtn && activeFilterBtn.dataset.filter) {
+          filterProjects(activeFilterBtn.dataset.filter);
         }
       } catch (err) {
         // Keep default 4 cards if entries.json is unavailable offline
