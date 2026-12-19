@@ -208,6 +208,57 @@
       border-radius: 6px;
     }
 
+    /* Full-screen intro and project pages */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 9999px;
+      background-color: var(--gold-bright);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.1;
+      padding: 0.42rem 0.75rem;
+      white-space: nowrap;
+    }
+
+    .hero-page { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .portrait-card:hover { transform: none; }
+
+    .project-page {
+      padding: 4rem 0;
+      background-color: #FCFCFB;
+      background-image: radial-gradient(56% 68% at 76% 50%, rgba(17, 17, 16, 0.065) 0%, rgba(17, 17, 16, 0.02) 44%, rgba(255, 255, 255, 0) 74%);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .project-photo { margin: 0; }
+    .project-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-page {
+        min-height: calc(100vh - 6.875rem);
+        display: flex;
+        align-items: center;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+      }
+      .project-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 3rem 0;
+      }
+      .project-photo img { transform: scale(1.1); }
+    }
+
     /* Subtle custom scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #FFFFFF; }
@@ -324,33 +375,43 @@
 
   <main>
     <!-- =========================================================
-         CLEAN PERSONAL HEADER & PORTRAIT
+         INTRO PAGE: BIO + PORTRAIT (one full desktop screen)
     ========================================================== -->
-    <section class="drafting-grid hairline-b py-12 sm:py-16">
-      <div class="max-w-5xl mx-auto px-5 sm:px-8">
-        <!-- Personal Bio & Portrait Row -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 mb-12">
-          <div class="max-w-2xl">
-            <div class="tabular-mono text-xs text-inkMuted mb-2.5">
-              Nairobi, Kenya &bull; B.Tech. Electrical &amp; Electronic Engineering (Control Systems)
+    <section class="drafting-grid hairline-b hero-page">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-7">
+            <div class="tabular-mono text-xs text-inkMuted mb-5">
+              NAIROBI, KENYA &bull; B.TECH. ELECTRICAL &amp; ELECTRONIC ENGINEERING (CONTROL SYSTEMS)
             </div>
 
-            <h1 id="heroPosterTitle" class="hero-title text-4xl sm:text-5xl text-ink mb-4">
+            <h1 id="heroPosterTitle" class="hero-title text-4xl sm:text-5xl lg:text-[3.55rem] text-ink mb-5">
               Hi, I&rsquo;m Sabastian Nzioka.
             </h1>
 
-            <p id="heroSubheading" class="text-base text-inkMuted leading-relaxed mb-4">
+            <p id="heroSubheading" class="text-base sm:text-lg text-inkMuted leading-relaxed mb-4">
               I&rsquo;m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software&mdash;including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">SmartTemp</strong> (closed-loop PWM thermal control), <strong class="font-medium text-ink">SokoLite</strong>, and <strong class="font-medium text-ink">FundiGrid</strong>.
             </p>
 
-            <p class="text-sm text-inkMuted leading-relaxed mb-5">
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-7">
               This site is my personal workbench: a place where I publish field notes, firmware logs, and progress updates on things I&rsquo;m building.
             </p>
 
-            <div class="flex flex-wrap items-center gap-4 text-xs">
-              <a href="mailto:engnzioka@gmail.com" class="font-medium text-cobalt hover:underline">engnzioka@gmail.com</a>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-4 mb-7">
+              <a href="#projects" class="btn-solid pl-6 pr-2.5 py-2.5 text-sm">
+                <span>Explore projects</span>
+                <span aria-hidden="true">&darr;</span>
+                <span id="projectCountBadge" class="pill-badge">4 builds</span>
+              </a>
+              <a href="#archive" class="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-ink hover:text-[#A6822F] transition-colors">
+                Read the journal <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm">
+              <a href="mailto:engnzioka@gmail.com" class="font-medium text-ink hover:text-cobalt transition-colors">engnzioka@gmail.com</a>
               <span class="text-inkMuted">&bull;</span>
-              <a href="https://github.com/sebastian-nzioka" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-cobalt hover:underline">GitHub &nearr;</a>
+              <a href="https://github.com/sebastian-nzioka" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-cobalt transition-colors">GitHub &nearr;</a>
               <span class="text-inkMuted">&bull;</span>
               <span id="archiveStatusLine" class="tabular-mono text-inkMuted">
                 Showing all published notes, case studies &amp; lab logs
@@ -358,60 +419,57 @@
             </div>
           </div>
 
-          <!-- Clean Minimal Portrait Card -->
-          <div class="shrink-0 w-44 sm:w-48">
-            <div class="editorial-card overflow-hidden">
-              <div class="aspect-square w-full bg-white overflow-hidden">
+          <!-- Portrait -->
+          <div class="lg:col-span-5 w-full max-w-xs sm:max-w-sm mx-auto lg:mx-0 lg:justify-self-end">
+            <figure class="portrait-card editorial-card overflow-hidden">
+              <div class="aspect-[4/5] w-full bg-paperLight overflow-hidden">
                 <img
                   id="authorPortraitImg"
                   alt="Sabastian Nzioka"
                   class="w-full h-full object-cover object-top"
                 />
               </div>
-              <div class="p-2 bg-paperLight hairline-t flex items-center justify-between gap-1.5">
-                <label class="flex-1 text-center py-1 rounded bg-white hairline-all hover:bg-stoneSurface text-[11px] font-medium text-ink cursor-pointer transition-colors">
+              <figcaption class="p-2.5 bg-paperLight hairline-t flex items-center justify-between gap-2">
+                <label class="flex-1 text-center py-1.5 rounded-full bg-white hairline-all hover:bg-stoneSurface text-[11px] font-medium text-ink cursor-pointer transition-colors">
                   Change Photo
                   <input type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)" />
                 </label>
                 <button
                   type="button"
                   onclick="resetPortrait()"
-                  class="px-2 py-1 rounded bg-white hairline-all hover:bg-stoneSurface text-[11px] text-inkMuted hover:text-ink cursor-pointer transition-colors"
+                  class="px-3 py-1.5 rounded-full bg-white hairline-all hover:bg-stoneSurface text-[11px] text-inkMuted hover:text-ink cursor-pointer transition-colors"
                 >
                   Reset
                 </button>
-              </div>
-            </div>
-            <div class="tabular-mono text-[11px] text-inkMuted mt-2 text-center">
+              </figcaption>
+            </figure>
+            <div class="tabular-mono text-[11px] text-inkMuted mt-2.5 text-center">
               Updated <span id="lastUpdatedMeta">2026-12-07</span>
             </div>
-          </div>
-        </div>
-
-        <!-- Flagship Portfolio Trio Quick-Bar (Silo Watch, SmartTemp, SokoLite) -->
-        <div class="pt-8 hairline-t">
-          <div class="flex items-center justify-between gap-4 mb-4">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-inkMuted">Featured Engineering &amp; Software</h2>
-            <button
-              type="button"
-              onclick="switchView('portfolio')"
-              class="text-xs font-medium text-cobalt hover:underline cursor-pointer"
-            >
-              View all portfolio &rarr;
-            </button>
-          </div>
-          <div id="flagshipStrip" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Populated dynamically -->
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         FILTERABLE FEED & SEARCH BAR
+         PROJECT PAGES: one full screen per project (text left, photo right)
     ========================================================== -->
-    <section class="py-10 sm:py-12">
+    <div id="projects" aria-label="Selected projects">
+      <div id="projectPages">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ARCHIVE: FILTERABLE FEED & SEARCH BAR
+    ========================================================== -->
+    <section id="archive" class="py-12 sm:py-16 scroll-mt-28">
       <div class="max-w-5xl mx-auto px-5 sm:px-8">
+
+        <div class="mb-8">
+          <div class="tabular-mono text-xs text-cobalt mb-2">Archive</div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">Journal, notes &amp; lab logs.</h2>
+        </div>
 
         <!-- Filter Pills + Search Input -->
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 hairline-b">
@@ -1294,7 +1352,7 @@
         section: 'portfolio',
         category: 'Hardware & Systems',
         visualPreset: 'silo-watch',
-        customImage: '',
+        customImage: './project-silowatch.jpg',
         status: 'Active IoT System',
         date: '2026-11-28',
         flagship: true,
@@ -1325,7 +1383,7 @@
         section: 'portfolio',
         category: 'Hardware & Systems',
         visualPreset: 'temp-control',
-        customImage: '',
+        customImage: './project-smarttemp.jpg',
         status: 'B.Tech Final Year Project',
         date: '2026-10-22',
         flagship: true,
@@ -1355,7 +1413,7 @@
         section: 'portfolio',
         category: 'Portfolio',
         visualPreset: 'soko',
-        customImage: '',
+        customImage: './project-sokolite.jpg',
         status: 'Shipped Milestone',
         date: '2026-12-07',
         flagship: true,
@@ -1386,7 +1444,7 @@
         section: 'portfolio',
         category: 'Portfolio',
         visualPreset: 'fundi',
-        customImage: '',
+        customImage: './project-fundigrid.jpg',
         status: 'Prototype & Pilot',
         date: '2026-09-14',
         flagship: false,
@@ -1779,25 +1837,11 @@
         btn.classList.toggle('text-inkMuted', !isSelected);
       });
 
-      const heroPosterTitle = document.getElementById('heroPosterTitle');
-      const heroSubheading = document.getElementById('heroSubheading');
-
-      if (view === 'blog') {
-        heroPosterTitle.textContent = 'Journal & Field Notes';
-        heroSubheading.textContent = 'Essays, architectural trade-offs, and honest notes on shipping software and IoT hardware.';
-      } else if (view === 'portfolio') {
-        heroPosterTitle.textContent = 'Portfolio & IoT Systems';
-        heroSubheading.textContent = 'Selected IoT telemetry systems, closed-loop control builds, and lightweight software prototypes.';
-      } else if (view === 'projects') {
-        heroPosterTitle.textContent = 'Personal Projects & Workbench Logs';
-        heroSubheading.textContent = 'Hardware experiments, sensor calibration bench tests, and personal tooling updates.';
-      } else {
-        heroPosterTitle.textContent = 'Hi, I\u2019m Sabastian Nzioka.';
-        heroSubheading.innerHTML = 'I\u2019m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software\u2014including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">SmartTemp</strong> (closed-loop PWM thermal control), <strong class="font-medium text-ink">SokoLite</strong>, and <strong class="font-medium text-ink">FundiGrid</strong>.';
-      }
-
       renderFeed();
       updateStatusLine();
+
+      const archiveEl = document.getElementById('archive');
+      if (archiveEl) archiveEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function selectCategory(category) {
@@ -1856,7 +1900,7 @@
     // =========================================================
     function renderAll() {
       updateCounts();
-      renderFlagshipStrip();
+      renderProjectPages();
       renderFeed();
       updateStatusLine();
     }
@@ -1871,36 +1915,103 @@
       document.getElementById('lastUpdatedMeta').textContent = latestDate;
     }
 
-    function renderFlagshipStrip() {
-      const strip = document.getElementById('flagshipStrip');
-      const flagshipNames = ['silo watch', 'smarttemp', 'sokolite'];
-      const flagshipEntries = flagshipNames
-        .map(name => state.entries.find(e => e.title.toLowerCase().startsWith(name)))
-        .filter(Boolean);
+    const PROJECT_IMAGE_BY_ID = {
+      'seed-silo-watch': { src: './project-silowatch.jpg', w: 680, h: 803 },
+      'seed-smarttemp-fan': { src: './project-smarttemp.jpg', w: 924, h: 684 },
+      'seed-sokolite': { src: './project-sokolite.jpg', w: 994, h: 726 },
+      'seed-fundigrid': { src: './project-fundigrid.jpg', w: 903, h: 760 }
+    };
+    const PROJECT_ORDER = ['seed-silo-watch', 'seed-smarttemp-fan', 'seed-sokolite', 'seed-fundigrid'];
 
-      if (flagshipEntries.length === 0) {
-        strip.innerHTML = '';
-        return;
-      }
+    function projectDisplayName(entry) {
+      return String(entry.title || 'Project').split('\u2014')[0].trim();
+    }
 
-      strip.innerHTML = flagshipEntries.map(item => {
-        const shortName = item.title.split('—')[0].trim();
+    function projectTagline(entry) {
+      const parts = String(entry.title || '').split('\u2014');
+      return parts.length > 1 ? parts.slice(1).join('\u2014').trim() : '';
+    }
+
+    function renderProjectPages() {
+      const host = document.getElementById('projectPages');
+      if (!host) return;
+
+      const projects = state.entries
+        .filter(e => e && e.section === 'portfolio')
+        .sort((a, b) => {
+          const ia = PROJECT_ORDER.indexOf(a.id);
+          const ib = PROJECT_ORDER.indexOf(b.id);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
+
+      const badge = document.getElementById('projectCountBadge');
+      if (badge) badge.textContent = `${projects.length} ${projects.length === 1 ? 'build' : 'builds'}`;
+
+      host.innerHTML = projects.map((entry, idx) => {
+        const imageMeta = PROJECT_IMAGE_BY_ID[entry.id] || null;
+        const image = imageMeta ? imageMeta.src : (entry.customImage || '');
+        const specs = (entry.specs || []).filter(s => s && s.key && s.value).slice(0, 3);
+        const num = String(idx + 1).padStart(2, '0');
+        const name = projectDisplayName(entry);
+        const tagline = projectTagline(entry);
+
+        const media = image
+          ? `<img src="${escapeAttr(image)}" alt="${escapeAttr(name)} project photo"${imageMeta ? ` width="${imageMeta.w}" height="${imageMeta.h}"` : ''} />`
+          : getProjectIllustrationSvg(resolveVisualPreset(entry));
+
+        const specRows = specs.map(spec => `
+          <div>
+            <dt class="tabular-mono text-[10px] uppercase tracking-[0.14em] text-inkMuted mb-1">${escapeHtml(spec.key)}</dt>
+            <dd class="text-sm font-semibold text-ink leading-snug">${escapeHtml(spec.value)}</dd>
+          </div>
+        `).join('');
+
+        const demoLink = entry.demoUrl
+          ? `<a href="${escapeAttr(entry.demoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-ink hover:text-[#A6822F] transition-colors">Open live demo <span aria-hidden="true">&nearr;</span></a>`
+          : `<a href="#archive" class="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-ink hover:text-[#A6822F] transition-colors">More notes <span aria-hidden="true">&rarr;</span></a>`;
+
         return `
-          <button
-            type="button"
-            onclick="openReader('${escapeAttr(item.id)}')"
-            class="editorial-card text-left overflow-hidden flex flex-col justify-between cursor-pointer group"
-          >
-            ${renderEntryMediaHtml(item, 'h-32')}
-            <div class="p-4 flex items-start justify-between gap-3 w-full">
-              <div>
-                <div class="tabular-mono text-[11px] uppercase tracking-wider text-cobalt mb-1">${escapeHtml(item.status || 'Portfolio')}</div>
-                <div class="font-serif text-xl font-semibold text-ink group-hover:text-cobalt transition-colors leading-tight">${escapeHtml(shortName)}</div>
-                <p class="text-xs text-inkMuted mt-1">${escapeHtml(item.summary)}</p>
+          <article class="project-page" id="project-${escapeAttr(entry.id)}" aria-labelledby="project-title-${escapeAttr(entry.id)}">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 w-full">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-6">
+                  <div class="text-xs sm:text-[13px] font-medium tracking-[0.14em] uppercase mb-5">
+                    <span class="text-inkMuted">Project ${num}</span>
+                    <span class="text-[#A6822F]">&nbsp;&middot;&nbsp; ${escapeHtml(entry.category || 'Engineering')}</span>
+                  </div>
+                  <h2 id="project-title-${escapeAttr(entry.id)}" class="hero-title text-4xl sm:text-5xl text-ink mb-3">
+                    ${escapeHtml(name)}
+                  </h2>
+                  ${tagline ? `<p class="text-lg sm:text-xl font-semibold text-ink leading-snug mb-4">${escapeHtml(tagline)}</p>` : ''}
+                  <p class="text-base text-inkMuted leading-[1.7] mb-7">
+                    ${escapeHtml(entry.summary || '')}
+                  </p>
+
+                  ${specs.length
+                    ? `<dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 py-5 mb-7 hairline-t hairline-b">${specRows}</dl>`
+                    : '<div class="mb-7"></div>'}
+
+                  <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+                    <button type="button" onclick="openReader('${escapeAttr(entry.id)}')" class="btn-solid px-6 py-3 text-sm cursor-pointer">
+                      <span>Read full case study</span>
+                      <span aria-hidden="true">&nearr;</span>
+                    </button>
+                    ${demoLink}
+                  </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                  <figure class="project-photo">
+                    ${media}
+                    <figcaption class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mt-4 px-1 text-[11px] tabular-mono text-inkMuted">
+                      <span>${escapeHtml(entry.status || 'Project')} &middot; ${escapeHtml(entry.date || '')}</span>
+                      <span class="text-[#A6822F]">${escapeHtml((entry.tags || []).slice(0, 3).map(t => '#' + t).join('  '))}</span>
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
-              <span class="tabular-mono text-xs text-inkMuted group-hover:text-cobalt shrink-0 pt-1">&rarr;</span>
             </div>
-          </button>
+          </article>
         `;
       }).join('');
     }
