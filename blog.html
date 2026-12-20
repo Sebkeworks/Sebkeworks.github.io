@@ -226,22 +226,6 @@
     .hero-page { padding-top: 2.5rem; padding-bottom: 2.5rem; }
     .portrait-card:hover { transform: none; }
 
-    .project-page {
-      padding: 4rem 0;
-      background-color: #FCFCFB;
-      background-image: radial-gradient(56% 68% at 76% 50%, rgba(17, 17, 16, 0.065) 0%, rgba(17, 17, 16, 0.02) 44%, rgba(255, 255, 255, 0) 74%);
-      border-bottom: 1px solid var(--hairline);
-    }
-    .project-photo { margin: 0; }
-    .project-photo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      mix-blend-mode: multiply;
-      user-select: none;
-      pointer-events: none;
-    }
-
     /* Journal / archive card covers: fit the whole image inside the frame */
     .entry-media {
       background-color: #FCFCFB;
@@ -257,6 +241,132 @@
       pointer-events: none;
     }
 
+    /* Project product heroes: tinted studio gradient with floating product, like a product ad */
+    .project-hero {
+      --ph-a: #FFFDF6;
+      --ph-b: #EFD9A8;
+      --ph-c: #B88A32;
+      --ph-ink: #35250A;
+      --ph-muted: #6A5220;
+      --ph-accent: #8B6520;
+      --ph-accent-hover: #705014;
+      --ph-glow: rgba(255, 255, 255, 0.78);
+      background-color: var(--ph-b);
+      background-image:
+        radial-gradient(58% 80% at 68% 46%, var(--ph-glow) 0%, rgba(255, 255, 255, 0.26) 42%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(135deg, var(--ph-a) 0%, var(--ph-b) 55%, var(--ph-c) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-page {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .project-page::before {
+      content: "";
+      position: absolute;
+      width: 62rem;
+      height: 62rem;
+      right: -22rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 44%, rgba(255, 255, 255, 0) 68%);
+      pointer-events: none;
+    }
+    .project-hero-copy { position: relative; z-index: 2; }
+    .project-kicker { color: var(--ph-accent); }
+    .project-name {
+      color: var(--ph-ink);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+    }
+    .project-tagline {
+      color: var(--ph-ink);
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      line-height: 1.24;
+    }
+    .project-summary { color: var(--ph-muted); }
+    .project-meta { color: var(--ph-muted); }
+    .project-specs { border-top: 1px solid rgba(17, 17, 16, 0.12); }
+    .project-specs dt { color: var(--ph-muted); }
+    .project-specs dd { color: var(--ph-ink); }
+
+    .project-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background-color: var(--ph-accent);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(17, 17, 16, 0.18), 0 14px 26px -12px rgba(17, 17, 16, 0.45);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .project-cta:hover {
+      background-color: var(--ph-accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(17, 17, 16, 0.16), 0 18px 32px -14px rgba(17, 17, 16, 0.5);
+    }
+    .project-cta:active { transform: translateY(0); }
+
+    .project-link { color: var(--ph-accent); }
+    .project-link:hover { color: var(--ph-ink); }
+
+    .project-stage {
+      position: relative;
+      margin: 0;
+      padding: 0.25rem;
+    }
+    .project-stage::before {
+      content: "";
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.22) 44%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+    .project-stage::after {
+      content: "";
+      position: absolute;
+      left: 4%;
+      right: 0;
+      top: 25%;
+      height: 48%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.11), 0 0 0 56px rgba(255, 255, 255, 0.055);
+      transform: rotate(-14deg);
+      pointer-events: none;
+    }
+    .entry-media.project-hero img {
+      mix-blend-mode: darken;
+    }
+
+    .project-stage img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: darken;
+      filter: saturate(1.05) contrast(1.02);
+      user-select: none;
+      pointer-events: none;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-stage:hover img { transform: translateY(-5px) scale(1.02); }
+    .project-stage svg { position: relative; z-index: 1; }
+
     @media (min-width: 1024px) {
       .hero-page {
         min-height: calc(100vh - 6.875rem);
@@ -271,7 +381,6 @@
         align-items: center;
         padding: 3rem 0;
       }
-      .project-photo img { transform: scale(1.1); }
     }
 
     /* Subtle custom scrollbar */
@@ -1338,8 +1447,10 @@
 
     function renderEntryMediaHtml(entry, heightClass = 'h-44') {
       if (entry.customImage) {
+        const themed = entry.section === 'portfolio';
+        const theme = projectThemeForEntry(entry);
         return `
-          <div class="${heightClass} w-full entry-media hairline-b overflow-hidden">
+          <div class="${heightClass} w-full entry-media${themed ? ' project-hero' : ''} hairline-b overflow-hidden"${themed ? ` style="${projectThemeStyle(theme)}"` : ''}>
             <img
               src="${escapeAttr(entry.customImage)}"
               alt="${escapeAttr(entry.title)}"
@@ -1935,13 +2046,55 @@
     };
     const PROJECT_ORDER = ['seed-silo-watch', 'seed-smarttemp-fan', 'seed-sokolite', 'seed-fundigrid'];
 
+    const DEFAULT_PROJECT_THEME = {
+      a: '#FFFDF6', b: '#EFD9A8', c: '#B88A32',
+      ink: '#35250A', muted: '#6A5220',
+      accent: '#8B6520', accentHover: '#705014',
+      glow: 'rgba(255,255,255,0.78)'
+    };
+    const PROJECT_THEMES_BY_ID = {
+      'seed-silo-watch': { a: '#F3F6E6', b: '#C6D497', c: '#55732E', ink: '#26370F', muted: '#435626', accent: '#3F5B1E', accentHover: '#314716', glow: 'rgba(255,255,255,0.80)' },
+      'seed-smarttemp-fan': { a: '#FFF6E8', b: '#F7C27A', c: '#C15A1B', ink: '#4A1A06', muted: '#6E3416', accent: '#9A3C0E', accentHover: '#7E2F08', glow: 'rgba(255,255,255,0.82)' },
+      'seed-sokolite': { a: '#F1F6FF', b: '#A6C7F5', c: '#2458A6', ink: '#0E2A5C', muted: '#294B7E', accent: '#1D4E9A', accentHover: '#163D7A', glow: 'rgba(255,255,255,0.86)' },
+      'seed-fundigrid': { a: '#F6F1FF', b: '#CDBAEF', c: '#5E40AE', ink: '#2B195C', muted: '#4A3A78', accent: '#53339E', accentHover: '#412684', glow: 'rgba(255,255,255,0.84)' }
+    };
+    const PROJECT_TAGLINES_BY_ID = {
+      'seed-silo-watch': 'Grain Storage, Watched. Alerts Before Spoilage Starts.',
+      'seed-smarttemp-fan': 'Thermal Control, Refined. Cooling That Thinks Ahead.',
+      'seed-sokolite': 'Commerce, Lightweight. Fast Storefronts for Every Network.',
+      'seed-fundigrid': 'Trusted Trades, On Demand. Vetted Experts, Clear Quotes.'
+    };
+
     function projectDisplayName(entry) {
       return String(entry.title || 'Project').split('\u2014')[0].trim();
     }
 
     function projectTagline(entry) {
+      if (entry.tagline) return String(entry.tagline).trim();
+      if (PROJECT_TAGLINES_BY_ID[entry.id]) return PROJECT_TAGLINES_BY_ID[entry.id];
       const parts = String(entry.title || '').split('\u2014');
       return parts.length > 1 ? parts.slice(1).join('\u2014').trim() : '';
+    }
+
+    function projectThemeForEntry(entry) {
+      if (entry && PROJECT_THEMES_BY_ID[entry.id]) return PROJECT_THEMES_BY_ID[entry.id];
+      const presetMap = {
+        'silo-watch': 'seed-silo-watch',
+        'temp-control': 'seed-smarttemp-fan',
+        'soko': 'seed-sokolite',
+        'fundi': 'seed-fundigrid'
+      };
+      if (entry && presetMap[entry.visualPreset]) return PROJECT_THEMES_BY_ID[presetMap[entry.visualPreset]];
+      const text = `${(entry && entry.title) || ''} ${(entry && entry.category) || ''} ${((entry && entry.tags) || []).join(' ')}`.toLowerCase();
+      if (text.includes('silo') || text.includes('grain')) return PROJECT_THEMES_BY_ID['seed-silo-watch'];
+      if (text.includes('temp') || text.includes('fan') || text.includes('pwm')) return PROJECT_THEMES_BY_ID['seed-smarttemp-fan'];
+      if (text.includes('soko') || text.includes('commerce') || text.includes('store')) return PROJECT_THEMES_BY_ID['seed-sokolite'];
+      if (text.includes('fundi') || text.includes('trade') || text.includes('marketplace')) return PROJECT_THEMES_BY_ID['seed-fundigrid'];
+      return DEFAULT_PROJECT_THEME;
+    }
+
+    function projectThemeStyle(theme) {
+      return `--ph-a:${theme.a};--ph-b:${theme.b};--ph-c:${theme.c};--ph-ink:${theme.ink};--ph-muted:${theme.muted};--ph-accent:${theme.accent};--ph-accent-hover:${theme.accentHover};--ph-glow:${theme.glow};`;
     }
 
     function renderProjectPages() {
@@ -1966,6 +2119,7 @@
         const num = String(idx + 1).padStart(2, '0');
         const name = projectDisplayName(entry);
         const tagline = projectTagline(entry);
+        const theme = projectThemeForEntry(entry);
 
         const media = image
           ? `<img src="${escapeAttr(image)}" alt="${escapeAttr(name)} project photo"${imageMeta ? ` width="${imageMeta.w}" height="${imageMeta.h}"` : ''} />`
@@ -1973,52 +2127,51 @@
 
         const specRows = specs.map(spec => `
           <div>
-            <dt class="tabular-mono text-[10px] uppercase tracking-[0.14em] text-inkMuted mb-1">${escapeHtml(spec.key)}</dt>
-            <dd class="text-sm font-semibold text-ink leading-snug">${escapeHtml(spec.value)}</dd>
+            <dt class="tabular-mono text-[10px] uppercase tracking-[0.14em] mb-1">${escapeHtml(spec.key)}</dt>
+            <dd class="text-xs sm:text-sm font-semibold leading-snug">${escapeHtml(spec.value)}</dd>
           </div>
         `).join('');
 
         const demoLink = entry.demoUrl
-          ? `<a href="${escapeAttr(entry.demoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-ink hover:text-[#A6822F] transition-colors">Open live demo <span aria-hidden="true">&nearr;</span></a>`
-          : `<a href="#archive" class="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-ink hover:text-[#A6822F] transition-colors">More notes <span aria-hidden="true">&rarr;</span></a>`;
+          ? `<a href="${escapeAttr(entry.demoUrl)}" target="_blank" rel="noopener noreferrer" class="project-link inline-flex items-center gap-2 text-[0.95rem] font-semibold transition-colors">Open live demo <span aria-hidden="true">&nearr;</span></a>`
+          : `<a href="#archive" class="project-link inline-flex items-center gap-2 text-[0.95rem] font-semibold transition-colors">More notes <span aria-hidden="true">&rarr;</span></a>`;
 
         return `
-          <article class="project-page" id="project-${escapeAttr(entry.id)}" aria-labelledby="project-title-${escapeAttr(entry.id)}">
-            <div class="max-w-5xl mx-auto px-5 sm:px-8 w-full">
+          <article class="project-page project-hero" id="project-${escapeAttr(entry.id)}" aria-labelledby="project-title-${escapeAttr(entry.id)}" style="${projectThemeStyle(theme)}">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div class="lg:col-span-6">
-                  <div class="text-xs sm:text-[13px] font-medium tracking-[0.14em] uppercase mb-5">
-                    <span class="text-inkMuted">Project ${num}</span>
-                    <span class="text-[#A6822F]">&nbsp;&middot;&nbsp; ${escapeHtml(entry.category || 'Engineering')}</span>
+                <div class="project-hero-copy lg:col-span-6">
+                  <div class="project-kicker text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase mb-5">
+                    Project ${num} &middot; ${escapeHtml(entry.category || 'Engineering')}
                   </div>
-                  <h2 id="project-title-${escapeAttr(entry.id)}" class="hero-title text-4xl sm:text-5xl text-ink mb-3">
+                  <h2 id="project-title-${escapeAttr(entry.id)}" class="project-name hero-title text-5xl sm:text-6xl lg:text-[4.9rem] mb-5">
                     ${escapeHtml(name)}
                   </h2>
-                  ${tagline ? `<p class="text-lg sm:text-xl font-semibold text-ink leading-snug mb-4">${escapeHtml(tagline)}</p>` : ''}
-                  <p class="text-base text-inkMuted leading-[1.7] mb-7">
+                  ${tagline ? `<p class="project-tagline text-xl sm:text-2xl mb-4 max-w-lg">${escapeHtml(tagline)}</p>` : ''}
+                  <p class="project-summary text-sm sm:text-base leading-[1.72] mb-7 max-w-lg">
                     ${escapeHtml(entry.summary || '')}
                   </p>
 
-                  ${specs.length
-                    ? `<dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 py-5 mb-7 hairline-t hairline-b">${specRows}</dl>`
-                    : '<div class="mb-7"></div>'}
-
-                  <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-                    <button type="button" onclick="openReader('${escapeAttr(entry.id)}')" class="btn-solid px-6 py-3 text-sm cursor-pointer">
+                  <div class="flex flex-wrap items-center gap-x-6 gap-y-4 mb-6">
+                    <button type="button" onclick="openReader('${escapeAttr(entry.id)}')" class="project-cta px-6 py-3 text-sm cursor-pointer">
                       <span>Read full case study</span>
-                      <span aria-hidden="true">&nearr;</span>
+                      <span aria-hidden="true">&rarr;</span>
                     </button>
                     ${demoLink}
                   </div>
+
+                  <div class="project-meta text-[11px] sm:text-xs tabular-mono tracking-[0.04em] mb-6">
+                    ${escapeHtml(entry.status || 'Project')} &middot; ${escapeHtml(entry.date || '')}${(entry.tags || []).length ? ' &middot; ' + escapeHtml((entry.tags || []).slice(0, 3).map(t => '#' + t).join('  ')) : ''}
+                  </div>
+
+                  ${specs.length
+                    ? `<dl class="project-specs grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 pt-5">${specRows}</dl>`
+                    : ''}
                 </div>
 
                 <div class="lg:col-span-6">
-                  <figure class="project-photo">
+                  <figure class="project-stage">
                     ${media}
-                    <figcaption class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mt-4 px-1 text-[11px] tabular-mono text-inkMuted">
-                      <span>${escapeHtml(entry.status || 'Project')} &middot; ${escapeHtml(entry.date || '')}</span>
-                      <span class="text-[#A6822F]">${escapeHtml((entry.tags || []).slice(0, 3).map(t => '#' + t).join('  '))}</span>
-                    </figcaption>
                   </figure>
                 </div>
               </div>

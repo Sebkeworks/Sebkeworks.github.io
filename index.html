@@ -241,22 +241,147 @@
       .hero-photo img { transform: scale(1.05); }
     }
 
-    /* Project card product photos, blended onto the studio backdrop like the hero */
-    .project-card-media {
-      background-color: #FCFCFB;
-      background-image: radial-gradient(60% 74% at 68% 50%, rgba(17, 17, 16, 0.065) 0%, rgba(17, 17, 16, 0.02) 44%, rgba(255, 255, 255, 0) 74%);
+    /* Project product banners: tinted studio scene with floating product, like a product ad */
+    .project-hero {
+      --ph-a: #FFFDF6;
+      --ph-b: #EFD9A8;
+      --ph-c: #B88A32;
+      --ph-ink: #35250A;
+      --ph-muted: #6A5220;
+      --ph-accent: #8B6520;
+      --ph-accent-hover: #705014;
+      --ph-glow: rgba(255, 255, 255, 0.78);
+      background-color: var(--ph-b);
+      background-image:
+        radial-gradient(58% 80% at 68% 46%, var(--ph-glow) 0%, rgba(255, 255, 255, 0.26) 42%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(135deg, var(--ph-a) 0%, var(--ph-b) 55%, var(--ph-c) 100%);
+      position: relative;
+      overflow: hidden;
     }
-    .project-card-media img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      user-select: none;
+    .project-banner {
+      display: flex;
+      align-items: center;
+      height: 18rem;
+      border-bottom: 1px solid rgba(17, 17, 16, 0.08);
+    }
+    @media (min-width: 640px) {
+      .project-banner { height: 20rem; }
+    }
+    .project-banner::after {
+      content: "";
+      position: absolute;
+      width: 120%;
+      aspect-ratio: 1;
+      right: -34%;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 0 34px rgba(255, 255, 255, 0.12), 0 0 0 68px rgba(255, 255, 255, 0.06);
       pointer-events: none;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
     }
-    .project-card:hover .project-card-media img { transform: scale(1.04); }
+    .project-banner-copy {
+      position: relative;
+      z-index: 2;
+      width: 53%;
+      padding: 1.5rem 0 1.5rem 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .project-banner-copy { padding: 2rem 0 2rem 2rem; }
+    }
+    .project-banner-kicker {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ph-accent);
+      margin-bottom: 0.65rem;
+    }
+    .project-banner-name {
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      color: var(--ph-ink);
+      font-size: 1.85rem;
+    }
+    @media (min-width: 640px) {
+      .project-banner-name { font-size: 2.5rem; }
+    }
+    .project-banner-tagline {
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ph-muted);
+      max-width: 15rem;
+    }
+    .project-banner-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 1rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      background-color: var(--ph-accent);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      box-shadow: 0 1px 2px rgba(17, 17, 16, 0.18), 0 10px 18px -10px rgba(17, 17, 16, 0.5);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .project-card:hover .project-banner-cta {
+      background-color: var(--ph-accent-hover);
+      transform: translateX(2px);
+    }
+    .project-banner-stage {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 57%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .project-banner-stage img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: darken;
+      filter: saturate(1.05) contrast(1.02);
+      user-select: none;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-card:hover .project-banner-stage img {
+      transform: translateY(-4px) scale(1.03);
+    }
+    .project-banner-monogram {
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      font-size: 8rem;
+      color: rgba(255, 255, 255, 0.55);
+      user-select: none;
+    }
+    @media (max-width: 639.98px) {
+      .project-banner { height: 17.5rem; }
+      .project-banner-copy { width: 55%; padding: 1.25rem 0 1.25rem 1.25rem; }
+      .project-banner-kicker { font-size: 0.56rem; letter-spacing: 0.08em; }
+      .project-banner-name { font-size: 1.62rem; letter-spacing: -0.04em; }
+      .project-banner-tagline { font-size: 0.72rem; max-width: 9.5rem; }
+      .project-banner-cta { padding: 0.4rem 0.7rem; font-size: 0.64rem; }
+      .project-banner-stage { width: 48%; }
+    }
 
     /* Live status beacon pulse */
     @keyframes beaconPulse {
@@ -561,22 +686,27 @@
             class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
-              <div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
-                <img
-                  src="./project-smarttemp.jpg"
-                  alt="SmartTemp control unit with a black and gold fan, ESP32 board and temperature probe"
-                  width="924"
-                  height="684"
-                  loading="lazy"
-                />
+              <div class="project-hero project-banner" style="--ph-a:#FFF6E8;--ph-b:#F7C27A;--ph-c:#C15A1B;--ph-ink:#4A1A06;--ph-muted:#6E3416;--ph-accent:#9A3C0E;--ph-accent-hover:#7E2F08;--ph-glow:rgba(255,255,255,0.82);">
+                <div class="project-banner-copy">
+                  <div class="project-banner-kicker">Hardware &amp; Systems</div>
+                  <h3 class="project-banner-name">SmartTemp</h3>
+                  <p class="project-banner-tagline">Thermal Control, Refined.</p>
+                  <span class="project-banner-cta">Explore <span aria-hidden="true">&rarr;</span></span>
+                </div>
+                <div class="project-banner-stage">
+                  <img
+                    src="./project-smarttemp.jpg"
+                    alt="SmartTemp control unit with a black and gold fan, ESP32 board and temperature probe"
+                    width="924"
+                    height="684"
+                    loading="lazy"
+                  />
+                </div>
               </div>
 
               <div class="p-6 sm:p-8">
                 <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Embedded Firmware &amp; Cloud Telemetry</div>
-                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
-                  SmartTemp — Closed-Loop IoT Fan &amp; Data Logger
-                </h3>
-                <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                <p class="text-sm text-inkMuted leading-relaxed">
                   Closed-loop thermal regulation system built on ESP32-WROOM, DHT22 sensing, and an L298N H-Bridge driver—modulating 12V DC fan speed via PWM with live ThingSpeak logging and Blynk mobile app control.
                 </p>
               </div>
@@ -595,22 +725,27 @@
             class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
-              <div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
-                <img
-                  src="./project-silowatch.jpg"
-                  alt="Silo Watch black and gold grain probe with antenna box and sensor cable"
-                  width="680"
-                  height="803"
-                  loading="lazy"
-                />
+              <div class="project-hero project-banner" style="--ph-a:#F3F6E6;--ph-b:#C6D497;--ph-c:#55732E;--ph-ink:#26370F;--ph-muted:#435626;--ph-accent:#3F5B1E;--ph-accent-hover:#314716;--ph-glow:rgba(255,255,255,0.80);">
+                <div class="project-banner-copy">
+                  <div class="project-banner-kicker">Industrial Monitoring</div>
+                  <h3 class="project-banner-name">Silo Watch</h3>
+                  <p class="project-banner-tagline">Grain Storage, Watched.</p>
+                  <span class="project-banner-cta">Explore <span aria-hidden="true">&rarr;</span></span>
+                </div>
+                <div class="project-banner-stage">
+                  <img
+                    src="./project-silowatch.jpg"
+                    alt="Silo Watch black and gold grain probe with antenna box and sensor cable"
+                    width="680"
+                    height="803"
+                    loading="lazy"
+                  />
+                </div>
               </div>
 
               <div class="p-6 sm:p-8">
                 <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Industrial Monitoring &amp; Alerting App</div>
-                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
-                  Silo Watch
-                </h3>
-                <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                <p class="text-sm text-inkMuted leading-relaxed">
                   Informed by hands-on silo-level probe calibration and grain storage maintenance at NCPB—translating bulk silo temperature, moisture, and level readings into calm, high-contrast operator alerts.
                 </p>
               </div>
@@ -629,22 +764,27 @@
             class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
-              <div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
-                <img
-                  src="./project-sokolite.jpg"
-                  alt="SokoLite storefront on a phone beside a laptop and a gold card payment terminal"
-                  width="994"
-                  height="726"
-                  loading="lazy"
-                />
+              <div class="project-hero project-banner" style="--ph-a:#F1F6FF;--ph-b:#A6C7F5;--ph-c:#2458A6;--ph-ink:#0E2A5C;--ph-muted:#294B7E;--ph-accent:#1D4E9A;--ph-accent-hover:#163D7A;--ph-glow:rgba(255,255,255,0.86);">
+                <div class="project-banner-copy">
+                  <div class="project-banner-kicker">Commerce &amp; Payments</div>
+                  <h3 class="project-banner-name">SokoLite</h3>
+                  <p class="project-banner-tagline">Commerce, Lightweight.</p>
+                  <span class="project-banner-cta">Explore <span aria-hidden="true">&rarr;</span></span>
+                </div>
+                <div class="project-banner-stage">
+                  <img
+                    src="./project-sokolite.jpg"
+                    alt="SokoLite storefront on a phone beside a laptop and a gold card payment terminal"
+                    width="994"
+                    height="726"
+                    loading="lazy"
+                  />
+                </div>
               </div>
 
               <div class="p-6 sm:p-8">
                 <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Commerce, Admin Ops &amp; Automated Alerts</div>
-                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
-                  SokoLite
-                </h3>
-                <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                <p class="text-sm text-inkMuted leading-relaxed">
                   Storefront and merchant operations platform for East African sellers—combining Paystack webhook settlement, Supabase RLS order &amp; catalog control, live Africa’s Talking SMS alerts, and zero-cost 1-tap WhatsApp customer updates.
                 </p>
               </div>
@@ -663,22 +803,27 @@
             class="reveal-on-scroll project-card studio-card rounded-[4px] overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
-              <div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
-                <img
-                  src="./project-fundigrid.jpg"
-                  alt="FundiGrid dispatch map on a phone beside a screwdriver and a multimeter"
-                  width="903"
-                  height="760"
-                  loading="lazy"
-                />
+              <div class="project-hero project-banner" style="--ph-a:#F6F1FF;--ph-b:#CDBAEF;--ph-c:#5E40AE;--ph-ink:#2B195C;--ph-muted:#4A3A78;--ph-accent:#53339E;--ph-accent-hover:#412684;--ph-glow:rgba(255,255,255,0.84);">
+                <div class="project-banner-copy">
+                  <div class="project-banner-kicker">Trades Marketplace</div>
+                  <h3 class="project-banner-name">FundiGrid</h3>
+                  <p class="project-banner-tagline">Trusted Trades, On Demand.</p>
+                  <span class="project-banner-cta">Explore <span aria-hidden="true">&rarr;</span></span>
+                </div>
+                <div class="project-banner-stage">
+                  <img
+                    src="./project-fundigrid.jpg"
+                    alt="FundiGrid dispatch map on a phone beside a screwdriver and a multimeter"
+                    width="903"
+                    height="760"
+                    loading="lazy"
+                  />
+                </div>
               </div>
 
               <div class="p-6 sm:p-8">
                 <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">On-Demand Skilled Trades App</div>
-                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
-                  FundiGrid
-                </h3>
-                <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                <p class="text-sm text-inkMuted leading-relaxed">
                   A vetted skilled-trades dispatch and booking app connecting property managers and homeowners with verified electrical, plumbing, and fabrication technicians, transparent quotes, and milestone escrow.
                 </p>
               </div>
@@ -1882,6 +2027,15 @@
       return div.innerHTML;
     }
 
+    function escapeAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
     // =========================================================
     // 8. FAQ ACCORDION TOGGLE
     // =========================================================
@@ -1943,6 +2097,44 @@
       return 'iot';
     }
 
+    // Product-hero themes for project banners (matches the full project pages on blog.html)
+    const DEFAULT_PROJECT_THEME = {
+      a: '#FFFDF6', b: '#EFD9A8', c: '#B88A32',
+      ink: '#35250A', muted: '#6A5220',
+      accent: '#8B6520', accentHover: '#705014',
+      glow: 'rgba(255,255,255,0.78)'
+    };
+    const PROJECT_THEMES_BY_ID = {
+      'seed-smarttemp-fan': { a: '#FFF6E8', b: '#F7C27A', c: '#C15A1B', ink: '#4A1A06', muted: '#6E3416', accent: '#9A3C0E', accentHover: '#7E2F08', glow: 'rgba(255,255,255,0.82)' },
+      'seed-silo-watch': { a: '#F3F6E6', b: '#C6D497', c: '#55732E', ink: '#26370F', muted: '#435626', accent: '#3F5B1E', accentHover: '#314716', glow: 'rgba(255,255,255,0.80)' },
+      'seed-sokolite': { a: '#F1F6FF', b: '#A6C7F5', c: '#2458A6', ink: '#0E2A5C', muted: '#294B7E', accent: '#1D4E9A', accentHover: '#163D7A', glow: 'rgba(255,255,255,0.86)' },
+      'seed-fundigrid': { a: '#F6F1FF', b: '#CDBAEF', c: '#5E40AE', ink: '#2B195C', muted: '#4A3A78', accent: '#53339E', accentHover: '#412684', glow: 'rgba(255,255,255,0.84)' }
+    };
+
+    function projectThemeStyle(theme) {
+      return `--ph-a:${theme.a};--ph-b:${theme.b};--ph-c:${theme.c};--ph-ink:${theme.ink};--ph-muted:${theme.muted};--ph-accent:${theme.accent};--ph-accent-hover:${theme.accentHover};--ph-glow:${theme.glow};`;
+    }
+
+    function inferProjectTheme(entry) {
+      if (entry && PROJECT_THEMES_BY_ID[entry.id]) return PROJECT_THEMES_BY_ID[entry.id];
+      const text = `${(entry && entry.title) || ''} ${(entry && entry.category) || ''} ${((entry && entry.tags) || []).join(' ')}`.toLowerCase();
+      if (text.includes('silo') || text.includes('grain')) return PROJECT_THEMES_BY_ID['seed-silo-watch'];
+      if (text.includes('temp') || text.includes('fan') || text.includes('pwm')) return PROJECT_THEMES_BY_ID['seed-smarttemp-fan'];
+      if (text.includes('soko') || text.includes('commerce') || text.includes('store')) return PROJECT_THEMES_BY_ID['seed-sokolite'];
+      if (text.includes('fundi') || text.includes('trade') || text.includes('marketplace')) return PROJECT_THEMES_BY_ID['seed-fundigrid'];
+      return DEFAULT_PROJECT_THEME;
+    }
+
+    function projectCardTagline(entry, fallbackName) {
+      const raw = entry && entry.tagline ? String(entry.tagline).trim() : '';
+      if (raw) {
+        const first = raw.match(/^[^.]+\./);
+        return first ? first[0] : raw;
+      }
+      const afterDash = String((entry && entry.title) || '').split('—').slice(1).join('—').trim();
+      return afterDash || `${fallbackName} — engineering case study.`;
+    }
+
     async function syncProjectsFromBlogFeed() {
       const grid = document.getElementById('projectsGrid');
       const badge = document.getElementById('liveFeedBadge');
@@ -1998,27 +2190,22 @@
             const filterCat = inferProjectFilterCategory(item);
             const tagPreview = (item.tags || []).slice(0, 3).map(t => `#${t}`).join(' / ') || 'Synced from Blog';
 
-            const cardMediaHtml = item.customImage
-              ? `<div class="project-card-media h-60 sm:h-72 w-full relative overflow-hidden hairline-b">
-                  <img src="${escapeAttr(item.customImage)}" alt="${escapeAttr(shortTitle)} project photo" loading="lazy" />
-                </div>`
-              : `<div class="h-52 bg-stoneSurface hairline-b p-6 flex flex-col justify-between relative overflow-hidden">
-                  <div class="flex items-center justify-between font-mono text-[11px] text-inkMuted">
-                    <span>ACCOMPLISHED BUILD</span>
-                    <span class="px-2 py-0.5 rounded-[2px] bg-cobalt text-white uppercase">${escapeHtml(item.status || 'COMPLETED')}</span>
-                  </div>
-                  <div class="my-auto bg-paperLight hairline-all rounded-[2px] p-3.5">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <span class="font-mono text-[10px] text-inkMuted">${escapeHtml(item.category || 'PORTFOLIO')}</span>
-                      <span class="font-mono text-[10px] text-cobalt font-medium">${escapeHtml(item.date || '')}</span>
-                    </div>
-                    <div class="font-serif text-xl text-ink truncate">${escapeHtml(shortTitle)}</div>
-                  </div>
-                  <div class="font-mono text-[11px] text-inkMuted flex justify-between">
-                    <span>AUTO-SYNCED FROM BLOG</span>
-                    <span class="group-hover:text-cobalt transition-colors">Inspect system &rarr;</span>
-                  </div>
-                </div>`;
+            const theme = inferProjectTheme(item);
+            const bannerTagline = projectCardTagline(item, shortTitle);
+            const cardMediaHtml = `
+              <div class="project-hero project-banner" style="${projectThemeStyle(theme)}">
+                <div class="project-banner-copy">
+                  <div class="project-banner-kicker">${escapeHtml(item.category || 'Portfolio')}</div>
+                  <h3 class="project-banner-name">${escapeHtml(shortTitle)}</h3>
+                  <p class="project-banner-tagline">${escapeHtml(bannerTagline)}</p>
+                  <span class="project-banner-cta">Explore <span aria-hidden="true">&rarr;</span></span>
+                </div>
+                <div class="project-banner-stage">
+                  ${item.customImage
+                    ? `<img src="${escapeAttr(item.customImage)}" alt="${escapeAttr(shortTitle)} project photo" loading="lazy" />`
+                    : `<span class="project-banner-monogram" aria-hidden="true">${escapeHtml(shortTitle.charAt(0).toUpperCase())}</span>`}
+                </div>
+              </div>`;
 
             const cardHtml = `
               <article
@@ -2031,10 +2218,7 @@
 
                   <div class="p-6 sm:p-8">
                     <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">${escapeHtml(item.category || 'Engineering & Software')}</div>
-                    <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-cobalt transition-colors">
-                      ${escapeHtml(item.title)}
-                    </h3>
-                    <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                    <p class="text-sm text-inkMuted leading-relaxed">
                       ${escapeHtml(item.summary)}
                     </p>
                   </div>

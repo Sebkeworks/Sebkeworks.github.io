@@ -13,6 +13,7 @@
       "status": "Active IoT System",
       "date": "2026-11-28",
       "flagship": true,
+      "tagline": "Grain Storage, Watched. Alerts Before Spoilage Starts.",
       "summary": "End-to-end IoT monitoring platform turning continuous silo temperature and relative humidity probe telemetry into calm, high-contrast operator alerts.",
       "body": "## Problem & Field Context\nBulk grain preservation depends on catching localized moisture migration and thermal drift early—before mold or insect activity escalates.\n\n## System Architecture\n**Silo Watch** pairs multi-depth digital probe nodes over `LoRaWAN` with a low-noise operator console where healthy bins stay visually quiet and threshold breaches surface with immediate remediation steps.\n\n- Multi-point probe cable assembly calibrated against reference hygrometers\n- Compact `14-byte` binary uplink frames for multi-year battery autonomy\n- Equilibrium moisture content (EMC) alert thresholds tailored per grain type",
       "specs": [
@@ -68,6 +69,7 @@
       "status": "B.Tech Final Year Project",
       "date": "2026-10-22",
       "flagship": true,
+      "tagline": "Thermal Control, Refined. Cooling That Thinks Ahead.",
       "summary": "Closed-loop thermal regulation system using an ESP32-WROOM, DHT22 sensor, L298N H-Bridge driver, and 12V DC fan with real-time PWM speed control and cloud logging.",
       "body": "## Control Loop Architecture\nBuilt as my B.Tech Control Systems capstone project at the Technical University of Kenya, **SmartTemp** continuously samples ambient temperature via a `DHT22` sensor and modulates a `12V DC` fan using hardware `PWM` through an `L298N` H-Bridge driver.\n\n## Embedded Firmware & Cloud Telemetry\n- **Closed-Loop Actuation:** Dynamically scales PWM duty cycle as measured temperature rises above user-defined thermal setpoints\n- **Power Integrity:** Regulated `AMS1117-3.3` stage isolates the `ESP32-WROOM` logic rail from motor switching transients\n- **Dual Cloud Logging:** Streams real-time temperature, humidity, and fan duty cycle to **ThingSpeak** and **Blynk** for remote monitoring and setpoint tuning",
       "specs": [
@@ -120,6 +122,7 @@
       "status": "Shipped Case Study",
       "date": "2026-11-18",
       "flagship": true,
+      "tagline": "Commerce, Lightweight. Fast Storefronts for Every Network.",
       "summary": "Commerce storefront and order infrastructure built for East African retailers, pairing instant catalog search with M-Pesa STK Push and card settlement.",
       "body": "## Engineering for Variable Mobile Networks\n**SokoLite** was designed around a practical constraint: shoppers browsing on variable mobile data connections abandon heavy storefronts before the product grid even settles.\n\n## Key Implementation Details\n- Kept initial storefront payloads under `18 KB` for sub-second interactive rendering\n- Built idempotent `M-Pesa STK Push` webhook verification so orders reconcile cleanly even on flaky cellular handoffs\n- Structured SKU variants and inventory locks to prevent overselling during flash drops",
       "specs": [
@@ -171,6 +174,7 @@
       "status": "Prototype & Pilot",
       "date": "2026-09-14",
       "flagship": false,
+      "tagline": "Trusted Trades, On Demand. Vetted Experts, Clear Quotes.",
       "summary": "Structured booking and verification workflow connecting property managers and homeowners with vetted electrical, plumbing, and repair technicians.",
       "body": "## Solving Trust & Scope Ambiguity\nFinding reliable tradespeople often involves guesswork around credentials, arrival windows, and fair pricing.\n\n## Three-Node Dispatch Workflow\n- **01 Diagnostic Intake:** Structured fault checklists capture breaker/pipe symptoms before dispatch\n- **02 Vetted Technician Match:** Surfaces verified trade certifications and live arrival windows\n- **03 Milestone Sign-Off:** Ties payment release to photo-verified completion checklists",
       "specs": [
