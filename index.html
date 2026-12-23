@@ -674,6 +674,14 @@
             >
               Apps &amp; Platforms
             </button>
+            <button
+              type="button"
+              onclick="filterProjects('web')"
+              data-filter="web"
+              class="filter-btn text-inkMuted hover:text-ink font-sans text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
+            >
+              Websites
+            </button>
           </div>
         </div>
 
@@ -783,15 +791,15 @@
               </div>
 
               <div class="p-6 sm:p-8">
-                <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Commerce, Admin Ops &amp; Automated Alerts</div>
+                <div class="font-mono text-xs text-inkMuted tracking-wide mb-2">Multi-Vendor Marketplace &amp; M-Pesa Checkout</div>
                 <p class="text-sm text-inkMuted leading-relaxed">
-                  Storefront and merchant operations platform for East African sellers—combining Paystack webhook settlement, Supabase RLS order &amp; catalog control, live Africa’s Talking SMS alerts, and zero-cost 1-tap WhatsApp customer updates.
+                  Mobile-first marketplace for local electrical, solar and smart-home gear. Shoppers pay by M-Pesa or card via IntaSend and pick delivery or store pickup. Sellers manage catalog, orders, shorts and payouts in one dashboard.
                 </p>
               </div>
             </div>
 
             <div class="px-6 sm:px-8 py-4 bg-stoneSurface/60 hairline-t flex items-center justify-between text-xs">
-              <span class="font-mono text-inkMuted">Next.js / Supabase / SMS &amp; WhatsApp</span>
+              <span class="font-mono text-inkMuted">Next.js 16 / Supabase / IntaSend / WhatsApp</span>
               <span class="font-sans font-medium text-cobalt group-hover:underline underline-offset-4">Read technical brief &rarr;</span>
             </div>
           </article>
@@ -1746,23 +1754,23 @@
         recommendedTier: 'Build It For Me'
       },
       soko: {
-        index: 'CASE STUDY // COMMERCE & OPS',
-        category: 'Storefront, Admin Ops & Automated Alerts',
+        index: 'CASE STUDY // MARKETPLACE & PAYMENTS',
+        category: 'Multi-Vendor Marketplace & M-Pesa Checkout',
         title: 'SokoLite',
         blogId: 'seed-sokolite',
-        summary: 'A fast, mobile-first commerce platform and passcode-protected merchant admin dashboard engineered for East African merchants with Paystack webhooks, Supabase RLS, live Africa’s Talking SMS, and 1-tap WhatsApp alerts.',
+        summary: 'A mobile-first multi-vendor marketplace for local electrical, solar and smart-home gear. Shoppers pay by M-Pesa or card via IntaSend and pick delivery or store pickup. Sellers manage catalog, orders, shorts and payouts in one dashboard.',
         metrics: [
-          { label: 'Backend & DB', value: 'Next.js + Supabase' },
-          { label: 'Live SMS App', value: 'Sokolite_ke' },
-          { label: 'WhatsApp Alerts', value: '1-Tap Free' }
+          { label: 'Stack', value: 'Next.js 16 + Supabase' },
+          { label: 'Payments', value: 'IntaSend M-Pesa & Card' },
+          { label: 'Alerts', value: 'SMS + WhatsApp' }
         ],
-        problem: 'Merchants need an affordable way to track incoming orders, confirm payments, and notify customers on status changes without heavy monthly software fees or silent messaging failures.',
-        architecture: 'Built an App Router storefront and /admin dashboard backed by Supabase PostgreSQL with Row-Level Security policies, Paystack HMAC-SHA512 webhook verification, live Africa’s Talking (Sokolite_ke) SMS delivery with surfaced API error diagnostics, and status-aware wa.me links on every order card.',
+        problem: 'Local sellers of electrical, solar and smart-home gear need one trusted place to list products and get paid. Shoppers need fast search, clear prices in KES, and a choice of delivery or store pickup.',
+        architecture: 'Built on Next.js 16 App Router, React 19 and TypeScript, backed by Supabase Postgres, Auth and Row-Level Security. Checkout uses IntaSend for M-Pesa STK Push and card payments with signed webhooks. Each seller gets a dashboard for catalog, orders, shorts, payments and withdrawals, plus a public storefront at /s/[slug]. Buyers track orders, follow product reels and install the site as a PWA. Africa’s Talking SMS, Resend email and WhatsApp Cloud API send order updates.',
         deliverables: [
-          'Passcode-protected /admin dashboard for live order & catalog management',
-          'Paystack webhook handler & Supabase RLS policies for orders and products',
-          'Live Africa’s Talking (Sokolite_ke) SMS alerts with Kenyan phone normalization & error reporting',
-          'Zero-cost 1-tap WhatsApp customer button with pre-filled tracking links'
+          'Buyer marketplace with search, promos, reels, wishlist, bag checkout, delivery zones and store pickup',
+          'IntaSend M-Pesa STK Push and card checkout with signed webhooks',
+          'Vendor dashboard for catalog, orders, shorts, payments and withdrawals',
+          'Installable PWA with SMS, email and WhatsApp order alerts'
         ],
         recommendedTier: 'Build My Online Store'
       },
@@ -2088,6 +2096,9 @@
 
     function inferProjectFilterCategory(entry) {
       const text = `${entry.title || ''} ${entry.category || ''} ${(entry.tags || []).join(' ')}`.toLowerCase();
+      if (text.includes('website') || text.includes('yoonek')) {
+        return 'web';
+      }
       if (text.includes('soko') || text.includes('commerce') || text.includes('store') || text.includes('checkout')) {
         return 'commerce';
       }
@@ -2108,7 +2119,8 @@
       'seed-smarttemp-fan': { a: '#FFF6E8', b: '#F7C27A', c: '#C15A1B', ink: '#4A1A06', muted: '#6E3416', accent: '#9A3C0E', accentHover: '#7E2F08', glow: 'rgba(255,255,255,0.82)' },
       'seed-silo-watch': { a: '#F3F6E6', b: '#C6D497', c: '#55732E', ink: '#26370F', muted: '#435626', accent: '#3F5B1E', accentHover: '#314716', glow: 'rgba(255,255,255,0.80)' },
       'seed-sokolite': { a: '#F1F6FF', b: '#A6C7F5', c: '#2458A6', ink: '#0E2A5C', muted: '#294B7E', accent: '#1D4E9A', accentHover: '#163D7A', glow: 'rgba(255,255,255,0.86)' },
-      'seed-fundigrid': { a: '#F6F1FF', b: '#CDBAEF', c: '#5E40AE', ink: '#2B195C', muted: '#4A3A78', accent: '#53339E', accentHover: '#412684', glow: 'rgba(255,255,255,0.84)' }
+      'seed-fundigrid': { a: '#F6F1FF', b: '#CDBAEF', c: '#5E40AE', ink: '#2B195C', muted: '#4A3A78', accent: '#53339E', accentHover: '#412684', glow: 'rgba(255,255,255,0.84)' },
+      'yoonek-interiors': { a: '#EFF5FB', b: '#B7CFE6', c: '#2A5C8A', ink: '#102A44', muted: '#3A5670', accent: '#235A8A', accentHover: '#1A466D', glow: 'rgba(255,255,255,0.86)' }
     };
 
     function projectThemeStyle(theme) {
@@ -2118,6 +2130,7 @@
     function inferProjectTheme(entry) {
       if (entry && PROJECT_THEMES_BY_ID[entry.id]) return PROJECT_THEMES_BY_ID[entry.id];
       const text = `${(entry && entry.title) || ''} ${(entry && entry.category) || ''} ${((entry && entry.tags) || []).join(' ')}`.toLowerCase();
+      if (text.includes('yoonek') || text.includes('interior')) return PROJECT_THEMES_BY_ID['yoonek-interiors'];
       if (text.includes('silo') || text.includes('grain')) return PROJECT_THEMES_BY_ID['seed-silo-watch'];
       if (text.includes('temp') || text.includes('fan') || text.includes('pwm')) return PROJECT_THEMES_BY_ID['seed-smarttemp-fan'];
       if (text.includes('soko') || text.includes('commerce') || text.includes('store')) return PROJECT_THEMES_BY_ID['seed-sokolite'];

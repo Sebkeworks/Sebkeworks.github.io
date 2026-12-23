@@ -1,8 +1,60 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T22:19:30.280Z",
+  "updatedAt": "2026-12-23T11:50:00.000Z",
   "author": "Sabastian Nzioka",
   "entries": [
+    {
+      "id": "yoonek-interiors",
+      "title": "Yoonek Interiors — Business Website for a Nairobi Building & Interior Finishes Contractor",
+      "section": "portfolio",
+      "category": "Client Website",
+      "visualPreset": "editorial",
+      "customImage": "./project-yoonek.jpg",
+      "status": "Live Website",
+      "date": "2026-12-23",
+      "flagship": true,
+      "tagline": "Building Works, Beautifully Shown. Real Project Photos, One Shareable Link.",
+      "summary": "A fast, mobile-friendly website for Yoonek Interiors, a Nairobi contractor for building works and interior finishes. It shows all 34 project photos in five project galleries with a full-screen photo viewer.",
+      "body": "## The Brief\n**Yoonek Interiors** is a Nairobi building works and interior finishes contractor, led by Director Devraj Lalji Chhabhadiya. The company had a full project portfolio in a PDF brochure and no website. The goal: one clear, fast site that shows real work and makes it easy for clients to request a quote.\n\n## What I Built\nA hand-coded static site in plain `HTML`, `CSS` and `JavaScript`, hosted on **GitHub Pages** with HTTPS:\n\n- Hero section, 8 services and 5 project cards with filters for hospitality, tiling, ceilings, cabinetry and building works\n- All `34` project photos from the brochure, placed in the right card: Radisson Blu, Britam Service Apartment, Kitchen Professionals, Eka Hotel and joinery works\n- Full-screen photo viewer with next and previous arrows, keyboard support and photo captions\n- About section, 5-question FAQ, quote band and footer with phone, email and P.O. Box\n- Mobile menu and a responsive layout that works on phones and desktops\n\n## Result\nThe site is live on GitHub Pages: [sebkeworks.github.io/yoonek-interiors](https://sebkeworks.github.io/yoonek-interiors/). There is no server to maintain and the public link can be shared with clients.",
+      "specs": [
+        {
+          "key": "Client",
+          "value": "Yoonek Interiors, Nairobi"
+        },
+        {
+          "key": "Scope",
+          "value": "Website design, build & content"
+        },
+        {
+          "key": "Project Photos",
+          "value": "34 photos in 5 projects"
+        },
+        {
+          "key": "Hosting",
+          "value": "GitHub Pages (HTTPS)"
+        }
+      ],
+      "repoUrl": "https://github.com/Sebkeworks/yoonek-interiors",
+      "demoUrl": "https://sebkeworks.github.io/yoonek-interiors/",
+      "milestones": [
+        "Designed and built a responsive site in plain HTML, CSS and JavaScript",
+        "Organised all 34 brochure photos into five project galleries with a full-screen viewer",
+        "Published on GitHub Pages with HTTPS and a public share link"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-23",
+          "note": "Published the Yoonek Interiors website on GitHub Pages."
+        }
+      ],
+      "tags": [
+        "website",
+        "client-work",
+        "html-css",
+        "interior-finishes",
+        "construction"
+      ]
+    },
     {
       "id": "seed-silo-watch",
       "title": "Silo Watch — IoT Grain Storage Telemetry & Spoilage Alerts",
@@ -114,43 +166,52 @@
     },
     {
       "id": "seed-sokolite",
-      "title": "SokoLite — Low-Bandwidth Commerce & Merchant Checkout",
+      "title": "SokoLite — Multi-Vendor Marketplace with M-Pesa Checkout & Seller Payouts",
       "section": "portfolio",
       "category": "Portfolio",
       "visualPreset": "soko",
       "customImage": "./project-sokolite.jpg",
-      "status": "Shipped Case Study",
-      "date": "2026-11-18",
+      "status": "Live Marketplace",
+      "date": "2026-12-23",
       "flagship": true,
       "tagline": "Commerce, Lightweight. Fast Storefronts for Every Network.",
-      "summary": "Commerce storefront and order infrastructure built for East African retailers, pairing instant catalog search with M-Pesa STK Push and card settlement.",
-      "body": "## Engineering for Variable Mobile Networks\n**SokoLite** was designed around a practical constraint: shoppers browsing on variable mobile data connections abandon heavy storefronts before the product grid even settles.\n\n## Key Implementation Details\n- Kept initial storefront payloads under `18 KB` for sub-second interactive rendering\n- Built idempotent `M-Pesa STK Push` webhook verification so orders reconcile cleanly even on flaky cellular handoffs\n- Structured SKU variants and inventory locks to prevent overselling during flash drops",
+      "summary": "A mobile-first multi-vendor marketplace for local electrical, solar and smart-home gear. Shoppers pay by M-Pesa or card and pick delivery or store pickup. Sellers manage their catalog, orders, shorts and payouts in one dashboard.",
+      "body": "## What SokoLite Does\n**SokoLite** is a multi-vendor marketplace where local sellers list electrical, solar and smart-home products. Shoppers search, compare and pay in KES, then choose delivery or store pickup.\n\n## Buyer Features\n- Product search, categories, promo carousel and a saved wishlist\n- Product detail pages with photos, specs, stock and customer reviews\n- Short product videos (Reels) that link straight to the product\n- Bag checkout with M-Pesa STK Push or card, paid through IntaSend\n- Delivery zones across Nairobi, upcountry parcel delivery or free store pickup\n- Order tracking, buyer login and password reset\n- Installable as a phone app (PWA) with an offline service worker\n\n## Seller and Admin Tools\n- Self-service vendor signup, approval status page and vendor login\n- Public shop storefront at `/s/[slug]` with cover photo and WhatsApp contact\n- Vendor dashboard with five tabs: Orders, Catalog, Shorts, Payments and Settings\n- Payout account (M-Pesa number or bank), withdrawals with receipts and commission view\n- Admin console at `/admin` for orders, products, shops and new vendor accounts\n- Order alerts by Africa’s Talking SMS, Resend email and WhatsApp Cloud API, plus 1-tap wa.me messages\n\n## Stack and Source\nNext.js 16 App Router, React 19 and TypeScript, with Supabase Postgres, Auth and Row-Level Security. Hosted on Vercel. The source code is in the [SokoLite repository](https://github.com/Sebkeworks/SokoLite).",
       "specs": [
         {
-          "key": "Initial Payload",
-          "value": "< 18 KB Gzipped"
+          "key": "Stack",
+          "value": "Next.js 16 + React 19 + TypeScript"
         },
         {
-          "key": "Payment Rails",
-          "value": "M-Pesa Daraja STK Push + Card"
+          "key": "Data & Auth",
+          "value": "Supabase Postgres + Row-Level Security"
         },
         {
-          "key": "Target Network",
-          "value": "3G / High-Latency Mobile"
+          "key": "Payments",
+          "value": "IntaSend — M-Pesa STK Push & card"
         },
         {
-          "key": "Reconciliation",
-          "value": "Idempotent Webhook Ledger"
+          "key": "Alerts",
+          "value": "SMS + Email + WhatsApp"
         }
       ],
-      "repoUrl": "https://github.com/sebastian-nzioka",
+      "repoUrl": "https://github.com/Sebkeworks/SokoLite",
       "demoUrl": "https://soko-lite-ten.vercel.app",
       "milestones": [
-        "Two-step mobile checkout flow with real-time STK status feedback",
-        "Multi-attribute SKU variant matrix and instant collection filters",
-        "Merchant order reconciliation and dispatch status tracking"
+        "Buyer marketplace with search, reels, wishlist, bag checkout, delivery zones and store pickup",
+        "IntaSend M-Pesa STK Push and card checkout with signed webhooks",
+        "Vendor dashboard for catalog, orders, shorts, payments and withdrawals",
+        "Installable PWA with SMS, email and WhatsApp order alerts"
       ],
       "changelog": [
+        {
+          "date": "2026-12-23",
+          "note": "Updated project notes from the SokoLite repository. Vendor catalog cards redesigned for phones."
+        },
+        {
+          "date": "2026-12-07",
+          "note": "Added zero-cost 1-tap WhatsApp button on order cards and surfaced live Africa’s Talking error reasons in /admin."
+        },
         {
           "date": "2026-11-18",
           "note": "Shipped real-time STK Push callback polling and receipt ledger."
@@ -159,9 +220,12 @@
       "tags": [
         "sokolite",
         "commerce",
-        "payments",
+        "marketplace",
+        "nextjs",
+        "supabase",
         "m-pesa",
-        "case-study"
+        "intasend",
+        "pwa"
       ]
     },
     {

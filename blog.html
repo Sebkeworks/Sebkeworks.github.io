@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111110'/%3E%3Ctext x='28' y='42' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF' text-anchor='middle'%3ESN%3C/text%3E%3Ccircle cx='50' cy='22' r='4' fill='%23B89544'/%3E%3C/svg%3E" />
   <title>Sabastian Nzioka — Blog, Portfolio &amp; IoT Lab Hub</title>
-  <meta name="description" content="Editorial journal, portfolio case studies (Silo Watch, SmartTemp Thermal Control, SokoLite, FundiGrid), and IoT/hardware lab logs by Sabastian Nzioka." />
+  <meta name="description" content="Editorial journal, portfolio case studies (Silo Watch, SmartTemp Thermal Control, SokoLite, FundiGrid, Yoonek Interiors), and IoT/hardware lab logs by Sabastian Nzioka." />
 
   <!-- Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -511,7 +511,7 @@
             </h1>
 
             <p id="heroSubheading" class="text-base sm:text-lg text-inkMuted leading-relaxed mb-4">
-              I&rsquo;m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software&mdash;including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">SmartTemp</strong> (closed-loop PWM thermal control), <strong class="font-medium text-ink">SokoLite</strong>, and <strong class="font-medium text-ink">FundiGrid</strong>.
+              I&rsquo;m an Electrical and Electronic Engineering graduate from the Technical University of Kenya specializing in control systems, industrial instrumentation, and embedded IoT. Drawing from hands-on maintenance and sensor calibration experience, I spend my time building and documenting connected hardware and lightweight software&mdash;including <strong class="font-medium text-ink">Silo Watch</strong>, <strong class="font-medium text-ink">SmartTemp</strong> (closed-loop PWM thermal control), <strong class="font-medium text-ink">SokoLite</strong>, and <strong class="font-medium text-ink">FundiGrid</strong>, and client websites such as <strong class="font-medium text-ink">Yoonek Interiors</strong>.
             </p>
 
             <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-7">
@@ -962,6 +962,7 @@
               >
                 <option value="Hardware & Systems">Hardware &amp; Systems (IoT)</option>
                 <option value="Portfolio">Portfolio</option>
+                <option value="Client Website">Client Website</option>
                 <option value="Personal Projects">Personal Projects</option>
                 <option value="Field Notes / Blog">Field Notes / Blog</option>
               </select>
@@ -1469,6 +1470,58 @@
 
     // Default seed entries highlighting Silo Watch, SmartTemp, SokoLite, FundiGrid & Lab Logs
     const SEED_ENTRIES = [
+{
+        "id": "yoonek-interiors",
+        "title": "Yoonek Interiors — Business Website for a Nairobi Building & Interior Finishes Contractor",
+        "section": "portfolio",
+        "category": "Client Website",
+        "visualPreset": "editorial",
+        "customImage": "./project-yoonek.jpg",
+        "status": "Live Website",
+        "date": "2026-12-23",
+        "flagship": true,
+        "tagline": "Building Works, Beautifully Shown. Real Project Photos, One Shareable Link.",
+        "summary": "A fast, mobile-friendly website for Yoonek Interiors, a Nairobi contractor for building works and interior finishes. It shows all 34 project photos in five project galleries with a full-screen photo viewer.",
+        "body": "## The Brief\n**Yoonek Interiors** is a Nairobi building works and interior finishes contractor, led by Director Devraj Lalji Chhabhadiya. The company had a full project portfolio in a PDF brochure and no website. The goal: one clear, fast site that shows real work and makes it easy for clients to request a quote.\n\n## What I Built\nA hand-coded static site in plain `HTML`, `CSS` and `JavaScript`, hosted on **GitHub Pages** with HTTPS:\n\n- Hero section, 8 services and 5 project cards with filters for hospitality, tiling, ceilings, cabinetry and building works\n- All `34` project photos from the brochure, placed in the right card: Radisson Blu, Britam Service Apartment, Kitchen Professionals, Eka Hotel and joinery works\n- Full-screen photo viewer with next and previous arrows, keyboard support and photo captions\n- About section, 5-question FAQ, quote band and footer with phone, email and P.O. Box\n- Mobile menu and a responsive layout that works on phones and desktops\n\n## Result\nThe site is live on GitHub Pages: [sebkeworks.github.io/yoonek-interiors](https://sebkeworks.github.io/yoonek-interiors/). There is no server to maintain and the public link can be shared with clients.",
+        "specs": [
+          {
+            "key": "Client",
+            "value": "Yoonek Interiors, Nairobi"
+          },
+          {
+            "key": "Scope",
+            "value": "Website design, build & content"
+          },
+          {
+            "key": "Project Photos",
+            "value": "34 photos in 5 projects"
+          },
+          {
+            "key": "Hosting",
+            "value": "GitHub Pages (HTTPS)"
+          }
+        ],
+        "repoUrl": "https://github.com/Sebkeworks/yoonek-interiors",
+        "demoUrl": "https://sebkeworks.github.io/yoonek-interiors/",
+        "milestones": [
+          "Designed and built a responsive site in plain HTML, CSS and JavaScript",
+          "Organised all 34 brochure photos into five project galleries with a full-screen viewer",
+          "Published on GitHub Pages with HTTPS and a public share link"
+        ],
+        "changelog": [
+          {
+            "date": "2026-12-23",
+            "note": "Published the Yoonek Interiors website on GitHub Pages."
+          }
+        ],
+        "tags": [
+          "website",
+          "client-work",
+          "html-css",
+          "interior-finishes",
+          "construction"
+        ]
+      },
       {
         id: 'seed-silo-watch',
         title: 'Silo Watch — IoT Grain Storage Telemetry & Spoilage Alerts',
@@ -1530,36 +1583,69 @@
         ],
         tags: ['iot', 'smarttemp', 'esp32', 'control-systems', 'pwm', 'thingspeak']
       },
-      {
-        id: 'seed-sokolite',
-        title: 'SokoLite — Admin Ops, Live SMS Diagnostics & 1-Tap WhatsApp Alerts',
-        section: 'portfolio',
-        category: 'Portfolio',
-        visualPreset: 'soko',
-        customImage: './project-sokolite.jpg',
-        status: 'Shipped Milestone',
-        date: '2026-12-07',
-        flagship: true,
-        summary: 'Merchant admin dashboard and storefront built with Next.js, Supabase (RLS), Paystack webhooks, live Africa’s Talking (Sokolite_ke) SMS alerts with surfaced API errors, and zero-cost 1-tap WhatsApp updates.',
-        body: '## Merchant Operations & Notification Pipeline\nBeyond storefront checkout, **SokoLite** now includes a passcode-protected `/admin` dashboard backed by Supabase PostgreSQL and Row-Level Security (RLS) policies for managing orders and catalog items in real time.\n\n## Key Engineering & Delivery Notes\n- **Live SMS & Diagnostics:** Moved Africa’s Talking from sandbox to the live `Sokolite_ke` app with Kenyan phone normalization (`+254...`) and surfaced exact provider responses in the `/admin` banner (such as `UserInBlacklist` and shared-sender `AFRICASTKNG` delivery windows)\n- **Zero-Cost 1-Tap WhatsApp:** Added a status-aware `wa.me` button on every order card so merchants can send pre-filled payment, dispatch, or delivery updates anytime at zero API cost\n- **Clean Production Builds:** Self-contained server notification logic with strict TypeScript types deployed cleanly on Vercel',
-        specs: [
-          { key: 'Stack & Auth', value: 'Next.js + Supabase RLS + PIN' },
-          { key: 'Live SMS App', value: 'Africa’s Talking (Sokolite_ke)' },
-          { key: 'Instant Follow-Up', value: '1-Tap WhatsApp (wa.me)' },
-          { key: 'Payments', value: 'Paystack Webhook + M-Pesa/Card' }
+{
+        "id": "seed-sokolite",
+        "title": "SokoLite — Multi-Vendor Marketplace with M-Pesa Checkout & Seller Payouts",
+        "section": "portfolio",
+        "category": "Portfolio",
+        "visualPreset": "soko",
+        "customImage": "./project-sokolite.jpg",
+        "status": "Live Marketplace",
+        "date": "2026-12-23",
+        "flagship": true,
+        "tagline": "Commerce, Lightweight. Fast Storefronts for Every Network.",
+        "summary": "A mobile-first multi-vendor marketplace for local electrical, solar and smart-home gear. Shoppers pay by M-Pesa or card and pick delivery or store pickup. Sellers manage their catalog, orders, shorts and payouts in one dashboard.",
+        "body": "## What SokoLite Does\n**SokoLite** is a multi-vendor marketplace where local sellers list electrical, solar and smart-home products. Shoppers search, compare and pay in KES, then choose delivery or store pickup.\n\n## Buyer Features\n- Product search, categories, promo carousel and a saved wishlist\n- Product detail pages with photos, specs, stock and customer reviews\n- Short product videos (Reels) that link straight to the product\n- Bag checkout with M-Pesa STK Push or card, paid through IntaSend\n- Delivery zones across Nairobi, upcountry parcel delivery or free store pickup\n- Order tracking, buyer login and password reset\n- Installable as a phone app (PWA) with an offline service worker\n\n## Seller and Admin Tools\n- Self-service vendor signup, approval status page and vendor login\n- Public shop storefront at `/s/[slug]` with cover photo and WhatsApp contact\n- Vendor dashboard with five tabs: Orders, Catalog, Shorts, Payments and Settings\n- Payout account (M-Pesa number or bank), withdrawals with receipts and commission view\n- Admin console at `/admin` for orders, products, shops and new vendor accounts\n- Order alerts by Africa’s Talking SMS, Resend email and WhatsApp Cloud API, plus 1-tap wa.me messages\n\n## Stack and Source\nNext.js 16 App Router, React 19 and TypeScript, with Supabase Postgres, Auth and Row-Level Security. Hosted on Vercel. The source code is in the [SokoLite repository](https://github.com/Sebkeworks/SokoLite).",
+        "specs": [
+          {
+            "key": "Stack",
+            "value": "Next.js 16 + React 19 + TypeScript"
+          },
+          {
+            "key": "Data & Auth",
+            "value": "Supabase Postgres + Row-Level Security"
+          },
+          {
+            "key": "Payments",
+            "value": "IntaSend — M-Pesa STK Push & card"
+          },
+          {
+            "key": "Alerts",
+            "value": "SMS + Email + WhatsApp"
+          }
         ],
-        repoUrl: 'https://github.com/Sebkeworks/SokoLite',
-        demoUrl: 'https://soko-lite-ten.vercel.app',
-        milestones: [
-          'Configured Supabase RLS policies so /admin reads and updates orders and catalog items cleanly',
-          'Switched Africa’s Talking to live Sokolite_ke production and surfaced exact API errors in /admin',
-          'Added a zero-cost 1-tap WhatsApp customer button with pre-filled status and tracking links'
+        "repoUrl": "https://github.com/Sebkeworks/SokoLite",
+        "demoUrl": "https://soko-lite-ten.vercel.app",
+        "milestones": [
+          "Buyer marketplace with search, reels, wishlist, bag checkout, delivery zones and store pickup",
+          "IntaSend M-Pesa STK Push and card checkout with signed webhooks",
+          "Vendor dashboard for catalog, orders, shorts, payments and withdrawals",
+          "Installable PWA with SMS, email and WhatsApp order alerts"
         ],
-        changelog: [
-          { date: '2026-12-07', note: 'Added zero-cost 1-tap WhatsApp button on order cards and surfaced live Africa’s Talking error reasons in /admin.' },
-          { date: '2026-11-18', note: 'Shipped real-time STK Push callback polling and receipt ledger.' }
+        "changelog": [
+          {
+            "date": "2026-12-23",
+            "note": "Updated project notes from the SokoLite repository. Vendor catalog cards redesigned for phones."
+          },
+          {
+            "date": "2026-12-07",
+            "note": "Added zero-cost 1-tap WhatsApp button on order cards and surfaced live Africa’s Talking error reasons in /admin."
+          },
+          {
+            "date": "2026-11-18",
+            "note": "Shipped real-time STK Push callback polling and receipt ledger."
+          }
         ],
-        tags: ['sokolite', 'nextjs', 'supabase', 'africas-talking', 'whatsapp']
+        "tags": [
+          "sokolite",
+          "commerce",
+          "marketplace",
+          "nextjs",
+          "supabase",
+          "m-pesa",
+          "intasend",
+          "pwa"
+        ]
       },
       {
         id: 'seed-fundigrid',
@@ -1937,7 +2023,7 @@
     function restoreSeedEntries() {
       openConfirmModal(
         'Restore Default Seed Entries?',
-        'This will replace your current browser entries with the default Silo Watch, SmartTemp, SokoLite, FundiGrid, IoT Bench Log, and Blog entries.',
+        'This will replace your current browser entries with the default Silo Watch, SmartTemp, SokoLite, FundiGrid, Yoonek Interiors, IoT Bench Log, and Blog entries.',
         () => {
           state.entries = structuredClone(SEED_ENTRIES);
           persistEntries();
@@ -2039,12 +2125,13 @@
     }
 
     const PROJECT_IMAGE_BY_ID = {
+      'yoonek-interiors': { src: './project-yoonek.jpg', w: 1050, h: 599 },
       'seed-silo-watch': { src: './project-silowatch.jpg', w: 680, h: 803 },
       'seed-smarttemp-fan': { src: './project-smarttemp.jpg', w: 924, h: 684 },
       'seed-sokolite': { src: './project-sokolite.jpg', w: 994, h: 726 },
       'seed-fundigrid': { src: './project-fundigrid.jpg', w: 903, h: 760 }
     };
-    const PROJECT_ORDER = ['seed-silo-watch', 'seed-smarttemp-fan', 'seed-sokolite', 'seed-fundigrid'];
+    const PROJECT_ORDER = ['seed-silo-watch', 'seed-smarttemp-fan', 'seed-sokolite', 'seed-fundigrid', 'yoonek-interiors'];
 
     const DEFAULT_PROJECT_THEME = {
       a: '#FFFDF6', b: '#EFD9A8', c: '#B88A32',
@@ -2056,13 +2143,15 @@
       'seed-silo-watch': { a: '#F3F6E6', b: '#C6D497', c: '#55732E', ink: '#26370F', muted: '#435626', accent: '#3F5B1E', accentHover: '#314716', glow: 'rgba(255,255,255,0.80)' },
       'seed-smarttemp-fan': { a: '#FFF6E8', b: '#F7C27A', c: '#C15A1B', ink: '#4A1A06', muted: '#6E3416', accent: '#9A3C0E', accentHover: '#7E2F08', glow: 'rgba(255,255,255,0.82)' },
       'seed-sokolite': { a: '#F1F6FF', b: '#A6C7F5', c: '#2458A6', ink: '#0E2A5C', muted: '#294B7E', accent: '#1D4E9A', accentHover: '#163D7A', glow: 'rgba(255,255,255,0.86)' },
-      'seed-fundigrid': { a: '#F6F1FF', b: '#CDBAEF', c: '#5E40AE', ink: '#2B195C', muted: '#4A3A78', accent: '#53339E', accentHover: '#412684', glow: 'rgba(255,255,255,0.84)' }
+      'seed-fundigrid': { a: '#F6F1FF', b: '#CDBAEF', c: '#5E40AE', ink: '#2B195C', muted: '#4A3A78', accent: '#53339E', accentHover: '#412684', glow: 'rgba(255,255,255,0.84)' },
+      'yoonek-interiors': { a: '#EFF5FB', b: '#B7CFE6', c: '#2A5C8A', ink: '#102A44', muted: '#3A5670', accent: '#235A8A', accentHover: '#1A466D', glow: 'rgba(255,255,255,0.86)' }
     };
     const PROJECT_TAGLINES_BY_ID = {
       'seed-silo-watch': 'Grain Storage, Watched. Alerts Before Spoilage Starts.',
       'seed-smarttemp-fan': 'Thermal Control, Refined. Cooling That Thinks Ahead.',
       'seed-sokolite': 'Commerce, Lightweight. Fast Storefronts for Every Network.',
-      'seed-fundigrid': 'Trusted Trades, On Demand. Vetted Experts, Clear Quotes.'
+      'seed-fundigrid': 'Trusted Trades, On Demand. Vetted Experts, Clear Quotes.',
+      'yoonek-interiors': 'Building Works, Beautifully Shown. Real Project Photos, One Shareable Link.'
     };
 
     function projectDisplayName(entry) {
