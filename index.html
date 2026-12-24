@@ -14,10 +14,11 @@
   <meta property="og:description" content="Closed-loop IoT telemetry systems, mobile apps, and fast commercial websites built in Nairobi." />
   <meta name="twitter:card" content="summary" />
 
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Fontshare: Cabinet Grotesk (display) + Switzer (body) -->
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -37,9 +38,9 @@
             signalAmber: '#A6822F',
           },
           fontFamily: {
-            serif: ['"Inter"', 'system-ui', 'sans-serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
-            mono: ['"Inter"', 'system-ui', 'sans-serif'],
+            serif: ['"Cabinet Grotesk"', '"Switzer"', 'system-ui', 'sans-serif'],
+            sans: ['"Switzer"', 'system-ui', 'sans-serif'],
+            mono: ['"Switzer"', 'system-ui', 'sans-serif'],
           },
         }
       }
@@ -55,6 +56,8 @@
       --hairline: rgba(17, 17, 16, 0.08);
       --gold: #A6822F;
       --gold-bright: #B89544;
+      --font-display: 'Cabinet Grotesk', 'Switzer', system-ui, sans-serif;
+      --font-body: 'Switzer', 'Inter', system-ui, sans-serif;
     }
 
     html { scroll-padding-top: 5.5rem; }
@@ -62,7 +65,7 @@
     body {
       background-color: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: var(--font-body);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -72,6 +75,14 @@
     .drafting-grid {
       background-color: #FCFCFB;
       background-image: radial-gradient(60% 72% at 74% 46%, rgba(17, 17, 16, 0.065) 0%, rgba(17, 17, 16, 0.02) 44%, rgba(255, 255, 255, 0) 74%);
+      background-size: 130% 130%;
+      background-position: 50% 50%;
+      animation: studioGlow 44s ease-in-out infinite alternate;
+    }
+
+    @keyframes studioGlow {
+      from { background-position: 50% 50%; }
+      to { background-position: 45% 55%; }
     }
 
     .hairline-b { border-bottom: 1px solid var(--hairline); }
@@ -81,22 +92,27 @@
     .hairline-all { border: 1px solid var(--hairline); }
 
     /* Typography */
+    h1, h2 {
+      font-family: var(--font-display);
+    }
     .hero-title {
+      font-family: var(--font-display);
       font-weight: 800;
-      letter-spacing: -0.042em;
-      line-height: 1.02;
+      letter-spacing: -0.038em;
+      line-height: 0.98;
     }
     .font-serif {
+      font-family: var(--font-display);
       font-weight: 700;
-      letter-spacing: -0.032em;
+      letter-spacing: -0.03em;
     }
     .font-mono {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: var(--font-body);
       letter-spacing: 0.02em;
     }
     .font-mono.text-xs.tracking-wide {
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       font-weight: 600;
     }
 
@@ -108,7 +124,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: var(--font-body);
       font-weight: 600;
       font-size: 0.9375rem;
       letter-spacing: -0.01em;
@@ -158,21 +174,6 @@
     .btn-secondary:active {
       transform: translateY(0);
       box-shadow: 0 1px 2px rgba(17, 17, 16, 0.06);
-    }
-
-    /* Gold pill badge inside the hero button */
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 9999px;
-      background-color: var(--gold-bright);
-      color: #FFFFFF;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      line-height: 1.1;
-      padding: 0.42rem 0.75rem;
-      white-space: nowrap;
     }
 
     /* Soft product-style cards */
@@ -228,7 +229,10 @@
     }
 
     /* Hero product render, blended onto the studio backdrop like the reference photo */
-    .hero-photo { margin: 0; }
+    .hero-photo {
+      margin: 0;
+      animation: heroRise 1s cubic-bezier(0.16, 0.72, 0.24, 1) 0.15s both;
+    }
     .hero-photo img {
       display: block;
       width: 100%;
@@ -236,10 +240,33 @@
       mix-blend-mode: multiply;
       user-select: none;
       pointer-events: none;
+      animation: heroDrift 38s ease-in-out infinite alternate;
+      will-change: transform;
     }
-    @media (min-width: 1024px) {
-      .hero-photo img { transform: scale(1.05); }
+
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: none; }
     }
+    @keyframes heroStagger {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes heroDrift {
+      from { transform: scale(1.03) translate3d(0, 0, 0); }
+      to { transform: scale(1.055) translate3d(-0.5%, -0.7%, 0); }
+    }
+
+    .hero-stagger > * {
+      animation: heroStagger 0.9s cubic-bezier(0.16, 0.72, 0.24, 1) both;
+    }
+    .hero-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+    .hero-stagger > *:nth-child(3) { animation-delay: 0.2s; }
+    .hero-stagger > *:nth-child(4) { animation-delay: 0.3s; }
+    .hero-stagger > *:nth-child(5) { animation-delay: 0.4s; }
+
+    /* Current section link */
+    header nav a[href^="#"].is-current { color: var(--gold); }
 
     /* Project product banners: tinted studio scene with floating product, like a product ad */
     .project-hero {
@@ -452,6 +479,8 @@
         transition-duration: 0.01ms !important;
       }
       .reveal-on-scroll { opacity: 1; transform: none; }
+      .hero-photo, .hero-photo img, .hero-stagger > *, .drafting-grid { animation: none !important; }
+      .hero-photo img { transform: none; }
     }
   </style>
 </head>
@@ -532,12 +561,8 @@
         <!-- Split Hero: Left Pitch + Right Hardware Schematic -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center mb-14 sm:mb-20">
           <!-- Left Column (6 cols) -->
-          <div class="lg:col-span-6">
-            <div class="text-xs sm:text-[13px] font-medium tracking-[0.14em] uppercase mb-5 sm:mb-6">
-              <span class="text-inkMuted">Introducing</span>
-              <span class="text-[#A6822F]">Sabastian Nzioka — Control Systems Engineer</span>
-            </div>
-            <h1 class="hero-title text-[2.55rem] sm:text-6xl lg:text-[4rem] text-ink mb-6 sm:mb-7">
+          <div class="lg:col-span-6 hero-stagger">
+            <h1 class="hero-title text-[2.55rem] sm:text-6xl lg:text-[4.4rem] text-ink mb-6 sm:mb-7">
               Control systems that hold steady. Digital products that move fast.
             </h1>
             <p class="text-base sm:text-lg text-inkMuted max-w-xl leading-[1.65] mb-8 sm:mb-9">
@@ -548,11 +573,10 @@
             <div class="flex flex-wrap items-center gap-x-6 gap-y-4 mb-8 sm:mb-10">
               <a
                 href="#work"
-                class="btn-primary pl-6 pr-2.5 py-2.5"
+                class="btn-primary px-6 py-2.5"
               >
                 <span>Explore my work</span>
                 <span aria-hidden="true">&nearr;</span>
-                <span class="pill-badge">Open to work · 2026</span>
               </a>
               <a
                 href="#engineering"
@@ -564,6 +588,7 @@
 
             <!-- Hero highlights -->
             <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-inkMuted">
+              <span class="text-ink font-medium">Open to work · 2026</span>
               <span>IoT &amp; Telemetry</span>
               <span>Embedded Control</span>
               <span>Web, Apps &amp; Storefronts</span>
@@ -629,12 +654,7 @@
         <!-- Section Header + Filter Tabs -->
         <div class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div>
-            <div class="flex flex-wrap items-center gap-3 mb-3">
-              <span class="font-mono text-xs tracking-wide text-cobalt">Selected Archive</span>
-              <span id="liveFeedBadge" class="font-mono text-[11px] px-2 py-0.5 rounded-[2px] bg-stoneSurface hairline-all text-inkMuted">
-                Synced with blog feed
-              </span>
-            </div>
+            <div class="font-mono text-xs tracking-wide text-cobalt mb-3">Selected Archive</div>
             <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-none">
               Selected Systems &amp; Builds
             </h2>
@@ -1656,14 +1676,29 @@
     // 1. LIVE SCROLL PROGRESS BAR & REVEAL CHOREOGRAPHY
     // =========================================================
     const scrollProgressBar = document.getElementById('scrollProgressBar');
-    window.addEventListener('scroll', () => {
+    const heroPhoto = document.querySelector('.hero-photo');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scrollTick = false;
+    function onScrollFrame() {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       if (scrollProgressBar) {
         scrollProgressBar.style.width = `${pct}%`;
       }
+      if (!reduceMotion && heroPhoto && window.innerWidth > 1024 && scrollTop < window.innerHeight * 1.2) {
+        heroPhoto.style.translate = `0 ${scrollTop * 0.05}px`;
+      }
+    }
+    window.addEventListener('scroll', () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        onScrollFrame();
+        scrollTick = false;
+      });
     }, { passive: true });
+    onScrollFrame();
 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -1677,6 +1712,23 @@
     document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
       revealObserver.observe(el);
     });
+
+    // Mark the nav link of the section in view
+    const spyLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+    const spySections = spyLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    if ('IntersectionObserver' in window && spySections.length) {
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          spyLinks.forEach((a) => {
+            a.classList.toggle('is-current', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      spySections.forEach((s) => spy.observe(s));
+    }
 
     // =========================================================
     // 2. DISCIPLINE PILLAR INTERACTIVE HIGHLIGHTER
